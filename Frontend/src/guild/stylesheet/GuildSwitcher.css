@@ -1,0 +1,39 @@
+
+
+.sg-desktop-guild-name { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+.sg-mobile-current-guild { width: 100%; min-height: 59px; display: grid; grid-template-columns: 34px minmax(0,1fr) auto 12px; align-items: center; gap: 8px; padding: 8px; border: 1px solid rgba(255,105,71,.55); border-radius: 11px; color: var(--sg-text); background: linear-gradient(120deg,rgba(255,105,71,.13),rgba(17,21,29,.98) 62%); box-shadow: 0 0 0 1px rgba(255,105,71,.08),0 7px 18px rgba(0,0,0,.18); text-align: left; font: inherit; cursor: pointer; }
+.sg-mobile-current-guild[aria-expanded="true"] { border-color: var(--sg-lime); box-shadow: 0 0 0 2px rgba(217,245,106,.08); }
+.sg-current-guild-meta { color: var(--sg-muted); font-size: .56rem; }
+.sg-current-guild-mark .sg-section-icon { width: 18px; height: 18px; }
+.sg-desktop-guild-tabs { display: none; }
+.sg-mobile-guild-switcher { position: relative; z-index: 5; display: block; margin: 0 0 8px; }
+.sg-current-guild-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(217,245,106,.28); border-radius: 9px; color: var(--sg-lime); background: rgba(217,245,106,.08); }
+.sg-current-guild-copy { min-width: 0; display: grid; gap: 1px; }
+.sg-current-guild-label { color: var(--sg-lime); font-size: .54rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.sg-current-guild-copy strong { overflow: hidden; color: var(--sg-text); font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
+.sg-switch-guild-action { padding: 5px 7px; border: 1px solid rgba(255,105,71,.34); border-radius: 7px; color: #ffb19e; background: rgba(255,105,71,.08); font-size: .59rem; font-weight: 750; white-space: nowrap; }
+.sg-switch-chevron { color: var(--sg-lime); font-size: .9rem; }
+.sg-mobile-guild-options { position: absolute; z-index: 10; top: calc(100% + 5px); right: 0; left: 0; display: grid; gap: 4px; padding: 5px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: #141922; box-shadow: 0 14px 34px rgba(0,0,0,.48); }
+.sg-mobile-guild-options button { min-width: 0; display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: center; gap: 7px; padding: 8px; border: 1px solid transparent; border-radius: 7px; color: var(--sg-text); background: transparent; text-align: left; font: inherit; cursor: pointer; }
+.sg-mobile-guild-options button.is-active { border-color: rgba(255,105,71,.35); background: rgba(255,105,71,.09); }
+.sg-option-check { width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid var(--sg-border); border-radius: 6px; color: var(--sg-lime); font-size: .68rem; }
+.sg-mobile-guild-options button > span:last-child { min-width: 0; display: grid; gap: 2px; }
+.sg-mobile-guild-options strong { overflow: hidden; font-size: .66rem; text-overflow: ellipsis; white-space: nowrap; }
+.sg-mobile-guild-options small { color: var(--sg-muted); font-size: .56rem; }
+.sg-mobile-guild-options .sg-add-guild-option { display: flex; justify-content: center; border-top: 1px solid var(--sg-border); border-radius: 0; color: var(--sg-lime); font-size: .62rem; }
+.sg-add-guild-option > span { font-size: 1rem; } }.sg-desktop-guild-tabs { display: flex; align-items: center; gap: 7px; overflow-x: auto; margin: 0 0 12px; padding: 1px 1px 5px; scrollbar-width: thin; }
+
+.sg-desktop-guild-tabs button { flex: 0 0 auto; min-height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--sg-border); border-radius: 8px; color: var(--sg-muted); background: var(--sg-panel); font: inherit; font-size: .69rem; font-weight: 650; cursor: pointer; }
+
+.sg-desktop-guild-tabs button.is-active { border-color: var(--sg-orange); color: var(--sg-text); background: linear-gradient(120deg,rgba(255,105,71,.19),rgba(217,245,106,.07)); box-shadow: inset 0 0 0 1px rgba(255,105,71,.12); }
+
+.sg-guild-tab-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--sg-lime); }
+
+.sg-current-chip { padding: 3px 5px; border: 1px solid rgba(217,245,106,.24); border-radius: 999px; color: var(--sg-lime); background: rgba(217,245,106,.06); font-size: .55rem; }
+
+.sg-tab-count { padding-left: 6px; border-left: 1px solid var(--sg-border); color: var(--sg-muted); font-size: .6rem; }
+
+.sg-no-guilds { padding: 8px 1px; color: var(--sg-muted); font-size: .72rem; }
+
+.sg-mobile-guild-switcher { display: none; }

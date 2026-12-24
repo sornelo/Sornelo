@@ -1,0 +1,128 @@
+.sg-section-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 540px);
+  margin: 0 0 13px;
+  padding: 4px;
+  border: 1px solid var(--sg-border);
+  border-radius: 10px;
+  background: var(--sg-panel);
+}
+
+.sg-section-tabs button {
+  min-width: 0;
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--sg-muted);
+  background: transparent;
+  font: inherit;
+  font-size: .71rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sg-section-tabs button.is-active {
+  border-color: rgba(255,105,71,.28);
+  color: var(--sg-text);
+  background: rgba(255,105,71,.1);
+}
+
+.sg-section-tabs button.is-active .sg-section-icon {
+  color: var(--sg-lime);
+}
+
+.sg-section-label-short {
+  display: none;
+}
+
+.sg-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .sg-section-tabs {
+    width: 100%;
+    margin-bottom: 9px;
+  }
+
+  .sg-section-tabs .sg-section-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sg-section-tabs button {
+    min-height: 39px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 3px;
+    font-size: .59rem;
+    white-space: nowrap;
+  }
+
+  .sg-section-label-long {
+    display: none;
+  }
+
+  .sg-section-label-short {
+    display: block;
+  }
+
+  .sg-mobile-nav {
+    position: fixed;
+    z-index: 30;
+    right: 9px;
+    bottom: max(7px, env(safe-area-inset-bottom));
+    left: 9px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding: 5px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 13px;
+    background: rgba(18,22,30,.96);
+    box-shadow: 0 10px 28px rgba(0,0,0,.4);
+    backdrop-filter: blur(14px);
+  }
+
+  .sg-mobile-nav a {
+    min-width: 0;
+    min-height: 48px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    color: var(--sg-muted);
+    text-decoration: none;
+    font-size: .58rem;
+    font-weight: 650;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .sg-mobile-nav-icon { width: 19px; height: 19px; }
+
+  .sg-mobile-nav a.is-current {
+    color: var(--sg-lime);
+    background: rgba(217,245,106,.07);
+  }
+}
+
+@media (max-width: 380px) {
+  .sg-section-tabs button {
+    font-size: .56rem;
+  }
+
+  .sg-mobile-nav a {
+    font-size: .58rem;
+    letter-spacing: -.025em;
+  }
+}

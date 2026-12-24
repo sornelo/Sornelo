@@ -1,0 +1,162 @@
+@media (max-width: 760px) {
+.sornelo-habit-card-heading > .sornelo-habit-kind { grid-column: 1; }
+.sornelo-habit-card-heading > .sornelo-habit-points-badge { grid-column: 3; }
+.sornelo-habit-score-card { padding: 12px; border-radius: 10px; }
+.sornelo-habit-score-card > p { display: none; }
+.sornelo-habit-score-copy h2 { font-size: .8rem; }
+.sornelo-habit-score-copy > strong { font-size: 1.55rem; }
+.sornelo-habit-list { gap: 7px; margin-top: 10px; }
+.sornelo-habit-list-heading { font-size: .69rem; }
+.sornelo-habit-card { padding: 10px; border-radius: 9px; }
+.sornelo-habit-card-heading { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: 5px; }
+.sornelo-habit-card-heading > h3 { grid-column: 2; min-width: 0; font-size: .81rem; line-height: 1.25; }
+.sornelo-habit-card-heading > .sornelo-habit-delete { grid-column: 4; width: 27px; height: 27px; }
+.sornelo-habit-streak { display: none; }
+.sornelo-habit-status-options { gap: 5px; margin-top: 8px; }
+.sornelo-habit-status { min-height: 38px; padding: 5px 6px; font-size: .72rem; }
+.sornelo-add-habit-form { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 11px; }
+.sornelo-add-habit-field:first-child { grid-column: 1 / -1; }
+.sornelo-add-habit-actions { grid-column: 1 / -1; }
+.sornelo-add-habit-actions { justify-content: flex-end; } }.sornelo-habit-score-card { padding: 19px 20px 17px; border: 1px solid var(--habits-border); border-radius: 13px; background: var(--habits-panel); }
+
+@media (max-width: 380px) {
+.sornelo-habit-card-heading { grid-template-columns: auto minmax(0,1fr) auto; grid-template-areas: "kind points delete" "title title title"; }
+.sornelo-habit-card-heading > .sornelo-habit-kind { grid-area: kind; }
+.sornelo-habit-card-heading > h3 { grid-area: title; grid-column: 1 / -1; }
+.sornelo-habit-card-heading > .sornelo-habit-points-badge { grid-area: points; justify-self: end; }
+.sornelo-habit-card-heading > .sornelo-habit-delete { grid-area: delete; }
+}.sornelo-habit-score-card { padding: 19px 20px 17px; border: 1px solid var(--habits-border); border-radius: 13px; background: var(--habits-panel); }
+
+.sornelo-habit-score-copy { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+.sornelo-habit-score-copy h2 { margin: 4px 0 0; color: var(--habits-text); font-size: .94rem; font-weight: 650; }
+
+.sornelo-habit-score-copy > strong { color: var(--habits-orange); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; }
+
+.sornelo-habit-score-card > p { margin: 10px 0 0; color: var(--habits-muted); font-size: .76rem; }
+
+.sornelo-habit-list { display: grid; gap: 9px; margin-top: 14px; }
+
+.sornelo-habit-list-heading { display: flex; justify-content: space-between; gap: 12px; margin: 2px 1px 0; color: var(--habits-muted); font-size: .75rem; }
+
+.sornelo-habit-card { min-width: 0; padding: 14px 15px; border: 1px solid var(--habits-border); border-radius: 11px; background: var(--habits-panel); }
+
+.sornelo-habit-card-heading { min-width: 0; display: flex; align-items: center; gap: 10px; }
+
+.sornelo-habit-card-heading h3 { min-width: 0; flex: 1; margin: 0; color: var(--habits-text); font-size: .93rem; font-weight: 650; line-height: 1.35; }
+
+.sornelo-habit-streak { color: var(--habits-muted); font-size: .71rem; white-space: nowrap; }
+
+.sornelo-habit-status-options { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-top: 11px; }
+
+.sornelo-habit-status { min-height: 34px; padding: 6px 10px; border: 1px solid transparent; border-radius: 7px; color: #b2b8c2; background: var(--habits-raised); font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; transition: border-color 150ms, color 150ms, background 150ms; }
+
+.sornelo-habit-status:hover { border-color: rgba(226,232,240,.18); color: var(--habits-text); }
+
+.sornelo-habit-status.is-selected.is-done { border-color: rgba(217,245,106,.42); color: var(--habits-lime); background: rgba(217,245,106,.12); }
+
+.sornelo-habit-status.is-selected.is-avoided { border-color: rgba(217,245,106,.42); color: var(--habits-lime); background: rgba(217,245,106,.12); }
+
+.sornelo-habit-status.is-selected.is-partial { border-color: rgba(255,105,71,.42); color: #ffae95; background: rgba(255,105,71,.12); }
+
+.sornelo-habit-status.is-selected.is-slipped { border-color: rgba(255,105,71,.42); color: #ffae95; background: rgba(255,105,71,.12); }
+
+.sornelo-habit-status.is-selected.is-missed { border-color: rgba(226,108,108,.42); color: #ff9999; background: rgba(226,108,108,.12); }
+
+.sornelo-habit-status.is-selected.is-relapsed { border-color: rgba(226,108,108,.42); color: #ff9999; background: rgba(226,108,108,.12); }
+
+.sornelo-add-habit-trigger { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 13px; border: 1px dashed rgba(226,232,240,.22); border-radius: 10px; color: #b9c0ca; background: transparent; font: inherit; font-size: .84rem; cursor: pointer; transition: color 150ms, border-color 150ms, background 150ms; }
+
+.sornelo-add-habit-trigger:hover { border-color: rgba(255,105,71,.5); color: var(--habits-text); background: rgba(255,105,71,.04); }
+
+.sornelo-add-habit-trigger:disabled { opacity: .62; cursor: not-allowed; }
+
+.sornelo-add-habit-trigger > span { color: var(--habits-orange); font-size: 1.2rem; line-height: 1; }
+
+.sornelo-add-habit-form { display: grid; grid-template-columns: minmax(0,1.4fr) repeat(3,minmax(105px,.65fr)) auto; align-items: end; gap: 11px; margin-top: 13px; padding: 15px; border: 1px solid var(--habits-border); border-radius: 10px; background: var(--habits-panel); }
+
+.sornelo-add-habit-field { min-width: 0; display: grid; gap: 6px; color: var(--habits-muted); font-size: .72rem; font-weight: 600; }
+
+.sornelo-add-habit-field input { width: 100%; min-height: 39px; padding: 8px 10px; border: 1px solid rgba(226,232,240,.18); border-radius: 7px; outline: none; color: var(--habits-text); background: #0d1118; font: inherit; font-size: .79rem; }
+
+.sornelo-add-habit-field select { width: 100%; min-height: 39px; padding: 8px 10px; border: 1px solid rgba(226,232,240,.18); border-radius: 7px; outline: none; color: var(--habits-text); background: #0d1118; font: inherit; font-size: .79rem; }
+
+.sornelo-add-habit-field input:focus { border-color: var(--habits-orange); box-shadow: 0 0 0 3px rgba(255,105,71,.11); }
+
+.sornelo-add-habit-field select:focus { border-color: var(--habits-orange); box-shadow: 0 0 0 3px rgba(255,105,71,.11); }
+
+.sornelo-add-habit-field input::placeholder { color: #69717d; }
+
+.sornelo-add-habit-actions { display: flex; gap: 7px; }
+
+@media (max-width: 520px) {
+.sornelo-habit-card { padding: 9px; } }
+
+@media (max-width: 380px) {
+.sornelo-add-habit-form { grid-template-columns: 1fr; }
+.sornelo-add-habit-field:first-child { grid-column: auto; }
+.sornelo-add-habit-actions { grid-column: auto; }
+.sornelo-add-habit-actions { justify-content: flex-end; } }
+
+.sornelo-habit-delete { width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid transparent; border-radius: 7px; color: #737b88; background: transparent; cursor: pointer; }
+
+.sornelo-habit-delete:hover { border-color: rgba(226,108,108,.28); color: #ff9999; background: rgba(226,108,108,.08); }
+
+.sornelo-habit-delete svg { width: 17px; height: 17px; }
+
+@media (max-width: 760px) {
+  .sornelo-habit-card-heading {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .sornelo-habit-card-heading > h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: .84rem;
+  }
+
+  .sornelo-habit-list { gap: 10px; }
+
+  .sornelo-habit-status-options { gap: 6px; }
+
+  .sornelo-habit-status {
+    min-height: 40px;
+    padding: 5px 4px;
+    font-size: .72rem;
+  }
+
+  .sornelo-add-habit-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 9px;
+    padding: 13px;
+  }
+
+  .sornelo-add-habit-field:first-child,
+  .sornelo-add-habit-actions { grid-column: 1 / -1; }
+
+  .sornelo-add-habit-field input,
+  .sornelo-add-habit-field select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .sornelo-add-habit-actions > button { flex: 1; }
+}
+
+@media (max-width: 380px) {
+  .sornelo-habit-card-heading {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "kind points delete" "title title title";
+    gap: 7px;
+  }
+
+  .sornelo-habit-card-heading > .sornelo-habit-kind { grid-area: kind; }
+  .sornelo-habit-card-heading > h3 { grid-area: title; }
+  .sornelo-habit-card-heading > .sornelo-habit-points-badge { grid-area: points; justify-self: end; }
+  .sornelo-habit-card-heading > .sornelo-habit-delete { grid-area: delete; }
+  .sornelo-add-habit-form { grid-template-columns: minmax(0, 1fr); }
+  .sornelo-add-habit-field:first-child,
+  .sornelo-add-habit-actions { grid-column: auto; }
+}

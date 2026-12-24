@@ -1,0 +1,17 @@
+.sornelo-invite-notifications { margin: 16px 0 0; padding: 13px 15px; border: 1px solid rgba(217,245,106,.25); border-radius: 11px; color: #f5f3ec; background: rgba(217,245,106,.045); font-family: 'DM Sans',system-ui,sans-serif; }
+.sornelo-invite-notification-heading { display: flex; align-items: center; gap: 8px; color: #d9f56a; font-size: .8rem; }
+.sornelo-invite-notification-dot { width: 7px; height: 7px; border-radius: 50%; background: #d9f56a; box-shadow: 0 0 10px rgba(217,245,106,.6); }
+.sornelo-invite-notification { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; }
+.sornelo-invite-notification + .sornelo-invite-notification { margin-top: 9px; border-top: 1px solid rgba(226,232,240,.1); }
+.sornelo-invite-notification p, .sornelo-invite-notifications > p { margin: 0; color: #d2d6dc; font-size: .76rem; line-height: 1.5; }
+.sornelo-invite-notification > div { display: flex; flex: 0 0 auto; gap: 7px; }
+.sornelo-invite-notification button { min-height: 34px; padding: 6px 10px; border: 1px solid #d9f56a; border-radius: 7px; color: #11151d; background: #d9f56a; font: inherit; font-size: .69rem; font-weight: 700; cursor: pointer; }
+.sornelo-invite-notification button.is-quiet { border-color: rgba(226,232,240,.18); color: #d2d6dc; background: transparent; }
+.sornelo-invite-notification button:disabled { opacity: .6; cursor: wait; }
+.sornelo-invite-skeleton { display: grid; gap: 7px; margin: 16px 0 0; }
+.sornelo-invite-skeleton span { height: 10px; overflow: hidden; border-radius: 99px; background: linear-gradient(90deg,#151a23,#222a35,#151a23); background-size: 200% 100%; animation: invite-notification-shimmer 1.5s linear infinite; }
+.sornelo-invite-skeleton span:first-child { width: 160px; }
+.sornelo-invite-skeleton span:last-child { width: min(65%,460px); }
+@keyframes invite-notification-shimmer { to { background-position: -200% 0; } }
+@media (max-width: 580px) { .sornelo-invite-notification { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .sornelo-invite-skeleton span { animation: none; } }

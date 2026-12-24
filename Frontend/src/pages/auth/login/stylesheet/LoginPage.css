@@ -1,0 +1,446 @@
+.laag-auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #f5f3ec;
+  background: #090909;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 64px 64px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.laag-auth-page,
+.laag-auth-page *,
+.laag-auth-page *::before,
+.laag-auth-page *::after {
+  box-sizing: border-box;
+}
+
+.laag-auth-container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.laag-auth-header {
+  border-bottom: 1px solid #242424;
+  background: rgba(9,9,9,.92);
+}
+
+.laag-auth-header-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.laag-auth-brand {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f3ec;
+  text-decoration: none;
+}
+
+.laag-auth-brand-mark {
+  width: 48px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.laag-auth-brand-wordmark {
+  width: 62px;
+  height: 25px;
+}
+
+.laag-auth-back {
+  color: #d4d0c8;
+  font-size: .84rem;
+  text-underline-offset: 4px;
+}
+
+.laag-auth-back:hover { color: #eaff3d; }
+
+.laag-auth-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+}
+
+.laag-auth-grid {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  justify-content: center;
+}
+
+.laag-auth-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(20px, 5vw, 34px);
+  border: 1px solid #363636;
+  border-radius: 12px;
+  background: #141414;
+  box-shadow: 0 20px 54px rgba(0,0,0,.5);
+}
+
+.laag-auth-card::before {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 68px;
+  height: 3px;
+  background: #ff5429;
+  content: '';
+}
+
+.laag-auth-heading {
+  margin: 0 0 22px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.8rem, 8vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.laag-auth-alert {
+  margin-bottom: 16px;
+  padding: 11px 12px;
+  border: 1px solid #ff5429;
+  border-radius: 7px;
+  color: #f5f3ec;
+  background: rgba(255,84,41,.12);
+  font-size: .86rem;
+}
+
+.laag-auth-alert--verification {
+  display: grid;
+  gap: 5px;
+  border-color: rgba(234, 255, 61, .55);
+  color: #e2dfd6;
+  background: rgba(234, 255, 61, .07);
+  line-height: 1.45;
+}
+
+.laag-auth-alert--verification strong {
+  color: #eaff3d;
+}
+
+.laag-auth-alert--verification small {
+  color: #aaa69e;
+  font-size: .76rem;
+  overflow-wrap: anywhere;
+}
+
+.laag-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.laag-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.laag-field-label {
+  color: #f5f3ec;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.laag-auth-recovery-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -5px;
+}
+
+.laag-forgot-link {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  color: #aaa69e;
+  font-size: .78rem;
+  text-underline-offset: 3px;
+}
+
+.laag-forgot-link:hover {
+  color: #eaff3d;
+}
+
+.laag-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #363636;
+  border-radius: 7px;
+  outline: none;
+  color: #f5f3ec;
+  background: #090909;
+  font: inherit;
+  font-size: .95rem;
+}
+
+.laag-login-password-control {
+  position: relative;
+}
+
+.laag-login-password-control .laag-input {
+  padding-right: 64px;
+}
+
+.laag-login-password-control button {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  padding: 5px 7px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 5px;
+  color: #eaff3d;
+  background: transparent;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.laag-input::placeholder { color: #777; }
+.laag-input:focus { border-color: #ff5429; box-shadow: 0 0 0 3px rgba(255,84,41,.16); }
+
+.laag-submit-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 3px;
+  padding: 12px 18px;
+  border: 1px solid #ff5429;
+  border-radius: 7px;
+  color: #090909;
+  background: #ff5429;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.laag-submit-btn:hover:not(:disabled) { background: #ff6944; }
+.laag-submit-btn:disabled { opacity: .65; cursor: wait; }
+
+.laag-auth-footer-note {
+  margin: 18px 0 0;
+  color: #999;
+  font-size: .82rem;
+  text-align: center;
+}
+
+.laag-auth-footer-link {
+  color: #eaff3d;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+  .laag-auth-main { padding: 32px 0; }
+  .laag-auth-grid {
+    max-width: 460px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .laag-auth-page .auth-showcase { display: none; }
+}
+
+.laag-auth-page a:focus-visible,
+.laag-auth-page button:focus-visible,
+.laag-auth-page input:focus-visible {
+  outline: 2px solid #eaff3d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .laag-auth-header-inner { min-height: 60px; }
+  .laag-auth-brand-mark { width: 40px; height: 28px; }
+  .laag-auth-brand-wordmark { width: 54px; height: 22px; }
+  .laag-auth-back { font-size: .76rem; }
+  .laag-auth-main { padding: 20px 0; }
+  .laag-auth-container { width: calc(100% - 28px); }
+  .laag-auth-card { padding: 21px 17px; }
+  .laag-auth-heading { margin-bottom: 18px; }
+  .laag-auth-form { gap: 14px; }
+  .laag-input { min-height: 46px; }
+}
+
+@media (max-width: 560px) {
+  .laag-auth-page {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .laag-auth-header-inner {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .laag-auth-back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: .76rem;
+  }
+
+  .laag-auth-main {
+    align-items: start;
+    padding: 14px 0 max(28px, env(safe-area-inset-bottom));
+  }
+
+  .laag-auth-grid {
+    gap: 12px;
+  }
+
+  .laag-auth-page .auth-showcase {
+    min-height: 0;
+    display: flex;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .laag-auth-page .auth-showcase-eyebrow {
+    font-size: .64rem;
+    letter-spacing: .11em;
+  }
+
+  .laag-auth-page .auth-showcase h2 {
+    margin: 8px 0 0;
+    font-size: clamp(1.45rem, 6.6vw, 1.8rem);
+    line-height: 1;
+  }
+
+  .laag-auth-page .auth-showcase-description,
+  .laag-auth-page .auth-showcase-progress,
+  .laag-auth-page .auth-showcase-list,
+  .laag-auth-page .auth-showcase-orbit {
+    display: none;
+  }
+
+  .laag-auth-page .auth-showcase-progress {
+    display: block;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .laag-auth-page .auth-showcase-progress-note {
+    display: none;
+  }
+
+  .laag-auth-page .auth-showcase-progress-top {
+    font-size: .68rem;
+  }
+
+  .laag-auth-page .auth-showcase-progress-top strong {
+    font-size: 1.15rem;
+  }
+
+  .laag-auth-page .auth-showcase-progress-track {
+    height: 5px;
+    margin-top: 8px;
+  }
+
+  .laag-auth-card {
+    padding: 20px 18px;
+    border-radius: 13px;
+    border-color: transparent;
+    background: linear-gradient(145deg, #171717, #111);
+    box-shadow: none;
+  }
+
+  .laag-auth-heading {
+    margin-bottom: 16px;
+    font-size: clamp(1.75rem, 7.5vw, 2rem);
+  }
+
+  .laag-auth-form {
+    gap: 12px;
+  }
+
+  .laag-field-label {
+    font-size: .78rem;
+  }
+
+  .laag-input {
+    min-height: 46px;
+    padding: 10px 12px;
+    border-color: transparent;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  .laag-forgot-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    font-size: .72rem;
+    white-space: nowrap;
+  }
+
+  .laag-submit-btn {
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .laag-auth-footer-note {
+    margin-top: 15px;
+    font-size: .76rem;
+    line-height: 1.5;
+  }
+
+  .laag-auth-page .auth-showcase {
+    padding: 13px 16px;
+    border-color: transparent;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  .laag-auth-page .auth-showcase::before,
+  .laag-auth-page .auth-showcase::after {
+    display: none;
+  }
+
+  .laag-auth-page .auth-showcase-eyebrow {
+    font-size: .58rem;
+  }
+
+  .laag-auth-page .auth-showcase h2 {
+    margin-top: 6px;
+    font-size: clamp(1.28rem, 5.8vw, 1.5rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .laag-auth-container {
+    width: calc(100% - 24px);
+  }
+
+  .laag-auth-card {
+    padding: 18px 15px;
+  }
+
+  .laag-auth-recovery-row {
+    margin-top: -3px;
+  }
+}

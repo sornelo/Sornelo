@@ -1,0 +1,4 @@
+ALTER TABLE users
+  ADD COLUMN verification_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN password_reset_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN password_reset_sent_at DATETIME NULL;

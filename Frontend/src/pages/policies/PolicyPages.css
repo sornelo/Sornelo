@@ -1,0 +1,74 @@
+.sornelo-policy-page {
+  min-height: 100vh;
+  padding: 0 clamp(18px, 5vw, 64px) 48px;
+  color: #f5f3ec;
+  background: #090b10;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.sornelo-policy-page * { box-sizing: border-box; }
+
+.sornelo-policy-header {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(226, 232, 240, .14);
+}
+
+.sornelo-policy-brand {
+  color: #f5f3ec;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: .035em;
+  text-decoration: none;
+}
+
+.sornelo-policy-brand span { color: #ff6947; }
+.sornelo-policy-signup { color: #d9f56a; font-size: .84rem; text-underline-offset: 4px; }
+
+.sornelo-policy-content {
+  width: min(820px, 100%);
+  margin: 42px auto 0;
+  padding: clamp(22px, 5vw, 46px);
+  border: 1px solid rgba(226, 232, 240, .14);
+  border-radius: 16px;
+  background: #151922;
+  line-height: 1.7;
+}
+
+.sornelo-policy-draft {
+  display: grid;
+  gap: 3px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 105, 71, .4);
+  border-radius: 9px;
+  color: #ffb2a1;
+  background: rgba(255, 105, 71, .08);
+  font-size: .85rem;
+}
+
+.sornelo-policy-version { margin: 26px 0 3px; color: #9aa2af; font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.sornelo-policy-content h1 { margin: 0 0 16px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(2.3rem, 7vw, 3.4rem); line-height: 1; }
+.sornelo-policy-content h2 { margin: 30px 0 8px; font-size: 1.08rem; }
+.sornelo-policy-content p, .sornelo-policy-content li { color: #c4c9d2; font-size: .92rem; }
+.sornelo-policy-content li + li { margin-top: 9px; }
+.sornelo-policy-content ul { padding-left: 22px; }
+.sornelo-policy-content a { color: #d9f56a; text-underline-offset: 3px; }
+.sornelo-policy-content code { color: #ffae99; }
+.sornelo-policy-content strong { color: #f5f3ec; }
+.sornelo-policy-lead { color: #e4e7ed !important; font-size: 1.02rem !important; }
+.sornelo-policy-contact { margin-top: 34px; padding-top: 4px; border-top: 1px solid rgba(226, 232, 240, .14); }
+.sornelo-policy-contact h2 { margin-top: 22px; }
+.sornelo-policy-bottom-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(226, 232, 240, .14); font-size: .82rem; }
+.sornelo-account-deleted { margin-top: clamp(38px, 10vh, 100px); }
+.sornelo-policy-return { display: inline-block; margin-top: 16px; padding: 10px 14px; border: 1px solid rgba(217, 245, 106, .35); border-radius: 8px; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .sornelo-policy-page { padding: 0 13px 24px; }
+  .sornelo-policy-header { min-height: 58px; }
+  .sornelo-policy-content { margin-top: 16px; padding: 20px 17px; border-radius: 12px; }
+  .sornelo-policy-content p, .sornelo-policy-content li { font-size: .88rem; }
+}

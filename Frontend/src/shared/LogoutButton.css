@@ -1,0 +1,49 @@
+.sornelo-logout-control {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.sornelo-logout-button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 105, 71, .34);
+  border-radius: 9px;
+  color: #d0a399;
+  background: rgba(255, 105, 71, .035);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms, border-color 150ms, background 150ms;
+}
+
+.sornelo-logout-button:hover:not(:disabled) {
+  border-color: rgba(255, 105, 71, .7);
+  color: #ff9b82;
+  background: rgba(255, 105, 71, .1);
+}
+
+.sornelo-logout-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.sornelo-logout-error {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 28px));
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 105, 71, .35);
+  border-radius: 8px;
+  color: #ffd4c9;
+  background: #171a21;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  font-size: .72rem;
+  line-height: 1.4;
+}

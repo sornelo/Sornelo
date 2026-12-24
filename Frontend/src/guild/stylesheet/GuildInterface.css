@@ -1,0 +1,81 @@
+
+
+.sg-panel-icon { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(217,245,106,.22); border-radius: 8px; color: var(--sg-lime); background: rgba(217,245,106,.06); font-size: 1rem; }
+
+.sg-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.sg-panel-heading h2 { margin: 3px 0 0; font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: 1.45rem; font-weight: 850; line-height: 1.05; }
+
+.sg-panel-heading h2 span { padding: 3px 6px; border: 1px solid var(--sg-border); border-radius: 6px; color: var(--sg-muted); font-family: 'DM Sans',system-ui,sans-serif; font-size: .61rem; font-weight: 650; vertical-align: middle; }
+
+.sg-panel-description { margin: 5px 0 10px; color: var(--sg-muted); font-size: .66rem; line-height: 1.4; }
+
+@media (max-width: 640px) {
+.sg-panel-heading h2 { font-size: 1.23rem; }
+.sg-panel-description { margin: 4px 0 8px; font-size: .61rem; }
+.sg-invite-form .sg-primary-button { width: 100%; }
+.sg-member-card { grid-template-columns: 29px minmax(0,1fr) auto; gap: 7px; padding: 7px; }
+.sg-member-name-line h3 { font-size: .69rem; }
+.sg-member-level-line { font-size: .55rem; }
+.sg-invite-block { margin-top: 9px; padding-top: 8px; }
+.sg-invite-heading h3 { font-size: .69rem; }
+.sg-invite-heading p { font-size: .57rem; }
+.sg-invite-form { grid-template-columns: 1fr; } }
+
+.sg-leader-badge { padding: 2px 5px; border: 1px solid rgba(217,245,106,.23); border-radius: 999px; color: var(--sg-lime); background: rgba(217,245,106,.06); font-size: .53rem; font-weight: 700; }
+
+.sg-invite-form .sg-primary-button { min-height: 36px; padding: 7px 9px; font-size: .65rem; }
+
+.sg-watch-habits { min-height: 29px; display: inline-flex; align-items: center; gap: 5px; margin: -3px 0 9px; padding: 5px 8px; border: 1px solid rgba(255,105,71,.25); border-radius: 6px; color: var(--sg-text); background: rgba(255,105,71,.06); font: inherit; font-size: .61rem; font-weight: 650; cursor: pointer; }
+
+.sg-watch-habits span { color: var(--sg-orange); }
+
+.sg-watch-habits:hover { border-color: var(--sg-orange); background: rgba(255,105,71,.12); }
+
+.sg-roster { display: grid; gap: 6px; }
+
+.sg-member-card { min-width: 0; display: grid; grid-template-columns: 32px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--sg-border); border-radius: 8px; background: var(--sg-card); }
+.sg-avatar-photo { width: 100%; height: 100%; display: block; border-radius: inherit; object-fit: cover; }
+.sg-member-actions { display: flex; align-items: center; gap: 5px; }
+.sg-kick-button { min-height: 29px; padding: 5px 7px; border: 1px solid rgba(255,105,71,.27); border-radius: 6px; color: #ffab99; background: rgba(255,105,71,.07); font: inherit; font-size: .61rem; font-weight: 650; cursor: pointer; }
+.sg-kick-button:hover { border-color: var(--sg-orange); color: var(--sg-text); }
+
+.sg-member-info { min-width: 0; }
+
+.sg-member-name-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+
+.sg-member-name-line h3 { overflow: hidden; margin: 0; color: var(--sg-text); font-size: .73rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+
+.sg-member-level-line { display: flex; justify-content: space-between; gap: 8px; margin: 5px 0 4px; color: var(--sg-muted); font-size: .58rem; }
+
+.sg-member-level-line span:first-child { color: var(--sg-lime); font-weight: 700; }
+
+.sg-meter { height: 4px; overflow: hidden; border-radius: 99px; background: #252c37; }
+
+.sg-meter > span { height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg,var(--sg-orange),#ff9a61); }
+
+.sg-invite-block { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--sg-border); }
+
+.sg-invite-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.sg-invite-heading h3 { margin: 0; font-size: .74rem; }
+
+.sg-invite-heading p { margin: 3px 0 0; color: var(--sg-muted); font-size: .61rem; line-height: 1.35; }
+
+.sg-invite-form { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 7px; margin-top: 9px; padding: 9px; border: 1px solid var(--sg-border); border-radius: 8px; background: rgba(255,255,255,.018); }
+
+.sg-pending-list { margin-top: 9px; }
+
+.sg-pending-list h4 { margin: 0 0 5px; color: var(--sg-muted); font-size: .62rem; }
+
+.sg-pending-list h4 span { color: var(--sg-lime); }
+
+.sg-pending-invite { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 0; border-top: 1px solid var(--sg-border); font-size: .63rem; }
+
+.sg-pending-invite > span:first-child { margin-right: auto; color: var(--sg-text); font-weight: 650; }
+
+.sg-pending-label { color: var(--sg-muted); font-size: .56rem; }
+
+.sg-pending-invite button { padding: 4px 6px; border: 1px solid var(--sg-border); border-radius: 5px; color: var(--sg-lime); background: var(--sg-raised); font: inherit; font-size: .57rem; cursor: pointer; }
+
+.sg-pending-invite button.sg-remove-invite { color: #ff9aa6; }

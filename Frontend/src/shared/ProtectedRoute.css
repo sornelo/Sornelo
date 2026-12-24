@@ -1,0 +1,11 @@
+.sornelo-protected-shell {
+  min-height: 100vh;
+  color: #f5f3ec;
+  background: #090b10;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.sornelo-protected-shell > .sornelo-invite-notifications {
+  width: min(calc(100% - 32px), 1180px);
+  margin: 16px auto 0;
+}

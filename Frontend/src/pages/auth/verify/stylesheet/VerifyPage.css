@@ -1,0 +1,458 @@
+/* =========================================================
+   SORNELO — ACCOUNT VERIFICATION PAGE (verify.css)
+   ========================================================= */
+
+.laag-verify-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: #090909;
+  color: #F5F3EC;
+  font-family: 'DM Sans', sans-serif;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 64px 64px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.laag-verify-page *,
+.laag-verify-page *::before,
+.laag-verify-page *::after {
+  box-sizing: border-box;
+}
+
+.laag-verify-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-right: max(24px, env(safe-area-inset-right));
+  padding-left: max(24px, env(safe-area-inset-left));
+}
+
+/* Top Bar */
+.laag-verify-header {
+  border-bottom: 1px solid #242424;
+  background-color: rgba(9, 9, 9, 0.92);
+}
+
+.laag-verify-header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: env(safe-area-inset-top);
+}
+
+.laag-verify-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F5F3EC;
+  text-decoration: none;
+}
+
+.laag-verify-brand-mark {
+  width: 58px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.laag-verify-brand-wordmark {
+  display: block;
+  height: 29px;
+  width: 68px;
+  flex-shrink: 0;
+}
+
+.laag-verify-back {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #999999;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.laag-verify-back:hover {
+  color: #EAFF3D;
+}
+
+/* Main Centered Layout */
+.laag-verify-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 7vh, 56px) 24px;
+}
+
+.laag-verify-card {
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  background-color: #141414;
+  border: 1px solid #363636;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.laag-verify-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 68px;
+  height: 3px;
+  background-color: #FF5429;
+}
+
+.laag-verify-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 52px;
+  height: 3px;
+  background-color: #EAFF3D;
+}
+
+.laag-verify-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #EAFF3D;
+  background: rgba(234, 255, 61, 0.08);
+  border: 1px solid rgba(234, 255, 61, 0.28);
+  padding: 5px 12px;
+  margin-bottom: 16px;
+}
+
+.laag-verify-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #FF5429;
+  box-shadow: 0 0 8px #FF5429;
+}
+
+.laag-verify-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 0.98;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.laag-verify-title span {
+  color: #FF5429;
+}
+
+.laag-verify-desc {
+  color: #999999;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+
+.laag-verify-email {
+  color: #F5F3EC;
+  font-weight: 700;
+}
+
+.laag-verify-alert {
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+.laag-verify-alert--error {
+  background-color: rgba(255, 84, 41, 0.12);
+  border-color: #FF5429;
+  color: #F5F3EC;
+}
+
+.laag-verify-alert--success {
+  background-color: rgba(234, 255, 61, 0.09);
+  border-color: #EAFF3D;
+  color: #EAFF3D;
+}
+
+/* 6-Digit Code Inputs */
+.laag-otp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.laag-otp-box {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  aspect-ratio: 1 / 1;
+  background-color: #090909;
+  border: 1px solid #363636;
+  color: #F5F3EC;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.laag-otp-box:focus {
+  border-color: #FF5429;
+  box-shadow: 0 0 0 2px rgba(255, 84, 41, 0.2);
+}
+
+.laag-otp-box.has-value {
+  border-color: rgba(234, 255, 61, 0.55);
+  color: #EAFF3D;
+}
+
+.laag-verify-field {
+  margin-bottom: 18px;
+}
+
+.laag-verify-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #d8d6ce;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.laag-verify-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background-color: #090909;
+  border: 1px solid #363636;
+  border-radius: 0;
+  color: #F5F3EC;
+  font: inherit;
+  outline: none;
+}
+
+.laag-verify-field input:focus {
+  border-color: #FF5429;
+  box-shadow: 0 0 0 2px rgba(255, 84, 41, 0.2);
+}
+
+.laag-verify-password-wrap {
+  display: flex;
+  align-items: stretch;
+}
+
+.laag-verify-password-wrap input {
+  min-width: 0;
+}
+
+.laag-verify-password-wrap button {
+  background: #202020;
+  border: 1px solid #363636;
+  border-left: 0;
+  color: #EAFF3D;
+  cursor: pointer;
+  padding: 0 14px;
+}
+
+.laag-verify-submit {
+  width: 100%;
+  min-height: 48px;
+  background-color: #FF5429;
+  color: #090909;
+  border: 1px solid #FF5429;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.laag-verify-submit:hover:not(:disabled) {
+  background-color: #ff6944;
+  box-shadow: 0 0 24px rgba(255, 84, 41, 0.25);
+  transform: translateY(-1px);
+}
+
+.laag-verify-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.laag-verify-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #242424;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: #999999;
+}
+
+.laag-resend-btn {
+  background: transparent;
+  border: none;
+  color: #EAFF3D;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+}
+
+.laag-resend-btn:disabled {
+  color: #666666;
+  cursor: not-allowed;
+}
+
+.laag-verify-link {
+  color: #999999;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.laag-verify-link:hover {
+  color: #F5F3EC;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .laag-verify-container {
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-left: max(16px, env(safe-area-inset-left));
+  }
+
+  .laag-verify-header-inner {
+    min-height: 62px;
+    gap: 10px;
+  }
+
+  .laag-verify-brand {
+    gap: 7px;
+    font-size: 1.35rem;
+  }
+
+  .laag-verify-brand-mark {
+    width: 44px;
+    height: 29px;
+  }
+
+  .laag-verify-brand-wordmark {
+    width: 60px;
+    height: 26px;
+  }
+
+  .laag-verify-back {
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  .laag-verify-main {
+    align-items: flex-start;
+    padding: 28px 14px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .laag-verify-card {
+    padding: 26px 18px;
+  }
+
+  .laag-otp-grid {
+    gap: clamp(5px, 2vw, 8px);
+    margin-bottom: 20px;
+  }
+
+  .laag-otp-box {
+    font-size: clamp(1.35rem, 7vw, 1.65rem);
+  }
+
+  .laag-verify-title {
+    font-size: clamp(2.1rem, 10vw, 2.5rem);
+  }
+
+  .laag-verify-desc {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .laag-verify-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 18px;
+    padding-top: 12px;
+  }
+
+  .laag-resend-btn,
+  .laag-verify-link {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .laag-verify-container {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .laag-verify-brand {
+    gap: 5px;
+  }
+
+  .laag-verify-brand-mark {
+    width: 36px;
+  }
+
+  .laag-verify-brand-wordmark {
+    width: 52px;
+  }
+
+  .laag-verify-back {
+    font-size: 0.76rem;
+  }
+
+  .laag-verify-main {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .laag-verify-card {
+    padding: 22px 14px;
+  }
+}

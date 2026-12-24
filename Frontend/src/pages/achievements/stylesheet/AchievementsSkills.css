@@ -1,0 +1,162 @@
+.sornelo-as-page {
+  --as-bg: #090b10;
+  --as-panel: #11151d;
+  --as-raised: #1b222d;
+  --as-border: rgba(226, 232, 240, .11);
+  --as-text: #f5f3ec;
+  --as-muted: #9299a6;
+  --as-orange: #ff6947;
+  --as-lime: #d9f56a;
+  min-height: 100vh;
+  padding: 0 28px 64px;
+  color: var(--as-text);
+  background-color: var(--as-bg);
+  background-image: linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.sornelo-as-page *, .sornelo-as-page *::before, .sornelo-as-page *::after { box-sizing: border-box; }
+.sornelo-as-container { width: min(100%, 1180px); margin: 0 auto; }
+.sornelo-as-header { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--as-border); }
+.sornelo-as-brand { flex: 0 0 auto; color: var(--as-text); font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: 1.32rem; font-weight: 900; letter-spacing: .07em; text-decoration: none; }
+.sornelo-as-brand span { color: var(--as-orange); }
+.sornelo-as-nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+.sornelo-as-nav a { padding: 9px 12px; border: 1px solid transparent; border-radius: 9px; color: var(--as-muted); font-size: .8rem; font-weight: 600; text-decoration: none; transition: color 150ms,background 150ms,border-color 150ms; }
+.sornelo-as-nav a:hover, .sornelo-as-nav a.is-current { border-color: var(--as-border); color: var(--as-text); background: rgba(255,255,255,.035); }
+.sornelo-as-nav a.is-current { box-shadow: inset 0 -2px var(--as-orange); }
+.sornelo-as-content { width: min(100%, 1060px); margin: 32px auto 0; }
+.sornelo-as-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.sornelo-as-eyebrow, .sornelo-as-section-label { display: block; color: var(--as-lime); font-size: .67rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.sornelo-as-page-heading h1 { margin: 5px 0 0; color: var(--as-text); font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: clamp(2rem,4vw,2.65rem); font-weight: 900; letter-spacing: -.025em; line-height: 1.02; }
+.sornelo-as-page-heading h1 span { color: var(--as-orange); }
+.sornelo-as-page-heading p { margin: 5px 0 0; color: var(--as-muted); font-size: .86rem; }
+.sornelo-as-builder-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); align-items: start; gap: 14px; }
+.sornelo-as-panel { min-width: 0; padding: 17px; border: 1px solid var(--as-border); border-radius: 13px; background: rgba(17,21,29,.96); }
+.sornelo-as-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+.sornelo-as-panel-heading h2 { margin: 3px 0 0; font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: 1.42rem; font-weight: 850; line-height: 1.05; }
+.sornelo-as-add-button { min-height: 36px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 10px; border: 1px solid rgba(255,105,71,.42); border-radius: 8px; color: var(--as-text); background: rgba(255,105,71,.09); font: inherit; font-size: .72rem; font-weight: 650; cursor: pointer; transition: background 140ms,border-color 140ms; }
+.sornelo-as-add-button:hover { border-color: var(--as-orange); background: rgba(255,105,71,.16); }
+.sornelo-as-add-button > span { color: var(--as-orange); font-size: 1rem; line-height: 1; }
+.sornelo-as-skill-list, .sornelo-as-custom-list { display: grid; gap: 8px; }
+.sornelo-as-skill-card { padding: 11px 12px; border: 1px solid var(--as-border); border-radius: 9px; background: #0c1017; }
+.sornelo-as-skill-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sornelo-as-skill-category { color: var(--as-muted); font-size: .65rem; }
+.sornelo-as-skill-level { color: var(--as-lime); font-size: .69rem; font-weight: 700; }
+.sornelo-as-skill-card h3 { margin: 4px 0 8px; color: var(--as-text); font-size: .83rem; font-weight: 650; }
+.sornelo-as-skill-progress-copy { display: flex; justify-content: space-between; margin-bottom: 5px; color: var(--as-muted); font-size: .64rem; }
+.sornelo-as-progress { height: 5px; overflow: hidden; border-radius: 99px; background: #252c37; }
+.sornelo-as-progress > span { height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg,var(--as-orange),#ff9a61); }
+.sornelo-as-practice-button { min-height: 29px; display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 4px 8px; border: 1px solid rgba(255,105,71,.28); border-radius: 7px; color: var(--as-text); background: rgba(255,105,71,.06); font: inherit; font-size: .65rem; font-weight: 650; cursor: pointer; transition: background 140ms,border-color 140ms; }
+.sornelo-as-practice-button:hover { border-color: var(--as-orange); background: rgba(255,105,71,.13); }
+.sornelo-as-practice-button span { color: var(--as-muted); font-size: .61rem; font-weight: 500; }
+.sornelo-as-skill-actions { display: flex; align-items: center; gap: 7px; }
+.sornelo-as-delete-button { min-height: 29px; margin-top: 8px; padding: 4px 8px; border: 1px solid rgba(255,105,71,.3); border-radius: 7px; color: #ff9a82; background: rgba(255,105,71,.04); font: inherit; font-size: .65rem; font-weight: 650; cursor: pointer; }
+.sornelo-as-delete-button:hover:not(:disabled) { border-color: var(--as-orange); color: var(--as-text); background: rgba(255,105,71,.13); }
+.sornelo-as-delete-button:disabled { opacity: .55; cursor: wait; }
+.sornelo-as-form { display: grid; gap: 9px; margin: 0 0 12px; padding: 11px; border: 1px solid var(--as-border); border-radius: 9px; background: #0c1017; }
+.sornelo-as-form label { display: grid; gap: 5px; color: var(--as-muted); font-size: .69rem; font-weight: 600; }
+.sornelo-as-form input, .sornelo-as-form select { width: 100%; min-height: 37px; padding: 8px 10px; border: 1px solid rgba(226,232,240,.16); border-radius: 7px; outline: none; color: var(--as-text); color-scheme: dark; background: var(--as-panel); font: inherit; font-size: .77rem; }
+.sornelo-as-form input:focus, .sornelo-as-form select:focus { border-color: var(--as-orange); box-shadow: 0 0 0 3px rgba(255,105,71,.1); }
+.sornelo-as-form input::placeholder { color: #727b88; }
+.sornelo-as-form-actions { display: flex; justify-content: flex-end; gap: 7px; }
+.sornelo-as-quiet-button, .sornelo-as-submit-button { min-height: 35px; padding: 7px 11px; border: 1px solid rgba(226,232,240,.16); border-radius: 7px; color: var(--as-text); background: var(--as-raised); font: inherit; font-size: .72rem; font-weight: 650; cursor: pointer; }
+.sornelo-as-submit-button { border-color: var(--as-orange); color: #17100e; background: var(--as-orange); }
+.sornelo-as-submit-button:disabled { opacity: .5; cursor: not-allowed; }
+.sornelo-as-custom-empty { min-height: 144px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 12px; border: 1px dashed rgba(226,232,240,.17); border-radius: 9px; text-align: center; }
+.sornelo-as-empty-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(255,105,71,.28); border-radius: 9px; color: var(--as-orange); background: rgba(255,105,71,.07); font-size: 1.05rem; }
+.sornelo-as-custom-empty p { max-width: 230px; margin: 0; color: var(--as-muted); font-size: .73rem; line-height: 1.45; }
+.sornelo-as-custom-card { min-width: 0; display: flex; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--as-border); border-radius: 9px; background: #0c1017; }
+.sornelo-as-custom-card .sornelo-as-delete-button { flex: 0 0 auto; margin-top: 0; }
+.sornelo-as-custom-mark { width: 27px; height: 27px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 8px; color: var(--as-orange); background: rgba(255,105,71,.1); }
+.sornelo-as-custom-card > div { min-width: 0; flex: 1; }
+.sornelo-as-custom-card h3 { overflow: hidden; margin: 0; color: var(--as-text); font-size: .79rem; text-overflow: ellipsis; white-space: nowrap; }
+.sornelo-as-custom-card p { overflow: hidden; margin: 3px 0 0; color: var(--as-muted); font-size: .67rem; text-overflow: ellipsis; white-space: nowrap; }
+.sornelo-as-locked-pill { flex: 0 0 auto; padding: 4px 8px; border: 1px solid rgba(226,232,240,.15); border-radius: 999px; color: var(--as-muted); background: rgba(255,255,255,.025); font-size: .63rem; font-weight: 650; white-space: nowrap; }
+.sornelo-as-badge-card.is-earned .sornelo-as-locked-pill { border-color: rgba(217,245,106,.28); color: var(--as-lime); background: rgba(217,245,106,.07); }
+.sornelo-as-empty { margin: 0; padding: 20px 12px; border: 1px dashed rgba(226,232,240,.17); border-radius: 9px; color: var(--as-muted); font-size: .76rem; text-align: center; }
+.sornelo-as-app-achievements { margin-top: 24px; }
+.sornelo-as-app-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.sornelo-as-app-heading h2 { margin: 4px 0 0; color: var(--as-text); font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: 1.62rem; font-weight: 850; line-height: 1.05; }
+.sornelo-as-app-count { color: var(--as-muted); font-size: .7rem; white-space: nowrap; }
+.sornelo-as-badge-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.sornelo-as-badge-card { min-width: 0; padding: 14px; border: 1px solid var(--as-border); border-radius: 11px; background: var(--as-panel); }
+.sornelo-as-badge-card.is-earned { border-color: rgba(217,245,106,.3); }
+.sornelo-as-invite-friend-link { display: inline-flex; margin-top: 8px; color: var(--as-lime); font-size: .68rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sornelo-as-badge-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.sornelo-as-badge-icon { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(217,245,106,.24); border-radius: 10px; color: var(--as-lime); background: rgba(217,245,106,.07); }
+.sornelo-as-badge-icon.is-active { border-color: rgba(255,105,71,.3); color: var(--as-orange); background: rgba(255,105,71,.08); }
+.sornelo-as-badge-icon.is-friend { border-color: rgba(217,245,106,.24); color: var(--as-lime); }
+.sornelo-as-badge-icon svg { width: 20px; height: 20px; }
+.sornelo-as-badge-card h3 { margin: 10px 0 4px; color: var(--as-text); font-size: .88rem; font-weight: 700; }
+.sornelo-as-badge-description { min-height: 48px; margin: 0; color: var(--as-muted); font-size: .72rem; line-height: 1.45; }
+.sornelo-as-badge-reward { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; padding: 8px 9px; border: 1px solid rgba(226,232,240,.08); border-radius: 7px; background: #0c1017; }
+.sornelo-as-badge-reward > span { color: var(--as-muted); font-size: .65rem; }
+.sornelo-as-badge-reward strong { color: var(--as-lime); font-size: .7rem; font-weight: 700; text-align: right; }
+.sornelo-as-badge-detail { margin: 8px 0; color: #b4bbc5; font-size: .67rem; }
+.sornelo-as-badge-progress { display: grid; gap: 5px; }
+.sornelo-as-badge-progress > span { color: var(--as-muted); font-size: .64rem; }
+.sornelo-as-streak-milestones { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.sornelo-as-streak-milestones span { padding: 4px 7px; border: 1px solid rgba(255,105,71,.22); border-radius: 6px; color: #ffad94; background: rgba(255,105,71,.055); font-size: .62rem; font-weight: 600; }
+.sornelo-as-page button:focus-visible, .sornelo-as-page a:focus-visible { outline: 2px solid var(--as-lime); outline-offset: 2px; }
+.sornelo-as-mobile-sections { display: none; }
+.sornelo-as-mobile-nav { display: none; }
+@media (max-width: 860px) {
+  .sornelo-as-page { padding-right: 18px; padding-left: 18px; }
+  .sornelo-as-builder-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .sornelo-as-badge-grid { grid-template-columns: 1fr; }
+  .sornelo-as-badge-description { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .sornelo-as-page { padding: 0 16px 86px; }
+  .sornelo-as-header { min-height: 53px; justify-content: flex-start; }
+  .sornelo-as-nav { display: none; }
+  .sornelo-as-content { margin-top: 16px; }
+  .sornelo-as-page-heading { margin-bottom: 13px; }
+  .sornelo-as-eyebrow { display: none; }
+  .sornelo-as-page-heading h1 { margin: 0; font-size: 1.55rem; }
+  .sornelo-as-page-heading p { margin-top: 3px; font-size: .75rem; }
+  .sornelo-as-mobile-sections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; margin: 0 0 10px; padding: 4px; border: 1px solid var(--as-border); border-radius: 10px; background: var(--as-panel); }
+  .sornelo-as-mobile-sections button { min-width: 0; min-height: 35px; padding: 5px 3px; border: 1px solid transparent; border-radius: 7px; color: var(--as-muted); background: transparent; font: inherit; font-size: .64rem; font-weight: 650; white-space: nowrap; cursor: pointer; }
+  .sornelo-as-mobile-sections button.is-active { border-color: rgba(255,105,71,.26); color: var(--as-text); background: rgba(255,105,71,.1); }
+  .sornelo-as-builder-grid { grid-template-columns: 1fr; gap: 10px; }
+  .sornelo-as-panel, .sornelo-as-app-achievements { display: none; }
+  .sornelo-as-panel.is-mobile-active, .sornelo-as-app-achievements.is-mobile-active { display: block; }
+  .sornelo-as-app-achievements.is-mobile-active { margin-top: 3px; }
+  .sornelo-as-panel { padding: 12px; border-radius: 10px; }
+  .sornelo-as-panel-heading { margin-bottom: 9px; }
+  .sornelo-as-panel-heading h2 { font-size: 1.2rem; }
+  .sornelo-as-add-button { min-height: 34px; padding: 6px 9px; font-size: .69rem; }
+  .sornelo-as-skill-list, .sornelo-as-custom-list { gap: 6px; }
+  .sornelo-as-skill-card { padding: 9px 10px; }
+  .sornelo-as-skill-card h3 { margin: 3px 0 6px; font-size: .78rem; }
+  .sornelo-as-custom-empty { min-height: 76px; display: flex; justify-content: flex-start; text-align: left; }
+  .sornelo-as-custom-empty p { max-width: none; font-size: .69rem; }
+  .sornelo-as-app-achievements { margin-top: 18px; }
+  .sornelo-as-app-heading { align-items: center; margin-bottom: 9px; }
+  .sornelo-as-app-heading h2 { font-size: 1.28rem; }
+  .sornelo-as-app-count { font-size: .63rem; }
+  .sornelo-as-badge-grid { gap: 7px; }
+  .sornelo-as-badge-card { padding: 11px; border-radius: 9px; }
+  .sornelo-as-badge-card-top { align-items: center; }
+  .sornelo-as-badge-icon { width: 31px; height: 31px; }
+  .sornelo-as-badge-icon svg { width: 17px; height: 17px; }
+  .sornelo-as-badge-card h3 { margin: 7px 0 3px; font-size: .8rem; }
+  .sornelo-as-badge-description { font-size: .68rem; }
+  .sornelo-as-badge-reward { margin-top: 8px; padding: 7px 8px; }
+  .sornelo-as-badge-detail { margin: 6px 0; }
+  .sornelo-as-mobile-nav { position: fixed; z-index: 30; right: 10px; bottom: max(8px,env(safe-area-inset-bottom)); left: 10px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; padding: 6px 5px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(18,22,30,.96); box-shadow: 0 10px 28px rgba(0,0,0,.38); backdrop-filter: blur(14px); }
+  .sornelo-as-mobile-link { min-width: 0; min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px 2px; border-radius: 9px; color: var(--as-muted); text-decoration: none; font-size: .61rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+  .sornelo-as-mobile-icon { width: 19px; height: 19px; }
+  .sornelo-as-mobile-link.is-current { color: var(--as-lime); background: rgba(217,245,106,.07); }
+}
+@media (max-width: 380px) {
+  .sornelo-as-page { padding-right: 12px; padding-left: 12px; }
+  .sornelo-as-panel-heading { align-items: flex-start; }
+  .sornelo-as-add-button { max-width: 128px; white-space: normal; }
+  .sornelo-as-app-heading h2 { font-size: 1.16rem; }
+  .sornelo-as-app-count { max-width: 64px; text-align: right; white-space: normal; }
+  .sornelo-as-mobile-link { font-size: .58rem; letter-spacing: -.025em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sornelo-as-page *, .sornelo-as-page *::before, .sornelo-as-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

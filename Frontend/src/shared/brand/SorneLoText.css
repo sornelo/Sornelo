@@ -1,0 +1,20 @@
+.sornelo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 680 / 288;
+  margin: 0 auto;
+}
+
+.letter {
+  position: absolute;
+}
+
+.bar {
+  position: absolute;
+  background: #F5F3EC;
+}
+
+.bar.accent {
+  background: #ff5a00;
+}

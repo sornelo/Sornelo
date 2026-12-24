@@ -1,0 +1,29 @@
+
+
+.sg-leave-confirm { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 11px; padding: 11px 12px; border: 1px solid rgba(255,105,71,.3); border-radius: 9px; background: var(--sg-panel); }
+
+.sg-leave-confirm h3 { margin: 0; color: var(--sg-text); font-size: .75rem; }
+
+.sg-leave-confirm p { margin: 4px 0 0; color: var(--sg-muted); font-size: .64rem; line-height: 1.4; }
+
+.sg-leave-actions .sg-secondary-button { min-height: 31px; font-size: .62rem; }
+
+@media (max-width: 640px) {
+.sg-leave-confirm { align-items: stretch; flex-direction: column; gap: 8px; padding: 9px; }
+.sg-confirm-leave-button { min-height: 33px; }
+.sg-leave-actions .sg-secondary-button { min-height: 33px; }
+.sg-leave-actions { justify-content: flex-end; } }
+
+.sg-leave-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+
+.sg-confirm-leave-button { min-height: 31px; padding: 6px 9px; border: 1px solid #f04c62; border-radius: 7px; color: white; background: #d93650; font: inherit; font-size: .62rem; font-weight: 700; cursor: pointer; }
+
+.sg-confirm-leave-button:hover { background: #eb4963; }
+
+.sg-leave-dialog { width: min(100%,390px); padding: 17px; border: 1px solid rgba(255,105,71,.3); border-radius: 13px; background: #121720; box-shadow: 0 22px 70px rgba(0,0,0,.5); }
+
+.sg-leave-dialog h2 { margin: 5px 0 0; color: var(--sg-text); font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: 1.55rem; }
+
+.sg-leave-dialog p { margin: 7px 0 14px; color: var(--sg-muted); font-size: .75rem; line-height: 1.45; }
+
+.sg-leave-dialog .sg-leave-actions { justify-content: flex-end; }
