@@ -128,6 +128,8 @@
 
 .sg-workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.92fr); align-items: start; gap: 12px; }
 
+.sg-workspace.is-invitations-active { grid-template-columns: minmax(0,1fr); }
+
 .sg-mobile-panel { min-width: 0; }
 
 .sg-panel { min-width: 0; padding: 14px; border: 1px solid var(--sg-border); border-radius: 11px; background: var(--sg-panel); }
@@ -198,4 +200,151 @@
 .sg-page * { transition-duration: .01ms !important; }
 .sg-page *::before { transition-duration: .01ms !important; }
 .sg-page *::after { transition-duration: .01ms !important; }
+}
+
+/* Group profile layout */
+.sg-shell { width: min(100%, 980px); }
+.sg-intro { align-items: center; margin-top: 24px; }
+.sg-intro h1 { font-size: clamp(2.15rem, 4vw, 2.75rem); }
+.sg-intro h1 span { color: var(--sg-orange); }
+.sg-desktop-guild-tabs { width: 100%; gap: 8px; margin-bottom: 12px; padding-bottom: 2px; }
+.sg-desktop-guild-tabs button { min-height: 42px; padding-inline: 13px; font-size: .75rem; }
+.sg-workspace,
+.sg-workspace.is-invitations-active { display: block; }
+.sg-mobile-panel { display: none; }
+.sg-mobile-panel.is-mobile-active { display: block; }
+.sg-overview-panel { padding: 18px; }
+.sg-limit-strip { grid-template-columns: minmax(100px,auto) 1px minmax(120px,auto) minmax(0,1fr); gap: 16px; }
+
+.sg-group-card {
+  margin-bottom: 22px;
+  padding: 20px;
+  border: 1px solid rgba(255,105,71,.24);
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 8% 0%, rgba(255,105,71,.15), transparent 42%), linear-gradient(135deg, #171c26, #10141c 72%);
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 16px 36px rgba(0,0,0,.16);
+}
+.sg-group-card-top { display: grid; grid-template-columns: 76px minmax(0,1fr) auto; align-items: center; gap: 16px; }
+.sg-group-avatar {
+  width: 76px;
+  height: 76px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(217,245,106,.36);
+  border-radius: 50%;
+  color: var(--sg-lime);
+  background: linear-gradient(145deg, rgba(217,245,106,.15), rgba(255,105,71,.12));
+  box-shadow: 0 0 0 7px rgba(217,245,106,.035), 0 12px 28px rgba(0,0,0,.25);
+  cursor: pointer;
+  transition: transform 150ms, box-shadow 150ms;
+}
+.sg-group-avatar:hover { transform: translateY(-1px); box-shadow: 0 0 0 8px rgba(217,245,106,.055), 0 14px 30px rgba(0,0,0,.3); }
+.sg-group-avatar:focus-visible { outline: 3px solid var(--sg-lime); outline-offset: 4px; }
+.sg-group-avatar-edit-mark { position: absolute; right: 1px; bottom: 1px; width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid #11151d; border-radius: 50%; color: #17100e; background: var(--sg-lime); line-height: 1; }
+.sg-group-avatar-edit-mark svg { width: 13px; height: 13px; }
+.sg-group-card-copy { min-width: 0; }
+.sg-group-card-copy h2 { margin: 4px 0 3px; overflow-wrap: anywhere; font-family: 'Barlow Condensed','Arial Narrow',sans-serif; font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 850; line-height: 1; }
+.sg-group-card-copy p { margin: 0; color: var(--sg-muted); font-size: .78rem; line-height: 1.45; }
+.sg-group-card .sg-leave-button { min-height: 36px; padding-inline: 11px; font-size: .68rem; }
+.sg-group-card-bottom { display: grid; grid-template-columns: repeat(3, minmax(90px, 1fr)) auto; align-items: end; gap: 12px; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--sg-border); }
+.sg-group-stat { display: grid; gap: 3px; }
+.sg-group-stat span { color: var(--sg-muted); font-size: .67rem; }
+.sg-group-stat strong { color: var(--sg-text); font-size: 1rem; font-weight: 800; }
+.sg-group-stat:first-child strong { color: var(--sg-lime); }
+.sg-see-players { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; border: 1px solid rgba(217,245,106,.2); border-radius: 9px; color: var(--sg-lime); background: rgba(217,245,106,.055); font-size: .74rem; font-weight: 750; text-decoration: none; }
+.sg-see-players:hover { border-color: var(--sg-lime); background: rgba(217,245,106,.1); }
+.sg-see-players span { font-size: 1rem; line-height: .8; }
+.sg-panel-heading h2 { font-family: 'DM Sans',system-ui,sans-serif; font-size: 1.22rem; font-weight: 800; }
+.sg-panel-description { margin: 6px 0 13px; font-size: .78rem; }
+.sg-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.sg-member-card { grid-template-columns: 42px minmax(0,1fr); align-items: start; gap: 10px; padding: 12px; border-radius: 11px; }
+.sg-member-card .sg-avatar { width: 42px; height: 42px; border-radius: 13px; }
+.sg-member-name-line h3 { font-size: .85rem; }
+.sg-member-actions { grid-column: 2; justify-content: flex-end; margin-top: 8px; }
+.sg-profile-button,
+.sg-kick-button { min-height: 36px; padding: 7px 10px; font-size: .68rem; }
+.sg-watch-habits { min-height: 36px; margin: -2px 0 13px; padding: 7px 10px; font-size: .7rem; }
+.sg-invite-heading h3 { font-size: .88rem; }
+.sg-invite-heading p { font-size: .72rem; }
+.sg-section-tabs { width: 100%; max-width: none; margin: 0 0 14px; padding: 5px; border-radius: 12px; }
+.sg-section-tabs button { min-height: 46px; font-size: .78rem; }
+
+@media (max-width: 760px) {
+  .sg-limit-strip { grid-template-columns: minmax(95px,auto) 1px minmax(110px,auto); gap: 12px; }
+  .sg-limit-strip > p { display: none; }
+}
+
+@media (max-width: 640px) {
+  .sg-page { padding: 0 14px calc(88px + env(safe-area-inset-bottom)); }
+  .sg-shell { width: 100%; }
+  .sg-header { min-height: 58px; }
+  .sg-intro { align-items: center; margin: 16px 0 13px; gap: 12px; }
+  .sg-intro .sg-eyebrow { display: block; font-size: .57rem; }
+  .sg-intro h1 { margin-top: 3px; font-size: 1.85rem; }
+  .sg-intro p { max-width: 250px; margin-top: 5px; font-size: .72rem; line-height: 1.4; }
+  .sg-intro > .sg-primary-button { min-height: 40px; padding: 8px 11px; font-size: .72rem; }
+  .sg-limit-strip { margin-bottom: 12px; padding: 11px 12px; }
+  .sg-limit-item span { font-size: .62rem; }
+  .sg-limit-item strong { font-size: .84rem; }
+  .sg-mobile-guild-switcher { margin-bottom: 11px; }
+  .sg-mobile-current-guild { min-height: 68px; grid-template-columns: 38px minmax(0,1fr) auto 12px; gap: 10px; padding: 10px; }
+  .sg-current-guild-mark { width: 38px; height: 38px; }
+  .sg-current-guild-copy strong { font-size: .86rem; }
+  .sg-current-guild-label { font-size: .58rem; }
+  .sg-current-guild-meta { font-size: .65rem; }
+  .sg-switch-guild-action { padding: 6px 8px; font-size: .65rem; }
+  .sg-section-tabs { margin-bottom: 11px; }
+  .sg-section-tabs button { min-height: 52px; gap: 3px; padding: 5px 3px; font-size: .68rem; }
+  .sg-section-tabs .sg-section-icon { width: 18px; height: 18px; }
+  .sg-overview-panel { padding: 12px; border-radius: 13px; }
+  .sg-group-card { margin-bottom: 18px; padding: 14px; border-radius: 13px; }
+  .sg-group-card-top { grid-template-columns: 54px minmax(0,1fr); gap: 12px; }
+  .sg-group-avatar { width: 54px; height: 54px; border-radius: 50%; }
+  .sg-group-avatar-edit-mark { width: 21px; height: 21px; }
+  .sg-group-avatar-edit-mark svg { width: 11px; height: 11px; }
+  .sg-group-card-copy .sg-eyebrow { font-size: .55rem; }
+  .sg-group-card-copy h2 { font-size: 1.65rem; }
+  .sg-group-card-copy p { margin-top: 4px; font-size: .68rem; }
+  .sg-group-card .sg-leave-button { grid-column: 2; justify-self: start; min-height: 34px; margin-top: 1px; font-size: .65rem; }
+  .sg-group-card-bottom { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; margin-top: 14px; padding-top: 12px; }
+  .sg-group-stat { min-width: 0; }
+  .sg-group-stat span { font-size: .59rem; }
+  .sg-group-stat strong { font-size: .85rem; }
+  .sg-see-players { grid-column: 1 / -1; min-height: 40px; margin-top: 2px; font-size: .72rem; }
+  .sg-panel-heading h2 { font-size: 1.08rem; }
+  .sg-panel-description { margin: 5px 0 10px; font-size: .69rem; }
+  .sg-roster { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .sg-member-card { grid-template-columns: 42px minmax(0,1fr); gap: 10px; padding: 11px; }
+  .sg-member-name-line h3 { font-size: .82rem; }
+  .sg-member-actions { margin-top: 9px; }
+  .sg-profile-button,
+  .sg-kick-button { min-height: 39px; font-size: .7rem; }
+  .sg-invite-block { margin-top: 16px; padding-top: 13px; }
+  .sg-invite-heading h3 { font-size: .83rem; }
+  .sg-invite-heading p { font-size: .67rem; }
+  .sg-small-button { min-height: 36px; padding: 7px 10px; font-size: .68rem; }
+  .sg-field { font-size: .73rem; }
+  .sg-field input { min-height: 42px; font-size: .85rem; }
+  .sg-form-hint { font-size: .66rem; }
+  .sg-no-guild-state { margin-top: 8px; }
+  .sg-no-guild-state h2 { font-size: 1.45rem; }
+}
+
+@media (max-width: 380px) {
+  .sg-page { padding-right: 10px; padding-left: 10px; }
+  .sg-intro { gap: 7px; }
+  .sg-intro h1 { font-size: 1.68rem; }
+  .sg-intro p { max-width: 200px; font-size: .66rem; }
+  .sg-intro > .sg-primary-button { padding-inline: 8px; font-size: .65rem; }
+  .sg-limit-strip { gap: 8px; padding: 9px; }
+  .sg-section-tabs button { font-size: .61rem; }
+  .sg-group-card { padding: 12px; }
+  .sg-group-card-top { grid-template-columns: 46px minmax(0,1fr); gap: 9px; }
+  .sg-group-avatar { width: 46px; height: 46px; border-radius: 50%; }
+  .sg-group-card-copy h2 { font-size: 1.48rem; }
+  .sg-group-stat span { font-size: .55rem; }
+  .sg-group-stat strong { font-size: .77rem; }
 }

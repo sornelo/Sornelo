@@ -5,7 +5,14 @@
   font-family: "DM Sans", system-ui, sans-serif;
 }
 
-.sornelo-protected-shell > .sornelo-invite-notifications {
-  width: min(calc(100% - 32px), 1180px);
-  margin: 16px auto 0;
+.sornelo-streak-unclaimed-dot,
+.sornelo-as-unclaimed-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #df3448;
+  box-shadow: 0 0 0 2px rgba(223, 52, 72, 0.18);
 }

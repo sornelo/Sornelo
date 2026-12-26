@@ -4,6 +4,7 @@ const AppError = require("../../shared/app-error");
 const { emailAddress, playerName, requiredString, enumValue } = require("../../shared/validation");
 const { hashPassword, passwordMatches, hashOneTimeCode, codesMatch } = require("./password");
 const { sendAccountCode } = require("./email-service");
+const { recordUserActivity } = require("./activity-tracking");
 
 const PASSWORD_MIN_LENGTH = 8;
 const PASSWORD_MAX_LENGTH = 72;
@@ -11,7 +12,7 @@ const SESSION_LIFETIME_DAYS = 7;
 const VERIFICATION_RESEND_COOLDOWN_SECONDS = 30;
 const MAX_CODE_ATTEMPTS = 5;
 const TERMS_VERSION = "draft-1";
-const PRIVACY_NOTICE_VERSION = "draft-1";
+const PRIVACY_NOTICE_VERSION = "draft-2";
 const GENERIC_RESET_RESPONSE = {
   message: "If an account exists for that email, a recovery code has been sent.",
 };
@@ -192,18 +193,29 @@ async function verifyEmail(input) {
       `UPDATE users
        SET email_verified_at = UTC_TIMESTAMP(), verification_code = NULL,
            verification_expires_at = NULL, verification_attempts = 0,
+           first_login_at = COALESCE(first_login_at, UTC_TIMESTAMP()),
            last_active_at = UTC_TIMESTAMP(),
            updated_at = UTC_TIMESTAMP()
        WHERE id = ?`,
       [user.id],
     );
+    const activity = await recordUserActivity(connection, user.id);
     const sessionToken = await insertSession(connection, user.id);
-    return { valid: true, player: normalizePlayer(user), sessionToken, isFirstLogin: true };
+    return {
+      valid: true,
+      player: { ...normalizePlayer(user), experiencePoints: activity.experiencePoints },
+      sessionToken,
+      isFirstLogin: true,
+    };
   });
   if (!outcome.valid) {
     throw new AppError(400, "Invalid or expired verification code", "INVALID_CODE");
   }
-  return { player: outcome.player, sessionToken: outcome.sessionToken, isFirstLogin: outcome.isFirstLogin };
+  return {
+    player: outcome.player,
+    sessionToken: outcome.sessionToken,
+    isFirstLogin: outcome.isFirstLogin,
+  };
 }
 
 async function resendVerificationCode(input) {
@@ -290,16 +302,21 @@ async function logIn(input) {
   const session = await withTransaction(async (connection) => {
     await connection.execute("DELETE FROM auth_sessions WHERE expires_at <= UTC_TIMESTAMP()");
     const [firstLoginUpdate] = await connection.execute(
-      "UPDATE users SET last_active_at = UTC_TIMESTAMP() WHERE id = ? AND last_active_at IS NULL",
+      "UPDATE users SET first_login_at = UTC_TIMESTAMP() WHERE id = ? AND first_login_at IS NULL",
       [user.id],
     );
+    const activity = await recordUserActivity(connection, user.id);
     return {
       sessionToken: await insertSession(connection, user.id),
       isFirstLogin: firstLoginUpdate.affectedRows === 1,
+      experiencePoints: activity.experiencePoints,
     };
   });
 
-  return { player: normalizePlayer(user), ...session };
+  return {
+    player: { ...normalizePlayer(user), experiencePoints: session.experiencePoints },
+    ...session,
+  };
 }
 
 async function requestPasswordReset(input) {

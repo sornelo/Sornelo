@@ -9,6 +9,7 @@ router.use(requireAuthentication, requireAdmin);
 router.get("/overview", asyncHandler(controller.getOverview));
 router.get("/users", asyncHandler(controller.listUsers));
 router.put("/users/:userId/status", asyncHandler(controller.updateAccountStatus));
+router.put("/users/:userId/test-status", asyncHandler(controller.updateTestStatus));
 router.post("/users/:userId/review", asyncHandler(controller.markSpamReviewed));
 router.get("/spam", asyncHandler(controller.listSpamCandidates));
 

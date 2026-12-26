@@ -11,7 +11,7 @@ function formatDate(value, options = { month: 'short', day: 'numeric' }) {
   if (!value) return 'Never';
   const date = new Date(value.includes?.(' ') ? `${value.replace(' ', 'T')}Z` : value);
   if (Number.isNaN(date.getTime())) return '—';
-  return new Intl.DateTimeFormat('en', options).format(date);
+  return new Intl.DateTimeFormat('en', { ...options, timeZone: 'UTC' }).format(date);
 }
 
 function formatRelative(value) {
@@ -79,16 +79,89 @@ function SectionHeading({ eyebrow, title, detail, action }) {
   );
 }
 
+function RetentionTrendChart({ cohorts }) {
+  const width = 880;
+  const height = 220;
+  const left = 38;
+  const right = 12;
+  const top = 12;
+  const bottom = 28;
+  const plotWidth = width - left - right;
+  const plotHeight = height - top - bottom;
+  const series = [
+    { key: 'day1', label: 'Day 1', color: '#fa7957' },
+    { key: 'day2', label: 'Day 2', color: '#5387d8' },
+    { key: 'day7', label: 'Day 7', color: '#5eae7b' },
+    { key: 'day30', label: 'Day 30', color: '#8b73d6' },
+  ];
+  const pathForSeries = (key) => {
+    let path = '';
+    let hasStarted = false;
+    cohorts.forEach((cohort, index) => {
+      const metric = cohort[key];
+      if (metric?.percentage === null || metric?.percentage === undefined) {
+        hasStarted = false;
+        return;
+      }
+      const x = left + (cohorts.length <= 1 ? plotWidth / 2 : (index / (cohorts.length - 1)) * plotWidth);
+      const y = top + ((100 - metric.percentage) / 100) * plotHeight;
+      path += `${hasStarted ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `;
+      hasStarted = true;
+    });
+    return path.trim();
+  };
+  const pointsForSeries = (key) => cohorts.flatMap((cohort, index) => {
+    const percentage = cohort[key]?.percentage;
+    if (percentage === null || percentage === undefined) return [];
+    return [{
+      x: left + (cohorts.length <= 1 ? plotWidth / 2 : (index / (cohorts.length - 1)) * plotWidth),
+      y: top + ((100 - percentage) / 100) * plotHeight,
+      date: cohort.date,
+      percentage,
+    }];
+  });
+
+  return (
+    <section className="sornelo-admin-panel sornelo-admin-retention-chart-panel" aria-labelledby="retention-chart-title">
+      <div className="sornelo-admin-panel-heading">
+        <div><span className="sornelo-admin-panel-kicker">COHORT RETENTION</span><h2 id="retention-chart-title">Retention by first-login date</h2></div>
+        <span className="sornelo-admin-period-pill">Recent 90 days</span>
+      </div>
+      {!cohorts.length ? (
+        <p className="sornelo-admin-empty-inline">Retention trends will appear as tracked cohorts become eligible.</p>
+      ) : (
+        <>
+          <div className="sornelo-admin-retention-legend" aria-hidden="true">
+            {series.map((item) => <span key={item.key}><i style={{ backgroundColor: item.color }} />{item.label}</span>)}
+          </div>
+          <svg className="sornelo-admin-retention-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Retention percentage by first-login cohort for the recent 90 days. ${cohorts.map((cohort) => `${cohort.date}: Day 1 ${cohort.day1.percentage ?? 'not eligible'} percent, Day 2 ${cohort.day2.percentage ?? 'not eligible'} percent, Day 7 ${cohort.day7.percentage ?? 'not eligible'} percent, Day 30 ${cohort.day30.percentage ?? 'not eligible'} percent`).join('. ')}`}>
+            {[0, 25, 50, 75, 100].map((value) => {
+              const y = top + ((100 - value) / 100) * plotHeight;
+              return <g key={value}><line x1={left} y1={y} x2={width - right} y2={y} /><text x={left - 8} y={y + 3} textAnchor="end">{value}%</text></g>;
+            })}
+            {series.map((item) => <g key={item.key}><path d={pathForSeries(item.key)} stroke={item.color} />{pointsForSeries(item.key).map((point) => <circle key={point.date} cx={point.x} cy={point.y} r="2.4" fill={item.color}><title>{`${item.label} ${point.percentage}% for ${point.date}`}</title></circle>)}</g>)}
+            {cohorts.length > 0 && <><text x={left} y={height - 5}>{formatDate(cohorts[0].date)}</text><text x={width - right} y={height - 5} textAnchor="end">{formatDate(cohorts.at(-1).date)}</text></>}
+          </svg>
+          <p className="sornelo-admin-chart-note">Each point uses users who have reached that exact UTC calendar day after their first successful login.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 function Overview({ data, onOpenUsers, loading }) {
   const metrics = data?.metrics || {};
   const chart = data?.signupsByDay || [];
   const recent = data?.recentSignups || [];
+  const retention = data?.retention || { returningUsers: 0, days: {} };
+  const retentionCohorts = data?.retentionByCohort || [];
+  const productUsage = data?.productUsage || {};
   const maxCount = Math.max(1, ...chart.map((day) => day.count));
   const stats = [
-    { key: 'totalUsers', title: 'Total users', icon: 'users', hint: `${numberFormat.format(metrics.pendingVerifications || 0)} awaiting verification`, tone: 'violet' },
+    { key: 'totalUsers', title: 'Registered users', icon: 'users', hint: `${numberFormat.format(metrics.pendingVerifications || 0)} awaiting verification`, tone: 'violet' },
     { key: 'newSignups7d', title: 'New signups', icon: 'signup', hint: `${numberFormat.format(metrics.newSignupsToday || 0)} joined today`, tone: 'orange' },
-    { key: 'dailyActiveUsers', title: 'Daily active users', icon: 'daily', hint: 'Active in the last 24 hours', tone: 'lime' },
-    { key: 'weeklyActiveUsers', title: 'Weekly active users', icon: 'weekly', hint: 'Active in the last 7 days', tone: 'blue' },
+    { key: 'dailyActiveUsers', title: 'Daily active users', icon: 'daily', hint: 'Active today, UTC', tone: 'lime' },
+    { key: 'weeklyActiveUsers', title: 'Weekly active users', icon: 'weekly', hint: 'Active in the last 7 UTC days', tone: 'blue' },
   ];
   return (
     <>
@@ -102,6 +175,44 @@ function Overview({ data, onOpenUsers, loading }) {
           </article>
         ))}
       </div>
+      <section className="sornelo-admin-product-usage" aria-labelledby="product-usage-title">
+        <div className="sornelo-admin-retention-heading">
+          <div><span className="sornelo-admin-panel-kicker">MEANINGFUL USE</span><h2 id="product-usage-title">What players do in Sornelo</h2></div>
+          <span>Test accounts excluded</span>
+        </div>
+        <div className="sornelo-admin-usage-grid">
+          {[
+            ['accountsCreatedHabits', 'Added a habit', 'Verified accounts, all time'],
+            ['accountsCompletedHabits', 'Checked in on a habit', 'Verified accounts, all time'],
+            ['accountsJoinedGroups', 'Joined a group', 'Verified accounts, all time'],
+            ['accountsSentInvites', 'Invited someone', 'Verified accounts, all time'],
+          ].map(([key, title, hint]) => (
+            <article className="sornelo-admin-usage-card" key={key}>
+              <strong>{loading && !data ? '—' : numberFormat.format(productUsage[key] || 0)}</strong>
+              <span>{title}</span>
+              <small>{hint}</small>
+            </article>
+          ))}
+        </div>
+        <p className="sornelo-admin-usage-weekly">
+          Past 7 days: <strong>{numberFormat.format(productUsage.personalCheckins7d || 0)}</strong> personal check-ins and <strong>{numberFormat.format(productUsage.groupCheckins7d || 0)}</strong> group habit check-ins.
+        </p>
+      </section>
+      <section className="sornelo-admin-retention-section" aria-labelledby="retention-metrics-title">
+        <div className="sornelo-admin-retention-heading"><div><span className="sornelo-admin-panel-kicker">RETURNING USERS</span><h2 id="retention-metrics-title">Retention by cohort day</h2></div><span>{numberFormat.format(retention.returningUsers || 0)} users returned on a later day</span></div>
+        <div className="sornelo-admin-retention-metrics">
+          {[1, 2, 7, 30].map((day) => {
+            const metric = retention.days?.[`day${day}`] || { eligibleUsers: 0, returningUsers: 0, percentage: null };
+            return (
+              <article className="sornelo-admin-retention-metric" key={day}>
+                <span>Day {day}</span>
+                <strong>{metric.percentage === null ? '—' : `${metric.percentage.toFixed(1)}%`}</strong>
+                <small>{numberFormat.format(metric.returningUsers)} returned of {numberFormat.format(metric.eligibleUsers)} eligible</small>
+              </article>
+            );
+          })}
+        </div>
+      </section>
       <div className="sornelo-admin-overview-grid">
         <section className="sornelo-admin-panel sornelo-admin-chart-panel" aria-labelledby="signup-chart-title">
           <div className="sornelo-admin-panel-heading"><div><span className="sornelo-admin-panel-kicker">GROWTH</span><h2 id="signup-chart-title">Signup activity</h2></div><span className="sornelo-admin-period-pill">Last 14 days</span></div>
@@ -118,6 +229,7 @@ function Overview({ data, onOpenUsers, loading }) {
           </div>
         </section>
       </div>
+      <RetentionTrendChart cohorts={retentionCohorts} />
       <div className="sornelo-admin-overview-foot">
         <article><span className="sornelo-admin-foot-icon is-yellow">◌</span><span><small>WAITING ON EMAIL</small><strong>{numberFormat.format(metrics.pendingVerifications || 0)} pending verifications</strong></span><button type="button" onClick={onOpenUsers}>Review users <span aria-hidden="true">→</span></button></article>
         <article><span className="sornelo-admin-foot-icon is-red">!</span><span><small>ACCOUNT SAFETY</small><strong>{numberFormat.format(metrics.suspendedUsers || 0)} suspended accounts</strong></span><button type="button" onClick={onOpenUsers}>Manage accounts <span aria-hidden="true">→</span></button></article>
@@ -126,7 +238,7 @@ function Overview({ data, onOpenUsers, loading }) {
   );
 }
 
-function UsersView({ data, loading, query, setQuery, status, setStatus, page, setPage, onStatusChange }) {
+function UsersView({ data, loading, query, setQuery, status, setStatus, page, setPage, onStatusChange, onTestStatusChange }) {
   const filterOptions = [['all', 'All accounts'], ['active', 'Verified'], ['unverified', 'Pending verification'], ['suspended', 'Suspended']];
   return (
     <>
@@ -135,7 +247,16 @@ function UsersView({ data, loading, query, setQuery, status, setStatus, page, se
         <div className="sornelo-admin-user-toolbar"><label className="sornelo-admin-search"><span aria-hidden="true">⌕</span><input id="sornelo-admin-user-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder="Search name or email" aria-label="Search users by name or email" /><kbd>⌘ K</kbd></label><label className="sornelo-admin-filter"><span className="sornelo-admin-sr-only">Filter accounts</span><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>{filterOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></label></div>
         <div className="sornelo-admin-table-wrap"><table className="sornelo-admin-table"><thead><tr><th>USER</th><th>ACCOUNT STATUS</th><th>JOINED</th><th>LAST ACTIVE</th><th>FOCUS</th><th><span className="sornelo-admin-sr-only">Actions</span></th></tr></thead><tbody>
           {!loading && !data?.users?.length && <tr><td className="sornelo-admin-no-results" colSpan="6">No users match this search.</td></tr>}
-          {data?.users?.map((user, index) => <tr key={user.id}><td><div className="sornelo-admin-table-user"><span className={`sornelo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><span><strong>{user.username}</strong><small>{user.email}</small></span></div></td><td><span className={`sornelo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}><i />{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Pending'}</span></td><td>{formatDate(user.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>{formatRelative(user.lastActiveAt)}</td><td><span className="sornelo-admin-focus">{user.primaryFocus || '—'}</span></td><td><button type="button" className={`sornelo-admin-row-action ${user.accountStatus === 'suspended' ? 'is-restore' : 'is-suspend'}`} onClick={() => onStatusChange(user)}>{user.accountStatus === 'suspended' ? 'Restore' : 'Suspend'}</button></td></tr>)}
+          {data?.users?.map((user, index) => (
+            <tr key={user.id}>
+              <td><div className="sornelo-admin-table-user"><span className={`sornelo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><span><strong>{user.username}</strong><small>{user.email}{user.isTest && <em className="sornelo-admin-test-badge">Test account</em>}</small></span></div></td>
+              <td><span className={`sornelo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}><i />{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Pending'}</span></td>
+              <td>{formatDate(user.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+              <td>{formatRelative(user.lastActiveAt)}</td>
+              <td><span className="sornelo-admin-focus">{user.primaryFocus || '—'}</span></td>
+              <td><div className="sornelo-admin-row-actions"><button type="button" className={`sornelo-admin-row-action ${user.isTest ? 'is-restore' : 'is-test'}`} onClick={() => onTestStatusChange(user)}>{user.isTest ? 'Include in analytics' : 'Mark test'}</button><button type="button" className={`sornelo-admin-row-action ${user.accountStatus === 'suspended' ? 'is-restore' : 'is-suspend'}`} onClick={() => onStatusChange(user)}>{user.accountStatus === 'suspended' ? 'Restore' : 'Suspend'}</button></div></td>
+            </tr>
+          ))}
           {loading && <tr><td className="sornelo-admin-no-results" colSpan="6">Loading accounts…</td></tr>}
         </tbody></table></div>
         <div className="sornelo-admin-pagination"><span>Showing {data?.users?.length ? (page - 1) * (data?.pageSize || 12) + 1 : 0}–{Math.min(page * (data?.pageSize || 12), data?.total || 0)} of {numberFormat.format(data?.total || 0)}</span><div><button type="button" disabled={page <= 1 || loading} onClick={() => setPage((value) => value - 1)}>← Previous</button><span>Page {page} of {data?.totalPages || 1}</span><button type="button" disabled={page >= (data?.totalPages || 1) || loading} onClick={() => setPage((value) => value + 1)}>Next →</button></div></div>
@@ -272,6 +393,19 @@ export default function AdminPage() {
     }
   };
 
+  const handleTestStatusChange = async (user) => {
+    const isTest = !user.isTest;
+    setError('');
+    try {
+      await apiRequest(`/api/admin/users/${encodeURIComponent(user.id)}/test-status`, { method: 'PUT', body: { isTest } });
+      setMessage(isTest ? `${user.username} is now excluded from analytics.` : `${user.username} is included in analytics again.`);
+      const [overviewResult] = await Promise.all([loadOverview(), view === 'users' ? loadUsers() : Promise.resolve()]);
+      setOverview(overviewResult);
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
   const handleReview = async (user) => {
     setError('');
     try {
@@ -314,7 +448,7 @@ export default function AdminPage() {
           {message && <p className="sornelo-admin-alert is-success" role="status"><span>✓</span>{message}<button type="button" onClick={() => setMessage('')} aria-label="Dismiss message">×</button></p>}
           {error && <p className="sornelo-admin-alert is-error" role="alert"><span>!</span>{error}<button type="button" onClick={() => setError('')} aria-label="Dismiss error">×</button></p>}
           {view === 'overview' && <Overview data={overview} loading={loading} onOpenUsers={() => handleViewChange('users')} />}
-          {view === 'users' && <UsersView data={usersData} loading={loading} query={query} setQuery={setQuery} status={status} setStatus={setStatus} page={page} setPage={setPage} onStatusChange={handleStatusChange} />}
+          {view === 'users' && <UsersView data={usersData} loading={loading} query={query} setQuery={setQuery} status={status} setStatus={setStatus} page={page} setPage={setPage} onStatusChange={handleStatusChange} onTestStatusChange={handleTestStatusChange} />}
           {view === 'spam' && <SpamView data={spamData} loading={loading} onReview={handleReview} onStatusChange={handleStatusChange} />}
           <footer className="sornelo-admin-footer"><span>◈ SORNELO ADMIN</span><span>Activity metrics count signed-in app use. All timestamps use UTC.</span></footer>
         </div>

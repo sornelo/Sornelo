@@ -1,5 +1,6 @@
 const crypto = require("node:crypto");
 const db = require("../config/database");
+const { recordAuthenticatedActivity } = require("../modules/auth/activity-tracking");
 
 const COOKIE_NAME = "sornelo_session";
 
@@ -77,7 +78,7 @@ async function requireAuthentication(req, res, next) {
       return res.status(403).json({ message: "This account is suspended. Contact support if you need help." });
     }
 
-    await db.execute("UPDATE users SET last_active_at = UTC_TIMESTAMP() WHERE id = ?", [rows[0].id]);
+    const activity = await recordAuthenticatedActivity(rows[0].id);
 
     req.sessionTokenHash = tokenHash;
     req.player = {
@@ -86,7 +87,11 @@ async function requireAuthentication(req, res, next) {
       email: rows[0].email,
       primaryFocus: rows[0].primary_focus,
       avatarStyle: rows[0].avatar_style,
-      experiencePoints: Number(rows[0].experience_points),
+      experiencePoints: activity.experiencePoints,
+      currentLoginStreak: activity.currentLoginStreak,
+      longestLoginStreak: activity.longestLoginStreak,
+      streakLastDate: activity.streakLastDate,
+      pendingLoginReward: activity.pendingLoginReward,
       createdAt: rows[0].created_at,
       isAdmin: rows[0].email.toLowerCase() === require("../config/environment").adminEmail,
     };

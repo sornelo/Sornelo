@@ -1,12 +1,10 @@
 const crypto = require("node:crypto");
 const db = require("../../config/database");
 const AppError = require("../../shared/app-error");
-const { requiredString, uuid, integer, enumValue, isoDate } = require("../../shared/validation");
+const { requiredString, uuid, integer, isoDate } = require("../../shared/validation");
 
 const MAX_GUILD_MEMBERS = 5;
 const MAX_GUILDS_PER_PLAYER = 2;
-const AVATARS = ["ember", "leaf", "orbit", "spark"];
-
 async function transaction(work) {
   const connection = await db.getConnection();
   let open = false;
@@ -42,8 +40,6 @@ function mapGuilds(guildRows, memberRows, habitRows, completionRows, inviteRows)
     membersByGuild.get(row.guild_id).push({
       id: row.user_id,
       name: row.username,
-      xp: Number(row.guild_xp),
-      avatar: row.avatar,
       profilePhoto: row.profile_photo || null,
     });
   }
@@ -53,7 +49,6 @@ function mapGuilds(guildRows, memberRows, habitRows, completionRows, inviteRows)
       id: row.id,
       name: row.name,
       detail: row.detail,
-      xp: Number(row.xp_reward),
       completedBy: {},
     });
   }
@@ -78,6 +73,7 @@ function mapGuilds(guildRows, memberRows, habitRows, completionRows, inviteRows)
   return guildRows.map((row) => ({
     id: row.id,
     name: row.name,
+    profileAvatar: row.profile_avatar_key || 'orbit',
     leaderId: row.leader_user_id,
     memberCount: Number(row.member_count || 0),
     members: membersByGuild.get(row.id) || [],
@@ -90,7 +86,7 @@ async function loadGuilds(userId, { limit = 50, offset = 0, date } = {}) {
   const params = [userId];
 
   const [guildRows] = await db.execute(
-    `SELECT g.id, g.name, g.leader_user_id,
+    `SELECT g.id, g.name, g.profile_avatar_key, g.leader_user_id,
             COUNT(DISTINCT own_membership.user_id) AS is_member,
             COUNT(DISTINCT roster.user_id) AS member_count
      FROM guilds AS g
@@ -108,7 +104,7 @@ async function loadGuilds(userId, { limit = 50, offset = 0, date } = {}) {
   const guildIds = guildRows.map((row) => row.id);
   const marks = guildIds.map(() => "?").join(", ");
   const [memberRows] = await db.execute(
-    `SELECT m.guild_id, m.user_id, u.username, u.profile_photo_data AS profile_photo, m.guild_xp, m.avatar
+    `SELECT m.guild_id, m.user_id, u.username, u.profile_photo_data AS profile_photo
      FROM guild_memberships AS m
      INNER JOIN users AS u ON u.id = m.user_id
      WHERE m.guild_id IN (${marks})
@@ -116,7 +112,7 @@ async function loadGuilds(userId, { limit = 50, offset = 0, date } = {}) {
     guildIds,
   );
   const [habitRows] = await db.execute(
-    `SELECT id, guild_id, name, detail, xp_reward
+    `SELECT id, guild_id, name, detail
      FROM guild_habits WHERE guild_id IN (${marks}) AND deleted_at IS NULL
      ORDER BY created_at ASC`,
     guildIds,
@@ -165,7 +161,7 @@ async function listGuilds(userId, query) {
 }
 
 async function createGuild(userId, input) {
-  const name = requiredString(input.name, "Guild name", { min: 2, max: 60 });
+  const name = requiredString(input.name, "Group name", { min: 2, max: 60 });
   return transaction(async (connection) => {
     await connection.execute("SELECT id FROM users WHERE id = ? FOR UPDATE", [userId]);
     const [membershipRows] = await connection.execute(
@@ -173,22 +169,21 @@ async function createGuild(userId, input) {
       [userId],
     );
     if (Number(membershipRows[0].guild_count) >= MAX_GUILDS_PER_PLAYER) {
-      throw new AppError(409, `You can join up to ${MAX_GUILDS_PER_PLAYER} guilds`, "GUILD_LIMIT_REACHED");
+      throw new AppError(409, `You can join up to ${MAX_GUILDS_PER_PLAYER} groups`, "GUILD_LIMIT_REACHED");
     }
 
     const guildId = crypto.randomUUID();
     await connection.execute("INSERT INTO guilds (id, name, leader_user_id) VALUES (?, ?, ?)", [guildId, name, userId]);
     await connection.execute(
-      `INSERT INTO guild_memberships (guild_id, user_id, guild_xp, avatar)
-       VALUES (?, ?, 0, 'ember')`,
+      "INSERT INTO guild_memberships (guild_id, user_id) VALUES (?, ?)",
       [guildId, userId],
     );
-    return { id: guildId, name, leaderId: userId, members: [{ id: userId, xp: 0, avatar: "ember" }], habits: [], invites: [] };
+    return { id: guildId, name, profileAvatar: 'orbit', leaderId: userId, members: [{ id: userId }], habits: [], invites: [] };
   });
 }
 
 async function leaveGuild(userId, guildIdValue) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   return transaction(async (connection) => {
     await connection.execute("SELECT id FROM users WHERE id = ? FOR UPDATE", [userId]);
     const [guildRows] = await connection.execute(
@@ -196,7 +191,7 @@ async function leaveGuild(userId, guildIdValue) {
       [guildId],
     );
     const guild = guildRows[0];
-    if (!guild) throw new AppError(404, "Guild not found", "GUILD_NOT_FOUND");
+    if (!guild) throw new AppError(404, "Group not found", "GUILD_NOT_FOUND");
 
     const [memberRows] = await connection.execute(
       `SELECT m.user_id, u.username
@@ -205,7 +200,7 @@ async function leaveGuild(userId, guildIdValue) {
       [guildId],
     );
     if (!memberRows.some((member) => member.user_id === userId)) {
-      throw new AppError(404, "You are not a member of this guild", "MEMBERSHIP_NOT_FOUND");
+      throw new AppError(404, "You are not a member of this group", "MEMBERSHIP_NOT_FOUND");
     }
 
     await connection.execute("DELETE FROM guild_memberships WHERE guild_id = ? AND user_id = ?", [guildId, userId]);
@@ -229,7 +224,7 @@ async function leaveGuild(userId, guildIdValue) {
 }
 
 async function removeMember(userId, guildIdValue, memberIdValue) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   const memberId = uuid(memberIdValue, "Player ID");
   return transaction(async (connection) => {
     const [guildRows] = await connection.execute(
@@ -237,24 +232,24 @@ async function removeMember(userId, guildIdValue, memberIdValue) {
       [guildId],
     );
     const guild = guildRows[0];
-    if (!guild) throw new AppError(404, "Guild not found", "GUILD_NOT_FOUND");
+    if (!guild) throw new AppError(404, "Group not found", "GUILD_NOT_FOUND");
     if (guild.leader_user_id !== userId) {
-      throw new AppError(403, "Only the guild leader can remove a player", "LEADER_PERMISSION_REQUIRED");
+      throw new AppError(403, "Only the group leader can remove a player", "LEADER_PERMISSION_REQUIRED");
     }
     if (userId === memberId) {
-      throw new AppError(400, "Guild leaders cannot kick themselves. Leave the guild to transfer leadership.", "INVALID_KICKOUT");
+      throw new AppError(400, "Group leaders cannot remove themselves. Leave the group to transfer leadership.", "INVALID_KICKOUT");
     }
     const [result] = await connection.execute(
       "DELETE FROM guild_memberships WHERE guild_id = ? AND user_id = ?",
       [guildId, memberId],
     );
-    if (result.affectedRows === 0) throw new AppError(404, "Guild member not found", "GUILD_MEMBER_NOT_FOUND");
+    if (result.affectedRows === 0) throw new AppError(404, "Group member not found", "GUILD_MEMBER_NOT_FOUND");
     return { guildId, guildName: guild.name, playerId: memberId };
   });
 }
 
 async function invitePlayer(userId, guildIdValue, input) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   const username = requiredString(input.username, "Player name", { min: 2, max: 64 });
   return transaction(async (connection) => {
     await connection.execute("SELECT id FROM users WHERE id = ? FOR UPDATE", [userId]);
@@ -263,9 +258,9 @@ async function invitePlayer(userId, guildIdValue, input) {
       [guildId],
     );
     const guild = guildRows[0];
-    if (!guild) throw new AppError(404, "Guild not found", "GUILD_NOT_FOUND");
+    if (!guild) throw new AppError(404, "Group not found", "GUILD_NOT_FOUND");
     if (guild.leader_user_id !== userId) {
-      throw new AppError(403, "Only the guild leader can send invites", "LEADER_PERMISSION_REQUIRED");
+      throw new AppError(403, "Only the group leader can send invites", "LEADER_PERMISSION_REQUIRED");
     }
 
     const [playerRows] = await connection.execute(
@@ -274,21 +269,21 @@ async function invitePlayer(userId, guildIdValue, input) {
     );
     const invitedPlayer = playerRows[0];
     if (!invitedPlayer) throw new AppError(404, "No verified player was found with that name", "PLAYER_NOT_FOUND");
-    if (invitedPlayer.id === userId) throw new AppError(400, "You are already the guild leader", "INVALID_INVITE");
+    if (invitedPlayer.id === userId) throw new AppError(400, "You are already the group leader", "INVALID_INVITE");
 
     const [invitedMembershipRows] = await connection.execute(
       "SELECT COUNT(*) AS guild_count FROM guild_memberships WHERE user_id = ?",
       [invitedPlayer.id],
     );
     if (Number(invitedMembershipRows[0].guild_count) >= MAX_GUILDS_PER_PLAYER) {
-      throw new AppError(409, "That player has already joined two guilds", "GUILD_LIMIT_REACHED");
+      throw new AppError(409, "That player has already joined two groups", "GUILD_LIMIT_REACHED");
     }
 
     const [memberRows] = await connection.execute(
       "SELECT user_id FROM guild_memberships WHERE guild_id = ? AND user_id = ? LIMIT 1",
       [guildId, invitedPlayer.id],
     );
-    if (memberRows[0]) throw new AppError(409, "That player already belongs to this guild", "ALREADY_A_MEMBER");
+    if (memberRows[0]) throw new AppError(409, "That player already belongs to this group", "ALREADY_A_MEMBER");
     const [pendingRows] = await connection.execute(
       "SELECT id FROM guild_invites WHERE guild_id = ? AND invited_user_id = ? AND status = 'pending' LIMIT 1",
       [guildId, invitedPlayer.id],
@@ -302,7 +297,7 @@ async function invitePlayer(userId, guildIdValue, input) {
       [guildId, guildId],
     );
     if (Number(capacityRows[0].member_count) + Number(capacityRows[0].pending_count) >= MAX_GUILD_MEMBERS) {
-      throw new AppError(409, "This guild has no open player slots", "GUILD_FULL");
+      throw new AppError(409, "This group has no open player slots", "GUILD_FULL");
     }
 
     const inviteId = crypto.randomUUID();
@@ -348,7 +343,7 @@ async function respondToInvite(userId, inviteIdValue, accept) {
       [inviteId, userId],
     );
     const invite = inviteRows[0];
-    if (!invite) throw new AppError(404, "Pending guild invite not found", "INVITE_NOT_FOUND");
+    if (!invite) throw new AppError(404, "Pending group invite not found", "INVITE_NOT_FOUND");
 
     await connection.execute("SELECT id FROM guilds WHERE id = ? FOR UPDATE", [invite.guild_id]);
 
@@ -365,7 +360,7 @@ async function respondToInvite(userId, inviteIdValue, accept) {
       [userId],
     );
     if (Number(membershipRows[0].guild_count) >= MAX_GUILDS_PER_PLAYER) {
-      throw new AppError(409, `You can join up to ${MAX_GUILDS_PER_PLAYER} guilds`, "GUILD_LIMIT_REACHED");
+      throw new AppError(409, `You can join up to ${MAX_GUILDS_PER_PLAYER} groups`, "GUILD_LIMIT_REACHED");
     }
     const [capacityRows] = await connection.execute(
       `SELECT
@@ -374,23 +369,23 @@ async function respondToInvite(userId, inviteIdValue, accept) {
       [invite.guild_id, invite.guild_id],
     );
     if (Number(capacityRows[0].member_count) >= MAX_GUILD_MEMBERS) {
-      throw new AppError(409, "This guild is full", "GUILD_FULL");
+      throw new AppError(409, "This group is full", "GUILD_FULL");
     }
 
     await connection.execute(
-      "INSERT INTO guild_memberships (guild_id, user_id, guild_xp, avatar) VALUES (?, ?, 0, 'spark')",
+      "INSERT INTO guild_memberships (guild_id, user_id) VALUES (?, ?)",
       [invite.guild_id, userId],
     );
     await connection.execute(
       "UPDATE guild_invites SET status = 'accepted', updated_at = UTC_TIMESTAMP() WHERE id = ?",
       [inviteId],
     );
-    return { accepted: true, guildId: invite.guild_id, guildName: invite.name, guildXp: 0 };
+    return { accepted: true, guildId: invite.guild_id, guildName: invite.name };
   });
 }
 
 async function removeInvite(userId, guildIdValue, inviteIdValue) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   const inviteId = uuid(inviteIdValue, "Invite ID");
   const [result] = await db.execute(
     `DELETE i FROM guild_invites AS i
@@ -402,17 +397,16 @@ async function removeInvite(userId, guildIdValue, inviteIdValue) {
 }
 
 async function saveGuildHabit(userId, guildIdValue, habitIdValue, input) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   const name = requiredString(input.name, "Guild habit name", { min: 1, max: 100 });
   const detail = typeof input.detail === "string" ? input.detail.trim().slice(0, 300) : "";
-  const xp = integer(input.xp, "Guild EXP reward", { min: 1, max: 100 });
   const habitId = habitIdValue ? uuid(habitIdValue, "Guild habit ID") : crypto.randomUUID();
 
   return transaction(async (connection) => {
     const [guildRows] = await connection.execute("SELECT leader_user_id FROM guilds WHERE id = ? FOR UPDATE", [guildId]);
-    if (!guildRows[0]) throw new AppError(404, "Guild not found", "GUILD_NOT_FOUND");
+    if (!guildRows[0]) throw new AppError(404, "Group not found", "GUILD_NOT_FOUND");
     if (guildRows[0].leader_user_id !== userId) {
-      throw new AppError(403, "Only the guild leader can manage guild habits", "LEADER_PERMISSION_REQUIRED");
+      throw new AppError(403, "Only the group leader can manage group habits", "LEADER_PERMISSION_REQUIRED");
     }
 
     if (habitIdValue) {
@@ -420,24 +414,24 @@ async function saveGuildHabit(userId, guildIdValue, habitIdValue, input) {
         "SELECT id FROM guild_habits WHERE id = ? AND guild_id = ? AND deleted_at IS NULL LIMIT 1",
         [habitId, guildId],
       );
-      if (!existingRows[0]) throw new AppError(404, "Guild habit not found", "GUILD_HABIT_NOT_FOUND");
+      if (!existingRows[0]) throw new AppError(404, "Group habit not found", "GUILD_HABIT_NOT_FOUND");
       await connection.execute(
-        `UPDATE guild_habits SET name = ?, detail = ?, xp_reward = ?, updated_at = UTC_TIMESTAMP()
+        `UPDATE guild_habits SET name = ?, detail = ?, updated_at = UTC_TIMESTAMP()
          WHERE id = ? AND guild_id = ? AND deleted_at IS NULL`,
-        [name, detail, xp, habitId, guildId],
+        [name, detail, habitId, guildId],
       );
     } else {
       await connection.execute(
-        "INSERT INTO guild_habits (id, guild_id, name, detail, xp_reward, created_by_user_id) VALUES (?, ?, ?, ?, ?, ?)",
-        [habitId, guildId, name, detail, xp, userId],
+        "INSERT INTO guild_habits (id, guild_id, name, detail, created_by_user_id) VALUES (?, ?, ?, ?, ?)",
+        [habitId, guildId, name, detail, userId],
       );
     }
-    return { id: habitId, name, detail, xp, completedBy: {} };
+    return { id: habitId, name, detail, completedBy: {} };
   });
 }
 
 async function deleteGuildHabit(userId, guildIdValue, habitIdValue) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   const habitId = uuid(habitIdValue, "Guild habit ID");
   const [result] = await db.execute(
     `UPDATE guild_habits AS h
@@ -446,11 +440,11 @@ async function deleteGuildHabit(userId, guildIdValue, habitIdValue) {
      WHERE h.id = ? AND h.guild_id = ? AND h.deleted_at IS NULL AND g.leader_user_id = ?`,
     [habitId, guildId, userId],
   );
-  if (result.affectedRows === 0) throw new AppError(404, "Guild habit not found or you are not the leader", "GUILD_HABIT_NOT_FOUND");
+  if (result.affectedRows === 0) throw new AppError(404, "Group habit not found or you are not the leader", "GUILD_HABIT_NOT_FOUND");
 }
 
 async function completeGuildHabit(userId, guildIdValue, habitIdValue) {
-  const guildId = uuid(guildIdValue, "Guild ID");
+  const guildId = uuid(guildIdValue, "Group ID");
   const habitId = uuid(habitIdValue, "Guild habit ID");
   const today = isoDate(new Date().toISOString().slice(0, 10));
 
@@ -459,67 +453,49 @@ async function completeGuildHabit(userId, guildIdValue, habitIdValue) {
       "SELECT user_id FROM guild_memberships WHERE guild_id = ? AND user_id = ? FOR UPDATE",
       [guildId, userId],
     );
-    if (!membershipRows[0]) throw new AppError(403, "Join this guild before completing its habits", "MEMBERSHIP_REQUIRED");
+    if (!membershipRows[0]) throw new AppError(403, "Join this group before completing its habits", "MEMBERSHIP_REQUIRED");
     const [habitRows] = await connection.execute(
-      "SELECT id, xp_reward FROM guild_habits WHERE id = ? AND guild_id = ? AND deleted_at IS NULL LIMIT 1",
+      "SELECT id FROM guild_habits WHERE id = ? AND guild_id = ? AND deleted_at IS NULL LIMIT 1",
       [habitId, guildId],
     );
-    if (!habitRows[0]) throw new AppError(404, "Guild habit not found", "GUILD_HABIT_NOT_FOUND");
+    if (!habitRows[0]) throw new AppError(404, "Group habit not found", "GUILD_HABIT_NOT_FOUND");
 
     const [insertResult] = await connection.execute(
       "INSERT IGNORE INTO guild_habit_completions (id, habit_id, user_id, completed_on) VALUES (?, ?, ?, ?)",
       [crypto.randomUUID(), habitId, userId, today],
     );
     if (insertResult.affectedRows === 0) {
-      throw new AppError(409, "You already completed this guild habit today", "ALREADY_COMPLETED");
+      throw new AppError(409, "You already completed this group habit today", "ALREADY_COMPLETED");
     }
 
-    const xp = Number(habitRows[0].xp_reward);
-    await connection.execute(
-      "UPDATE guild_memberships SET guild_xp = guild_xp + ? WHERE guild_id = ? AND user_id = ?",
-      [xp, guildId, userId],
-    );
-    return { guildId, habitId, xpEarned: xp, completedOn: today };
+    return { guildId, habitId, completedOn: today };
   });
 }
 
-async function updateMemberXp(userId, guildIdValue, memberIdValue, input) {
-  const guildId = uuid(guildIdValue, "Guild ID");
-  const memberId = uuid(memberIdValue, "Player ID");
-  const xp = integer(input.xp, "Guild EXP", { min: 0, max: 2147483647 });
-  const [memberRows] = await db.execute(
-    `SELECT target.user_id FROM guild_memberships AS target
-     INNER JOIN guilds AS g ON g.id = target.guild_id
-     WHERE target.guild_id = ? AND target.user_id = ? AND g.leader_user_id = ?
-     LIMIT 1`,
-    [guildId, memberId, userId],
-  );
-  if (!memberRows[0]) {
-    throw new AppError(404, "Guild member was not found, or you are not the guild leader", "GUILD_MEMBER_NOT_FOUND");
-  }
-  await db.execute(
-    `UPDATE guild_memberships AS target
-     INNER JOIN guilds AS g ON g.id = target.guild_id
-     SET target.guild_xp = ?
-     WHERE target.guild_id = ? AND target.user_id = ? AND g.leader_user_id = ?`,
-    [xp, guildId, memberId, userId],
-  );
-  return { guildId, playerId: memberId, xp };
-}
+const GROUP_PROFILE_AVATARS = new Set(["orbit", "ember", "grove", "summit", "tide"]);
 
-async function updateMyAvatar(userId, guildIdValue, input) {
-  const guildId = uuid(guildIdValue, "Guild ID");
-  const avatar = enumValue(input.avatar, "Avatar", AVATARS);
-  const [memberRows] = await db.execute(
-    "SELECT user_id FROM guild_memberships WHERE guild_id = ? AND user_id = ? LIMIT 1",
-    [guildId, userId],
-  );
-  if (!memberRows[0]) throw new AppError(404, "You are not a member of this guild", "MEMBERSHIP_NOT_FOUND");
-  await db.execute(
-    "UPDATE guild_memberships SET avatar = ? WHERE guild_id = ? AND user_id = ?",
-    [avatar, guildId, userId],
-  );
-  return { guildId, avatar };
+async function updateGroupProfileAvatar(userId, guildIdValue, input) {
+  const guildId = uuid(guildIdValue, "Group ID");
+  const profileAvatar = input.profileAvatar;
+  if (typeof profileAvatar !== "string" || !GROUP_PROFILE_AVATARS.has(profileAvatar)) {
+    throw new AppError(400, "Choose one of the five group pictures", "INVALID_GROUP_AVATAR");
+  }
+  await transaction(async (connection) => {
+    const [guildRows] = await connection.execute(
+      "SELECT leader_user_id FROM guilds WHERE id = ? FOR UPDATE",
+      [guildId],
+    );
+    const guild = guildRows[0];
+    if (!guild) throw new AppError(404, "Group not found", "GUILD_NOT_FOUND");
+    if (guild.leader_user_id !== userId) {
+      throw new AppError(403, "Only the group leader can change the group picture", "LEADER_PERMISSION_REQUIRED");
+    }
+    await connection.execute(
+      "UPDATE guilds SET profile_avatar_key = ?, updated_at = UTC_TIMESTAMP() WHERE id = ?",
+      [profileAvatar, guildId],
+    );
+  });
+  return { guildId, profileAvatar };
 }
 
 module.exports = {
@@ -534,8 +510,7 @@ module.exports = {
   saveGuildHabit,
   deleteGuildHabit,
   completeGuildHabit,
-  updateMemberXp,
-  updateMyAvatar,
+  updateGroupProfileAvatar,
   MAX_GUILD_MEMBERS,
   MAX_GUILDS_PER_PLAYER,
 };

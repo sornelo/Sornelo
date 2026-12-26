@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { apiRequest } from './api';
 import PageSkeleton from './PageSkeleton';
-import GuildInviteNotifications from './GuildInviteNotifications';
+import { GuildInvitationProvider } from './GuildInvitationContext';
 import './ProtectedRoute.css';
 
 export default function ProtectedRoute() {
   const location = useLocation();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState({ status: 'loading', player: null, error: '' });
-
   useEffect(() => {
     let active = true;
 
@@ -30,6 +29,35 @@ export default function ProtectedRoute() {
       active = false;
     };
   }, [attempt]);
+
+  useEffect(() => {
+    const handleLoginRewardClaimed = (event) => {
+      const claimedXp = Number(event.detail?.claimedXp || 0);
+      const clearedXp = event.detail?.clearedXp === undefined
+        ? claimedXp
+        : Number(event.detail.clearedXp || 0);
+      setState((current) => {
+        if (current.status !== 'ready') return current;
+        const currentPending = current.player.pendingLoginReward || {};
+        const claimedDays = event.detail?.claimedDays === undefined
+          ? Number(currentPending.pendingDays || 0)
+          : Number(event.detail.claimedDays || 0);
+        return {
+          ...current,
+          player: {
+            ...current.player,
+            experiencePoints: current.player.experiencePoints + claimedXp,
+            pendingLoginReward: {
+              pendingDays: Math.max(0, Number(currentPending.pendingDays || 0) - claimedDays),
+              pendingXp: Math.max(0, Number(currentPending.pendingXp || 0) - clearedXp),
+            },
+          },
+        };
+      });
+    };
+    window.addEventListener('sornelo:login-reward-claimed', handleLoginRewardClaimed);
+    return () => window.removeEventListener('sornelo:login-reward-claimed', handleLoginRewardClaimed);
+  }, []);
 
   const retry = () => {
     setState({ status: 'loading', player: null, error: '' });
@@ -56,8 +84,10 @@ export default function ProtectedRoute() {
 
   return (
     <div className="sornelo-protected-shell">
-      <GuildInviteNotifications />
-      <Outlet context={state.player} />
+
+      <GuildInvitationProvider>
+        <Outlet context={state.player} />
+      </GuildInvitationProvider>
     </div>
   );
 }

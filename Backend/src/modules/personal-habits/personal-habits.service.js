@@ -11,6 +11,16 @@ function todayUtc() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function xpForHabitStatus(kind, weight, status) {
+  if ((kind === "good" && status === "done") || (kind === "bad" && status === "avoided")) {
+    return Number(weight);
+  }
+  if ((kind === "good" && status === "partial") || (kind === "bad" && status === "slipped")) {
+    return Math.round(Number(weight) / 2);
+  }
+  return 0;
+}
+
 function mapHabit(row) {
   return {
     id: row.id,
@@ -180,26 +190,64 @@ async function setHabitStatus(userId, habitIdValue, input) {
   const date = isoDate(input.date || todayUtc(), "Habit date");
   const status = input.status === "unset" ? "unset" : enumValue(input.status, "Habit status", HABIT_STATUSES);
 
-  const [habitRows] = await db.execute(
-    `SELECT id FROM personal_habits
-     WHERE id = ? AND user_id = ? AND planned_for = ? AND archived_at IS NULL
-     LIMIT 1`,
-    [habitId, userId, date],
-  );
-  if (!habitRows[0]) throw new AppError(404, "Habit not found for this date", "HABIT_NOT_FOUND");
+  const connection = await db.getConnection();
+  let open = false;
+  try {
+    await connection.beginTransaction();
+    open = true;
 
-  if (status === "unset") {
-    await db.execute("DELETE FROM personal_habit_logs WHERE user_id = ? AND habit_id = ? AND log_date = ?", [userId, habitId, date]);
-    return { habitId, date, status: "unset" };
+    // Serialize check-in changes for this player so retries and concurrent clicks
+    // cannot award the same habit points more than once.
+    await connection.execute("SELECT id FROM users WHERE id = ? FOR UPDATE", [userId]);
+    const [habitRows] = await connection.execute(
+      `SELECT id, kind, weight FROM personal_habits
+       WHERE id = ? AND user_id = ? AND planned_for = ? AND archived_at IS NULL
+       LIMIT 1 FOR UPDATE`,
+      [habitId, userId, date],
+    );
+    if (!habitRows[0]) throw new AppError(404, "Habit not found for this date", "HABIT_NOT_FOUND");
+
+    const [logRows] = await connection.execute(
+      `SELECT status FROM personal_habit_logs
+       WHERE user_id = ? AND habit_id = ? AND log_date = ?
+       LIMIT 1 FOR UPDATE`,
+      [userId, habitId, date],
+    );
+    const habit = habitRows[0];
+    const previousXp = xpForHabitStatus(habit.kind, habit.weight, logRows[0]?.status);
+    const nextXp = status === "unset" ? 0 : xpForHabitStatus(habit.kind, habit.weight, status);
+
+    if (status === "unset") {
+      await connection.execute(
+        "DELETE FROM personal_habit_logs WHERE user_id = ? AND habit_id = ? AND log_date = ?",
+        [userId, habitId, date],
+      );
+    } else {
+      await connection.execute(
+        `INSERT INTO personal_habit_logs (id, user_id, habit_id, log_date, status)
+         VALUES (?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE status = VALUES(status), updated_at = UTC_TIMESTAMP()`,
+        [crypto.randomUUID(), userId, habitId, date, status],
+      );
+    }
+
+    const xpChange = nextXp - previousXp;
+    if (xpChange !== 0) {
+      await connection.execute(
+        "UPDATE users SET experience_points = GREATEST(0, experience_points + ?) WHERE id = ?",
+        [xpChange, userId],
+      );
+    }
+
+    await connection.commit();
+    open = false;
+    return { habitId, date, status, xpEarned: nextXp, xpChange };
+  } catch (error) {
+    if (open) await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
   }
-
-  await db.execute(
-    `INSERT INTO personal_habit_logs (id, user_id, habit_id, log_date, status)
-     VALUES (?, ?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE status = VALUES(status), updated_at = UTC_TIMESTAMP()`,
-    [crypto.randomUUID(), userId, habitId, date, status],
-  );
-  return { habitId, date, status };
 }
 
 async function copyHabits(userId, input) {

@@ -3,26 +3,26 @@ import { Link } from 'react-router-dom';
 import './stylesheet/LandingPage.css';
 import SorneLoText from '../../shared/brand/SorneLoText';
 
-const SAMPLE_MISSIONS = [
+const SAMPLE_HABITS = [
   {
     id: 1,
-    title: 'Complete 90-min deep study block',
-    category: 'Learning',
-    xp: 120,
+    title: 'Read for 10 minutes',
+    category: 'Today',
+    xp: 3,
     completed: true,
   },
   {
     id: 2,
-    title: 'Finish 40-min strength & mobility session',
-    category: 'Health',
-    xp: 90,
+    title: 'Take a short walk',
+    category: 'Today',
+    xp: 2,
     completed: false,
   },
   {
     id: 3,
-    title: 'Ship API endpoint with tests & commit',
-    category: 'Career',
-    xp: 150,
+    title: 'Plan tomorrow',
+    category: 'Today',
+    xp: 1,
     completed: false,
   },
 ];
@@ -30,79 +30,76 @@ const SAMPLE_MISSIONS = [
 const SYSTEM_STEPS = [
   {
     step: '01',
-    title: 'Accept Real Missions',
+    title: 'Choose one small habit',
     description:
-      'Set concrete tasks across Learning, Health, Productivity, Creativity, Personal Development, or Career with clear difficulty and deadlines.',
+      'Start with a daily action that fits an ordinary day, such as reading, moving, or planning.',
   },
   {
     step: '02',
-    title: 'Execute & Verify',
+    title: 'Check in today',
     description:
-      'Complete work in the real world—not inside endless feeds. Higher-value missions support proof so XP stays earned and meaningful.',
+      'Mark what you did, earn habit XP, and build a useful record of your consistency.',
   },
   {
     step: '03',
-    title: 'Level Up & Build Skills',
+    title: 'Keep going together',
     description:
-      'Earn balanced XP, unlock milestone achievements, track real skill progression, and stay accountable inside up to two guilds.',
+      'Review your week and join a small group when shared accountability helps.',
   },
 ];
 
 const PILLARS = [
   {
-    tag: 'Missions & XP',
-    title: 'Structured Execution',
+    tag: 'Daily habits',
+    title: 'Small steps add up',
     description:
-      'Difficulty scales XP rewards fairly so meaningful effort counts without letting repetitive filler inflate your rank.',
+      'Choose a few repeatable actions, check in honestly, and earn XP for completed habits.',
     points: [
-      'Custom missions with category, difficulty, and deadline',
-      'Fast daily habits that keep momentum without busywork',
-      'Clear XP bar and level progression visibility',
+      'Set a small daily habit with a clear check-in',
+      'See your recent completions and missed days',
+      'Earn XP based on each habit’s points',
     ],
   },
   {
-    tag: 'Skills & Achievements',
-    title: 'Proof Over Points',
+    tag: 'Your progress',
+    title: 'See your week clearly',
     description:
-      'Connect real-world tasks and project links to skills so your profile reflects actual capability over time.',
+      'Use a real weekly recap to see completed habits, group check-ins, and days you showed up.',
     points: [
-      'Track skill levels, descriptions, and related missions',
-      'Attach project or work links to demonstrate progress',
-      'Earn milestone achievements for real consistency',
+      'Track your seven most recent UTC days',
+      'See personal and group actions separately',
+      'Build login streaks and claim daily rewards',
     ],
   },
   {
-    tag: 'Guilds & Accountability',
-    title: 'Focused Small Groups',
+    tag: 'Groups & Accountability',
+    title: 'Focused small groups',
     description:
-      'Join up to two guilds for shared momentum and leaderboards—with isolated guild XP so every group tracks its own score.',
+      'Join a small group to check in on shared habits and support each other.',
     points: [
-      'Maximum of 2 active guilds per player',
-      'Separate XP pools: Guild A actions never boost Guild B',
-      'Compare progress with peers without toxic noise',
+      'Share group habits with members',
+      'See who checked in today',
+      'Encourage each other to keep going',
     ],
   },
 ];
 
 export default function MainPage() {
-  const [missions, setMissions] = useState(SAMPLE_MISSIONS);
+  const [habits, setHabits] = useState(SAMPLE_HABITS);
 
-  const baseXp = 1420;
-  const earnedPreviewXp = missions.reduce(
+  const earnedPreviewXp = habits.reduce(
     (sum, item) => (item.completed ? sum + item.xp : sum),
     0
   );
-  const totalXp = baseXp + earnedPreviewXp;
   const xpPerLevel = 300;
-  const level = Math.floor(totalXp / xpPerLevel) + 1;
-  const xpInLevel = totalXp % xpPerLevel;
+  const xpInLevel = earnedPreviewXp;
   const progressPercent = Math.round((xpInLevel / xpPerLevel) * 100);
-  const completedCount = missions.filter((m) => m.completed).length;
+  const completedCount = habits.filter((habit) => habit.completed).length;
 
-  const toggleMission = (id) => {
-    setMissions((prev) =>
-      prev.map((mission) =>
-        mission.id === id ? { ...mission, completed: !mission.completed } : mission
+  const toggleHabit = (id) => {
+    setHabits((prev) =>
+      prev.map((habit) =>
+        habit.id === id ? { ...habit, completed: !habit.completed } : habit
       )
     );
   };
@@ -122,7 +119,7 @@ export default function MainPage() {
           <nav className="laag-nav-links" aria-label="Primary navigation">
             <a href="#how-it-works">How It Works</a>
             <a href="#progression">Progression</a>
-            <a href="#guilds">Guilds</a>
+            <a href="#guilds">Groups</a>
           </nav>
 
           <div className="laag-nav-actions">
@@ -152,15 +149,14 @@ export default function MainPage() {
               </h1>
 
               <p className="laag-hero-copy">
-                Turn your real-world goal into a mission. Earn XP, develop skill,
-                build consistency, and become a better version of yourself.
+                Pick one small daily habit, check in when you do it, and build a rhythm that lasts. Earn XP and keep going with a group.
               </p>
 
               <div className="laag-hero-highlights" aria-label="What you can build">
-                <span>Missions</span>
+                <span>Habits</span>
+                <span>Streaks</span>
                 <span>XP</span>
-                <span>Skills</span>
-                <span>Guilds</span>
+                <span>Groups</span>
               </div>
 
               <div className="laag-hero-cta-row">
@@ -176,15 +172,15 @@ export default function MainPage() {
                 Already playing? <Link to="/login">Log in</Link>
               </p>
 
-              <aside className="laag-mobile-preview" aria-label="Sample mission and level progress">
+              <aside className="laag-mobile-preview" aria-label="Sample habit and XP progress">
                 <div className="laag-mobile-preview-top">
-                  <span>Today's mission</span>
-                  <span className="laag-mobile-preview-xp">+60 XP</span>
+                  <span>Sample habit</span>
+                  <span className="laag-mobile-preview-xp">+3 XP</span>
                 </div>
-                <strong>Read for 30 minutes</strong>
+                <strong>Read for 10 minutes</strong>
                 <div className="laag-mobile-preview-level">
-                  <span>Level {String(level).padStart(2, '0')}</span>
-                  <span>Next level</span>
+                  <span>Sample progress</span>
+                  <span>{xpInLevel} / {xpPerLevel} XP</span>
                 </div>
                 <div className="laag-mobile-preview-track" aria-hidden="true">
                   <span style={{ width: `${progressPercent}%` }} />
@@ -205,11 +201,11 @@ export default function MainPage() {
                   <div>
                     <div className="laag-player-name">Player Preview</div>
                     <div className="laag-player-sub">
-                      Click missions below to preview XP flow
+                      Example only · try the habit check-ins
                     </div>
                   </div>
                 </div>
-                <div className="laag-level-pill">LVL {String(level).padStart(2, '0')}</div>
+                <div className="laag-level-pill">SAMPLE</div>
               </div>
 
               <div className="laag-xp-row">
@@ -225,34 +221,34 @@ export default function MainPage() {
                 />
               </div>
 
-              <div className="laag-hud-section-label">Active Missions (Sample)</div>
+              <div className="laag-hud-section-label">Sample data · try the check-ins</div>
               <div className="laag-mission-list">
-                {missions.map((mission) => (
+                {habits.map((habit) => (
                   <div
-                    key={mission.id}
+                    key={habit.id}
                     role="button"
                     tabIndex={0}
-                    onClick={() => toggleMission(mission.id)}
+                    onClick={() => toggleHabit(habit.id)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        toggleMission(mission.id);
+                        toggleHabit(habit.id);
                       }
                     }}
                     className={`laag-mission-item ${
-                      mission.completed ? 'is-done' : ''
+                      habit.completed ? 'is-done' : ''
                     }`}
                   >
                     <div className="laag-mission-left">
                       <span className="laag-mission-check">
-                        {mission.completed ? '✓' : ''}
+                        {habit.completed ? '✓' : ''}
                       </span>
                       <div>
-                        <div className="laag-mission-title">{mission.title}</div>
-                        <div className="laag-mission-meta">{mission.category}</div>
+                        <div className="laag-mission-title">{habit.title}</div>
+                        <div className="laag-mission-meta">{habit.category}</div>
                       </div>
                     </div>
-                    <span className="laag-mission-xp">+{mission.xp} XP</span>
+                    <span className="laag-mission-xp">+{habit.xp} XP</span>
                   </div>
                 ))}
               </div>
@@ -260,17 +256,9 @@ export default function MainPage() {
               <div className="laag-hud-footer">
                 <div className="laag-hud-stat">
                   <div className="laag-hud-stat-num">
-                    {completedCount}/{missions.length}
+                    {completedCount}/{habits.length}
                   </div>
-                  <div className="laag-hud-stat-label">Missions Done</div>
-                </div>
-                <div className="laag-hud-stat">
-                  <div className="laag-hud-stat-num">4</div>
-                  <div className="laag-hud-stat-label">Tracked Skills</div>
-                </div>
-                <div className="laag-hud-stat">
-                  <div className="laag-hud-stat-num">1 / 2</div>
-                  <div className="laag-hud-stat-label">Guilds Joined</div>
+                  <div className="laag-hud-stat-label">Sample habits checked</div>
                 </div>
               </div>
             </aside>
@@ -286,8 +274,7 @@ export default function MainPage() {
                 Built For Real Action, <span>Not Screen Time.</span>
               </h2>
               <p className="laag-section-desc">
-                Open your missions, do the work offline, log meaningful completion,
-                and track real growth over weeks and months.
+                Choose a small habit, check in after you do it, and see your progress over the week.
               </p>
             </div>
 
@@ -303,13 +290,13 @@ export default function MainPage() {
           </div>
         </section>
 
-        {/* Progression, Skills & Guilds */}
+        {/* Habits and group accountability */}
         <section id="progression" className="laag-section">
           <div className="laag-container">
             <div className="laag-section-header">
               <div className="laag-eyebrow">Core Mechanics</div>
               <h2 className="laag-section-title">
-                Missions, Skills & <span>Accountability</span>
+                Habits, Progress & <span>Accountability</span>
               </h2>
               <p className="laag-section-desc">
                 Every system is designed to reward genuine progress and keep

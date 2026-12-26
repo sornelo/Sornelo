@@ -16,7 +16,6 @@
 .sg-invite-form .sg-primary-button { width: 100%; }
 .sg-member-card { grid-template-columns: 29px minmax(0,1fr) auto; gap: 7px; padding: 7px; }
 .sg-member-name-line h3 { font-size: .69rem; }
-.sg-member-level-line { font-size: .55rem; }
 .sg-invite-block { margin-top: 9px; padding-top: 8px; }
 .sg-invite-heading h3 { font-size: .69rem; }
 .sg-invite-heading p { font-size: .57rem; }
@@ -45,14 +44,6 @@
 .sg-member-name-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 
 .sg-member-name-line h3 { overflow: hidden; margin: 0; color: var(--sg-text); font-size: .73rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-
-.sg-member-level-line { display: flex; justify-content: space-between; gap: 8px; margin: 5px 0 4px; color: var(--sg-muted); font-size: .58rem; }
-
-.sg-member-level-line span:first-child { color: var(--sg-lime); font-weight: 700; }
-
-.sg-meter { height: 4px; overflow: hidden; border-radius: 99px; background: #252c37; }
-
-.sg-meter > span { height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg,var(--sg-orange),#ff9a61); }
 
 .sg-invite-block { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--sg-border); }
 

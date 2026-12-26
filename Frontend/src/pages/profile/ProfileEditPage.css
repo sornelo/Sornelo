@@ -158,15 +158,13 @@
 .laag-edit-avatar > img,
 .laag-edit-avatar > svg { width: 100%; height: 100%; object-fit: cover; }
 
-.laag-edit-photo-actions,
-.laag-edit-avatar-picker { display: grid; justify-items: start; gap: 9px; }
+.laag-edit-photo-actions { display: grid; justify-items: start; gap: 9px; }
 
 .laag-edit-photo-actions input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
 
 .laag-edit-secondary,
 .laag-edit-primary,
-.laag-edit-text-button,
-.laag-edit-avatar-picker button {
+.laag-edit-text-button {
   min-height: 36px;
   padding: 8px 12px;
   border: 1px solid var(--laag-edit-border);
@@ -179,23 +177,16 @@
   cursor: pointer;
 }
 
-.laag-edit-secondary:hover,
-.laag-edit-avatar-picker button:hover { border-color: rgba(255, 105, 71, .55); background: rgba(255, 105, 71, .07); }
+.laag-edit-secondary:hover { border-color: rgba(255, 105, 71, .55); background: rgba(255, 105, 71, .07); }
 
 .laag-edit-primary { border-color: var(--laag-edit-orange); color: #170f0d; background: var(--laag-edit-orange); }
 .laag-edit-primary:hover:not(:disabled) { background: #ff8265; }
 .laag-edit-primary:disabled,
-.laag-edit-secondary:disabled,
-.laag-edit-avatar-picker button:disabled { opacity: .56; cursor: wait; }
+.laag-edit-secondary:disabled { opacity: .56; cursor: wait; }
 
 .laag-edit-text-button { min-height: 28px; padding: 2px 0; border-color: transparent; background: transparent; }
 .laag-edit-text-button.is-danger { color: #ff9177; }
 .laag-edit-text-button:hover { text-decoration: underline; }
-
-.laag-edit-avatar-picker { grid-column: 1 / -1; gap: 8px; }
-.laag-edit-avatar-picker > span { color: var(--laag-edit-muted); font-size: .75rem; }
-.laag-edit-avatar-picker > div { display: flex; gap: 8px; }
-.laag-edit-avatar-picker button.is-selected { border-color: var(--laag-edit-orange); color: var(--laag-edit-text); background: rgba(255, 105, 71, .14); }
 
 .laag-edit-photo-crop {
   grid-column: 1 / -1;

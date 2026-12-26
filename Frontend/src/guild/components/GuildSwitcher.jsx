@@ -1,43 +1,124 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import '../stylesheet/GuildSwitcher.css';
-import { GuildSectionIcon } from './GuildIcons';
+import GroupAvatar from './GroupAvatar';
 
-export default function GuildSwitcher({ guilds, activeGuild, currentPlayerId, isLeader, isOpen, canCreate, onToggle, onSelect, onCreate }) {
+export default function GuildSwitcher({
+  guilds,
+  activeGuild,
+  currentPlayerId,
+  isLeader,
+  isOpen,
+  canCreate,
+  onToggle,
+  onClose,
+  onSelect,
+  onCreate,
+}) {
+  const pickerRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const closeOnOutsidePointer = (event) => {
+      if (!pickerRef.current?.contains(event.target)) onClose();
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isOpen, onClose]);
+
+  if (!activeGuild) return null;
+
+  const groupCountLabel = `${guilds.length} ${guilds.length === 1 ? 'group' : 'groups'}`;
+  const currentRole = isLeader ? 'Leader' : 'Member';
+  const selectGroup = (groupId) => {
+    onSelect(groupId);
+    triggerRef.current?.focus();
+  };
+
   return (
-    <>
-      <div className="sg-desktop-guild-tabs" role="tablist" aria-label="Your guilds">
-        {guilds.map((guild) => (
-          <button key={guild.id} type="button" role="tab" aria-selected={activeGuild?.id === guild.id} className={activeGuild?.id === guild.id ? 'is-active' : ''} onClick={() => onSelect(guild.id)}>
-            <span className="sg-guild-tab-dot" aria-hidden="true" />
-            <span className="sg-desktop-guild-name">{guild.name}</span>
-            {activeGuild?.id === guild.id && <span className="sg-current-chip">Current</span>}
-            <span className="sg-tab-count">{guild.members.length}/5</span>
+    <div className="sg-group-switcher" ref={pickerRef}>
+      {guilds.length > 1 ? (
+        <>
+          <button
+            ref={triggerRef}
+            type="button"
+            className={`sg-group-switcher-trigger ${isOpen ? 'is-open' : ''}`}
+            aria-haspopup="listbox"
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? 'sg-group-options' : undefined}
+            onClick={onToggle}
+          >
+            <span className="sg-group-switcher-icon" aria-hidden="true">
+              <GroupAvatar variant={activeGuild.profileAvatar || 'orbit'} />
+            </span>
+            <span className="sg-group-switcher-copy">
+              <span className="sg-group-switcher-label">Current group</span>
+              <strong>{activeGuild.name}</strong>
+              <small>{currentRole} · {activeGuild.members.length} players</small>
+            </span>
+            <span className="sg-group-switcher-count">{groupCountLabel}</span>
+            <span className="sg-group-switcher-chevron" aria-hidden="true">⌄</span>
           </button>
-        ))}
-        {!guilds.length && <span className="sg-no-guilds">No guilds joined yet</span>}
-      </div>
 
-      {activeGuild && (
-        <div className={`sg-mobile-guild-switcher ${isOpen ? 'is-open' : ''}`}>
-          <button type="button" className="sg-mobile-current-guild" aria-label={`Current guild: ${activeGuild.name}. Switch guild`} aria-expanded={isOpen} onClick={onToggle}>
-            <span className="sg-current-guild-mark"><GuildSectionIcon name="interface" /></span>
-            <span className="sg-current-guild-copy"><span className="sg-current-guild-label">Current guild</span><strong>{activeGuild.name}</strong><span className="sg-current-guild-meta">{isLeader ? 'Leader' : 'Member'} · {activeGuild.members.length} / 5 players</span></span>
-            <span className="sg-switch-guild-action">Switch</span>
-            <span className="sg-switch-chevron" aria-hidden="true">⌄</span>
-          </button>
           {isOpen && (
-            <div className="sg-mobile-guild-options" role="listbox" aria-label="Choose active guild">
-              {guilds.map((guild) => (
-                <button key={guild.id} type="button" role="option" aria-selected={activeGuild.id === guild.id} className={activeGuild.id === guild.id ? 'is-active' : ''} onClick={() => onSelect(guild.id)}>
-                  <span className="sg-option-check" aria-hidden="true">{activeGuild.id === guild.id ? '✓' : ''}</span>
-                  <span><strong>{guild.name}</strong><small>{guild.members.length} / 5 players · {guild.leaderId === currentPlayerId ? 'Leader' : 'Member'}</small></span>
+            <div className="sg-group-switcher-menu">
+              <div id="sg-group-options" className="sg-group-switcher-options" role="listbox" aria-label="Choose a group">
+                {guilds.map((group) => {
+                  const selected = activeGuild.id === group.id;
+                  const role = group.leaderId === currentPlayerId ? 'Leader' : 'Member';
+                  return (
+                    <button
+                      key={group.id}
+                      type="button"
+                      role="option"
+                      aria-selected={selected}
+                      className={`sg-group-option ${selected ? 'is-active' : ''}`}
+                      onClick={() => selectGroup(group.id)}
+                    >
+                      <span className="sg-group-option-icon" aria-hidden="true">
+                        <GroupAvatar variant={group.profileAvatar || 'orbit'} />
+                      </span>
+                      <span className="sg-group-option-copy">
+                        <strong>{group.name}</strong>
+                        <small>{role} · {group.members.length} of 5 players</small>
+                      </span>
+                      <span className="sg-group-option-check" aria-hidden="true">{selected ? '✓' : ''}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {canCreate && (
+                <button type="button" className="sg-group-create-option" onClick={onCreate}>
+                  <span aria-hidden="true">+</span> Create another group
                 </button>
-              ))}
-              {canCreate && <button type="button" className="sg-add-guild-option" onClick={onCreate}><span aria-hidden="true">+</span> Create another guild</button>}
+              )}
             </div>
           )}
+        </>
+      ) : (
+        <div className="sg-group-switcher-current" aria-label={`Current group: ${activeGuild.name}`}>
+          <span className="sg-group-switcher-icon" aria-hidden="true">
+            <GroupAvatar variant={activeGuild.profileAvatar || 'orbit'} />
+          </span>
+          <span className="sg-group-switcher-copy">
+            <span className="sg-group-switcher-label">Current group</span>
+            <strong>{activeGuild.name}</strong>
+            <small>{currentRole} · {activeGuild.members.length} players</small>
+          </span>
         </div>
       )}
-    </>
+    </div>
   );
 }

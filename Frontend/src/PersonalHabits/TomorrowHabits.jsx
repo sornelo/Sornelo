@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import CompactDropdown from '../shared/CompactDropdown';
+import CompactTimePicker from '../shared/CompactTimePicker';
 import './stylesheet/TomorrowHabits.css';
 
 function formatTime(value) {
@@ -72,23 +74,30 @@ export default function TomorrowHabits({ habits, onAdd, onRemove, onReset, maxHa
             <span>Habit name</span>
             <input autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Take a 20 minute walk" maxLength={80} />
           </label>
-          <label className="sornelo-add-habit-field">
+          <div className="sornelo-add-habit-field">
             <span>Habit type</span>
-            <select value={kind} onChange={(event) => setKind(event.target.value)}>
-              <option value="good">Build a habit</option>
-              <option value="bad">Break a habit</option>
-            </select>
-          </label>
-          <label className="sornelo-add-habit-field">
+            <CompactDropdown
+              id="tomorrow-habit-type"
+              label="Habit type"
+              value={kind}
+              options={[{ value: 'good', label: 'Build a habit' }, { value: 'bad', label: 'Break a habit' }]}
+              onChange={setKind}
+            />
+          </div>
+          <div className="sornelo-add-habit-field">
             <span>Target time (optional)</span>
-            <input type="time" value={targetTime} onChange={(event) => setTargetTime(event.target.value)} />
-          </label>
-          <label className="sornelo-add-habit-field">
+            <CompactTimePicker id="tomorrow-habit-target-time" value={targetTime} onChange={setTargetTime} />
+          </div>
+          <div className="sornelo-add-habit-field">
             <span>Points (fixed after add)</span>
-            <select value={weight} onChange={(event) => setWeight(Number(event.target.value))}>
-              {[1, 2, 3, 4, 5].map((point) => <option value={point} key={point}>{point} {point === 1 ? 'point' : 'points'}</option>)}
-            </select>
-          </label>
+            <CompactDropdown
+              id="tomorrow-habit-points"
+              label="Habit points"
+              value={weight}
+              options={[1, 2, 3, 4, 5].map((point) => ({ value: point, label: `${point} ${point === 1 ? 'point' : 'points'}` }))}
+              onChange={setWeight}
+            />
+          </div>
           <div className="sornelo-add-habit-actions">
             <button className="sornelo-secondary-button" type="button" onClick={() => setIsAdding(false)}>Cancel</button>
             <button className="sornelo-primary-button" type="submit" disabled={!title.trim() || habits.length >= maxHabits}>Add habit</button>

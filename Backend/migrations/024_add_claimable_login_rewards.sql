@@ -1,0 +1,3 @@
+ALTER TABLE user_activity_days
+  ADD COLUMN login_reward_xp SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN login_reward_streak INT UNSIGNED NOT NULL DEFAULT 0;

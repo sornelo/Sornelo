@@ -27,8 +27,6 @@
 
 .sg-habit-symbol { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid rgba(217,245,106,.22); border-radius: 7px; color: var(--sg-lime); background: rgba(217,245,106,.06); font-size: .76rem; }
 
-.sg-exp-reward { padding: 4px 6px; border: 1px solid rgba(217,245,106,.19); border-radius: 999px; color: var(--sg-lime); background: rgba(217,245,106,.05); font-size: .57rem; font-weight: 750; }
-
 .sg-habit-card h3 { margin: 7px 0 2px; color: var(--sg-text); font-size: .75rem; }
 
 .sg-habit-card > p { margin: 0 0 7px; color: var(--sg-muted); font-size: .62rem; line-height: 1.4; }

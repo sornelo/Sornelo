@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import CompactDropdown from '../shared/CompactDropdown';
+import CompactTimePicker from '../shared/CompactTimePicker';
 import './stylesheet/TodayHabits.css';
 
 const STATUS_OPTIONS = {
@@ -22,18 +24,19 @@ function formatTime(value) {
   return `${hour12}:${minutes} ${hours < 12 ? 'AM' : 'PM'}`;
 }
 
-export default function TodayHabits({ habits, logs, score, onStatusChange, onAdd, onRemove, maxHabits }) {
-  const [isAdding, setIsAdding] = useState(false);
+export default function TodayHabits({ habits, logs, score, onStatusChange, onAdd, onRemove, maxHabits, startWithForm = false }) {
+  const [isAdding, setIsAdding] = useState(startWithForm);
   const [title, setTitle] = useState('');
   const [kind, setKind] = useState('good');
   const [weight, setWeight] = useState(3);
   const [targetTime, setTargetTime] = useState('');
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     const cleanTitle = title.trim();
     if (!cleanTitle) return;
-    onAdd(cleanTitle, kind, weight, targetTime);
+    const added = await onAdd(cleanTitle, kind, weight, targetTime);
+    if (added === false) return;
     setTitle('');
     setKind('good');
     setWeight(3);
@@ -54,7 +57,7 @@ export default function TodayHabits({ habits, logs, score, onStatusChange, onAdd
         <div className="sornelo-habit-progress" role="progressbar" aria-label="Today's habit score" aria-valuemin="0" aria-valuemax="100" aria-valuenow={score}>
           <span style={{ width: `${score}%` }} />
         </div>
-        <p>Small steps count. Mark each habit as it happens.</p>
+        <p>Done or avoided habits earn XP equal to their points. Partial or slipped check-ins earn half.</p>
       </div>
 
       <div className="sornelo-habit-list">
@@ -115,23 +118,30 @@ export default function TodayHabits({ habits, logs, score, onStatusChange, onAdd
             <span>Habit name</span>
             <input autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Take a 20 minute walk" maxLength={80} />
           </label>
-          <label className="sornelo-add-habit-field">
+          <div className="sornelo-add-habit-field">
             <span>Habit type</span>
-            <select value={kind} onChange={(event) => setKind(event.target.value)}>
-              <option value="good">Build a habit</option>
-              <option value="bad">Break a habit</option>
-            </select>
-          </label>
-          <label className="sornelo-add-habit-field">
+            <CompactDropdown
+              id="today-habit-type"
+              label="Habit type"
+              value={kind}
+              options={[{ value: 'good', label: 'Build a habit' }, { value: 'bad', label: 'Break a habit' }]}
+              onChange={setKind}
+            />
+          </div>
+          <div className="sornelo-add-habit-field">
             <span>Target time (optional)</span>
-            <input type="time" value={targetTime} onChange={(event) => setTargetTime(event.target.value)} />
-          </label>
-          <label className="sornelo-add-habit-field">
+            <CompactTimePicker id="today-habit-target-time" value={targetTime} onChange={setTargetTime} />
+          </div>
+          <div className="sornelo-add-habit-field">
             <span>Points (fixed after add)</span>
-            <select value={weight} onChange={(event) => setWeight(Number(event.target.value))}>
-              {[1, 2, 3, 4, 5].map((point) => <option value={point} key={point}>{point} {point === 1 ? 'point' : 'points'}</option>)}
-            </select>
-          </label>
+            <CompactDropdown
+              id="today-habit-points"
+              label="Habit points"
+              value={weight}
+              options={[1, 2, 3, 4, 5].map((point) => ({ value: point, label: `${point} ${point === 1 ? 'point' : 'points'}` }))}
+              onChange={setWeight}
+            />
+          </div>
           <div className="sornelo-add-habit-actions">
             <button className="sornelo-secondary-button" type="button" onClick={() => setIsAdding(false)}>Cancel</button>
             <button className="sornelo-primary-button" type="submit" disabled={!title.trim() || habits.length >= maxHabits}>Add habit</button>

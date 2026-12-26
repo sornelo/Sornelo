@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useOutletContext } from 'react-router-dom';
 import TodayHabits from './TodayHabits';
 import TomorrowHabits from './TomorrowHabits';
 import HabitHistory from './HabitHistory';
 import WeeklyHabits from './WeeklyHabits';
 import { apiRequest, clearApiCache, getCachedApiData } from '../shared/api';
 import AppSectionIcon from '../shared/AppSectionIcon';
+import { useGuildInvitations } from '../shared/GuildInvitationContext';
 import PageSkeleton from '../shared/PageSkeleton';
 import './stylesheet/PersonalHabits.css';
 
@@ -58,6 +59,10 @@ function startOfWeek(date, offset = 0) {
 }
 
 export default function PersonalHabits() {
+  const location = useLocation();
+  const signedInPlayer = useOutletContext();
+  const { invites } = useGuildInvitations();
+  const pendingInviteCount = invites.length;
   const [today] = useState(() => new Date());
   const todayKey = dateKey(today);
   const tomorrow = new Date(today);
@@ -67,6 +72,7 @@ export default function PersonalHabits() {
   const cachedTomorrow = getCachedApiData(`/api/personal-habits?date=${tomorrowKey}`);
   const cachedHistory = getCachedApiData('/api/personal-habits/history?limit=500');
   const [view, setView] = useState('today');
+  const [firstHabitFlow] = useState(location.state?.startFirstHabit === true);
   const [habits, setHabits] = useState(cachedToday?.habits || []);
   const [tomorrowRoutine, setTomorrowRoutine] = useState(cachedTomorrow?.habits || []);
   const [logs, setLogs] = useState(cachedHistory?.logs || []);
@@ -84,6 +90,7 @@ export default function PersonalHabits() {
   const weekFrom = dateKey(weekDays[0]);
   const weekTo = dateKey(weekDays[6]);
   const todayLogs = logs.filter((entry) => entry.date === todayKey);
+  const firstHabitChecked = todayLogs.some((entry) => entry.status === 'done' || entry.status === 'avoided');
   const totalPoints = habits.reduce((total, habit) => total + habit.weight, 0);
   const completedPoints = habits.reduce((total, habit) => {
     const entry = todayLogs.find((item) => item.habitId === habit.id);
@@ -145,6 +152,7 @@ export default function PersonalHabits() {
         method: 'PUT',
         body: { date: todayKey, status },
       });
+      clearApiCache();
       setLogs((previous) => {
         const remaining = previous.filter((entry) => !(entry.date === todayKey && entry.habitId === habit.id));
         if (result.status === 'unset') return remaining;
@@ -164,8 +172,10 @@ export default function PersonalHabits() {
       });
       clearApiCache();
       updateHabits((previous) => [...previous, data.habit]);
+      return true;
     } catch (error) {
       setErrorMessage(error.message);
+      return false;
     }
   };
 
@@ -209,8 +219,18 @@ export default function PersonalHabits() {
           <nav className="sornelo-habits-primary-nav" aria-label="Main navigation">
             <Link to="/dashboard">Dashboard</Link>
             <Link to="/habits" className="is-current" aria-current="page">Personal habits</Link>
-            <Link to="/guilds">Guilds</Link>
-            <Link to="/achievements">Achievements &amp; Skills</Link>
+            <Link
+              to="/guilds"
+              className="sornelo-habits-guild-link"
+              aria-label={pendingInviteCount > 0 ? `Groups, ${pendingInviteCount} pending invitations` : undefined}
+            >
+              Groups
+              {pendingInviteCount > 0 && <span className="sornelo-habits-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
+            </Link>
+            <Link to="/achievements">
+              Rewards
+              {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+            </Link>
           </nav>
         </header>
         <section className="sornelo-habits-workspace" aria-labelledby="personal-habits-title">
@@ -246,6 +266,17 @@ export default function PersonalHabits() {
 
           <div id="personal-habits-panel" role="tabpanel" className="sornelo-habits-panel">
             {view === 'today' && (
+              <>
+                {firstHabitFlow && (
+                  <section className={`sornelo-first-habit-guide ${firstHabitChecked ? 'is-complete' : ''}`} aria-live="polite">
+                    <span className="sornelo-first-habit-guide-step">STEP {firstHabitChecked ? '3' : habits.length ? '2' : '1'} OF 3</span>
+                    <div>
+                      <strong>{firstHabitChecked ? 'Nice work. Your first check-in is done.' : habits.length ? 'Now check off the habit you finished.' : 'Start with one small habit.'}</strong>
+                      <p>{firstHabitChecked ? 'Next, join a group or invite a friend to keep each other going.' : habits.length ? 'Tap Done on your habit when you complete it today.' : 'Give it a clear name and choose a time if that helps.'}</p>
+                    </div>
+                    {firstHabitChecked && <Link to="/guilds" className="sornelo-first-habit-guide-link">Find a group <span aria-hidden="true">→</span></Link>}
+                  </section>
+                )}
               <TodayHabits
                 habits={habits}
                 logs={todayLogs}
@@ -254,7 +285,9 @@ export default function PersonalHabits() {
                 onAdd={addTodayHabit}
                 onRemove={(id) => removeHabitFromDate(id, setHabits)}
                 maxHabits={MAX_HABITS}
+                startWithForm={firstHabitFlow && habits.length === 0}
               />
+              </>
             )}
             {view === 'tomorrow' && (
               <TomorrowHabits
@@ -282,8 +315,20 @@ export default function PersonalHabits() {
       <nav className="sornelo-habits-mobile-nav" aria-label="App sections">
         <Link to="/dashboard" className="sornelo-habits-mobile-link"><AppSectionIcon name="dashboard" className="sornelo-habits-mobile-icon" /><span>Dashboard</span></Link>
         <Link to="/habits" className="sornelo-habits-mobile-link is-current" aria-current="page"><AppSectionIcon name="habits" className="sornelo-habits-mobile-icon" /><span>Habits</span></Link>
-        <Link to="/guilds" className="sornelo-habits-mobile-link"><AppSectionIcon name="guilds" className="sornelo-habits-mobile-icon" /><span>Guilds</span></Link>
-        <Link to="/achievements" className="sornelo-habits-mobile-link"><AppSectionIcon name="achievements" className="sornelo-habits-mobile-icon" /><span>Achievements</span></Link>
+        <Link
+          to="/guilds"
+          className="sornelo-habits-mobile-link sornelo-habits-guild-link"
+          aria-label={pendingInviteCount > 0 ? `Groups, ${pendingInviteCount} pending invitations` : undefined}
+        >
+          <AppSectionIcon name="guilds" className="sornelo-habits-mobile-icon" />
+          <span>Groups</span>
+          {pendingInviteCount > 0 && <span className="sornelo-habits-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
+        </Link>
+        <Link to="/achievements" className="sornelo-habits-mobile-link sornelo-habits-rewards-link">
+          <AppSectionIcon name="achievements" className="sornelo-habits-mobile-icon" />
+          <span>Rewards</span>
+          {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+        </Link>
       </nav>
     </main>
   );

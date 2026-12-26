@@ -3,7 +3,7 @@ import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { apiRequest, clearApiCache, getCachedApiData } from '../../shared/api';
 import LogoutButton from '../../shared/LogoutButton';
 import PageSkeleton from '../../shared/PageSkeleton';
-import { DashboardAvatar } from '../dashboard/Dashboard';
+import ProfilePhotoPlaceholder from '../../shared/ProfilePhotoPlaceholder';
 import './ProfileEditPage.css';
 
 function createEditedProfilePhoto(source, verticalPosition) {
@@ -46,13 +46,11 @@ export default function ProfileEditPage() {
   const cachedDashboard = getCachedApiData('/api/dashboard');
   const [username, setUsername] = useState(cachedDashboard?.player?.username || signedInPlayer.username || '');
   const [usernameDraft, setUsernameDraft] = useState(cachedDashboard?.player?.username || signedInPlayer.username || '');
-  const [avatarStyle, setAvatarStyle] = useState(cachedDashboard?.player?.avatar || signedInPlayer.avatarStyle || 'girl');
   const [profilePhoto, setProfilePhoto] = useState(cachedDashboard?.player?.profilePhoto || '');
   const [photoDraft, setPhotoDraft] = useState('');
   const [photoVerticalPosition, setPhotoVerticalPosition] = useState(50);
   const [loading, setLoading] = useState(!cachedDashboard);
   const [isSavingUsername, setIsSavingUsername] = useState(false);
-  const [isSavingAvatar, setIsSavingAvatar] = useState(false);
   const [isSavingPhoto, setIsSavingPhoto] = useState(false);
   const [isRemovingPhoto, setIsRemovingPhoto] = useState(false);
   const [deletionPassword, setDeletionPassword] = useState('');
@@ -69,7 +67,6 @@ export default function ProfileEditPage() {
         if (!active) return;
         setUsername(data.player.username || '');
         setUsernameDraft(data.player.username || '');
-        setAvatarStyle(data.player.avatar || 'girl');
         setProfilePhoto(data.player.profilePhoto || '');
       })
       .catch((error) => {
@@ -108,23 +105,6 @@ export default function ProfileEditPage() {
       setErrorMessage(error.message);
     } finally {
       setIsSavingUsername(false);
-    }
-  };
-
-  const chooseAvatar = async (nextAvatar) => {
-    if (isSavingAvatar || nextAvatar === avatarStyle) return;
-    setIsSavingAvatar(true);
-    setErrorMessage('');
-    setStatusMessage('');
-    try {
-      const result = await apiRequest('/api/me/avatar', { method: 'PUT', body: { avatarStyle: nextAvatar } });
-      setAvatarStyle(result.player.avatarStyle);
-      setStatusMessage('Avatar saved.');
-      clearApiCache();
-    } catch (error) {
-      setErrorMessage(error.message);
-    } finally {
-      setIsSavingAvatar(false);
     }
   };
 
@@ -227,7 +207,7 @@ export default function ProfileEditPage() {
                 ? <img src={photoDraft} alt="Preview of the new profile photo" style={{ objectPosition: `center ${photoVerticalPosition}%` }} />
                 : profilePhoto
                   ? <img src={profilePhoto} alt={`${username}'s profile`} />
-                  : <DashboardAvatar gender={avatarStyle} name={username} />}
+                  : <ProfilePhotoPlaceholder name={username} />}
             </div>
             <div className="laag-edit-photo-actions">
               <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectPhoto} aria-label="Choose a profile photo" />
@@ -235,16 +215,6 @@ export default function ProfileEditPage() {
                 {profilePhoto ? 'Choose another photo' : 'Upload photo'}
               </button>
               {profilePhoto && <button type="button" className="laag-edit-text-button is-danger" onClick={removePhoto} disabled={isRemovingPhoto}>{isRemovingPhoto ? 'Removing…' : 'Remove photo'}</button>}
-            </div>
-            <div className="laag-edit-avatar-picker">
-              <span>Or choose an avatar</span>
-              <div>
-                {['girl', 'boy'].map((option) => (
-                  <button key={option} type="button" className={avatarStyle === option ? 'is-selected' : ''} aria-pressed={avatarStyle === option} disabled={isSavingAvatar} onClick={() => chooseAvatar(option)}>
-                    {option === 'girl' ? 'Girl' : 'Boy'}
-                  </button>
-                ))}
-              </div>
             </div>
             {photoDraft && (
               <div className="laag-edit-photo-crop">

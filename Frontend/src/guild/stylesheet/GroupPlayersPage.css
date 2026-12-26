@@ -1,0 +1,93 @@
+.sg-players-heading {
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr) auto;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 20px 0 14px;
+}
+
+.sg-players-group-avatar {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(217,245,106,.3);
+  border-radius: 50%;
+  color: var(--sg-lime);
+  background: rgba(217,245,106,.07);
+}
+
+.sg-players-group-avatar .sornelo-group-avatar-art { border-radius: inherit; }
+
+.sg-players-heading h1 {
+  margin: 4px 0 0;
+  color: var(--sg-text);
+  font-family: 'Barlow Condensed','Arial Narrow',sans-serif;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+
+.sg-players-heading p {
+  margin: 6px 0 0;
+  color: var(--sg-muted);
+  font-size: .8rem;
+}
+
+.sg-players-heading p strong { color: var(--sg-text); }
+
+.sg-back-to-group {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid var(--sg-border);
+  border-radius: 9px;
+  color: var(--sg-text);
+  background: var(--sg-panel);
+  font-size: .72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sg-back-to-group:hover { border-color: rgba(217,245,106,.35); color: var(--sg-lime); }
+.sg-back-to-group > span { color: var(--sg-lime); font-size: .95rem; }
+.sg-players-page .sg-players-panel { padding: 18px; }
+.sg-players-page .sg-players-panel .sg-panel-description { max-width: 620px; }
+
+.sg-player-roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+}
+
+.sg-players-page .sg-directory-card {
+  min-height: 136px;
+  grid-template-columns: 44px minmax(0,1fr);
+  align-content: start;
+  gap: 10px;
+  padding: 13px;
+}
+
+.sg-players-page .sg-directory-card .sg-avatar { width: 44px; height: 44px; border-radius: 13px; }
+.sg-players-page .sg-directory-card .sg-member-name-line h3 { font-size: .86rem; }
+.sg-players-page .sg-directory-card .sg-member-actions { grid-column: 1 / -1; justify-content: flex-end; margin-top: 5px; }
+.sg-players-page .sg-directory-card .sg-profile-button,
+.sg-players-page .sg-directory-card .sg-kick-button { min-height: 38px; padding: 7px 10px; font-size: .69rem; }
+
+@media (max-width: 640px) {
+  .sg-players-heading { grid-template-columns: 48px minmax(0,1fr); align-items: center; gap: 10px; margin: 16px 0 11px; }
+  .sg-players-group-avatar { width: 48px; height: 48px; }
+  .sg-players-heading h1 { font-size: 2rem; }
+  .sg-players-heading p { font-size: .72rem; }
+  .sg-back-to-group { grid-column: 1 / -1; width: 100%; min-height: 42px; }
+  .sg-players-page .sg-players-panel { padding: 13px; }
+  .sg-player-roster { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .sg-players-page .sg-directory-card { min-height: 0; grid-template-columns: 44px minmax(0,1fr); padding: 12px; }
+  .sg-players-page .sg-directory-card .sg-member-actions { margin-top: 8px; }
+}

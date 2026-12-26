@@ -5,10 +5,10 @@
   color: #f5f3ec;
   background: #090909;
   background-image:
-    linear-gradient(to right, rgba(255,255,255,.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 64px 64px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: "DM Sans", sans-serif;
 }
 
 .laag-signup-page,
@@ -25,7 +25,7 @@
 
 .laag-signup-header {
   border-bottom: 1px solid #242424;
-  background: rgba(9,9,9,.92);
+  background: rgba(9, 9, 9, 0.92);
 }
 
 .laag-signup-header-inner {
@@ -58,11 +58,13 @@
 
 .laag-signup-back {
   color: #d4d0c8;
-  font-size: .84rem;
+  font-size: 0.84rem;
   text-underline-offset: 4px;
 }
 
-.laag-signup-back:hover { color: #eaff3d; }
+.laag-signup-back:hover {
+  color: #eaff3d;
+}
 
 .laag-signup-main {
   flex: 1;
@@ -89,7 +91,7 @@
   border: 1px solid #363636;
   border-radius: 12px;
   background: #141414;
-  box-shadow: 0 20px 54px rgba(0,0,0,.5);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
 }
 
 .laag-signup-card::before {
@@ -99,7 +101,7 @@
   width: 68px;
   height: 3px;
   background: #ff5429;
-  content: '';
+  content: "";
 }
 
 .laag-signup-steps {
@@ -114,22 +116,22 @@
   border: 1px solid #363636;
   border-radius: 999px;
   color: #999;
-  font-size: .7rem;
+  font-size: 0.7rem;
   font-weight: 650;
 }
 
 .laag-signup-steps span.is-current {
-  border-color: rgba(234,255,61,.35);
+  border-color: rgba(234, 255, 61, 0.35);
   color: #eaff3d;
-  background: rgba(234,255,61,.07);
+  background: rgba(234, 255, 61, 0.07);
 }
 
 .laag-signup-heading {
   margin: 0 0 20px;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: "Barlow Condensed", sans-serif;
   font-size: clamp(1.9rem, 8vw, 2.4rem);
   font-weight: 900;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -140,8 +142,8 @@
   border: 1px solid #ff5429;
   border-radius: 7px;
   color: #f5f3ec;
-  background: rgba(255,84,41,.12);
-  font-size: .86rem;
+  background: rgba(255, 84, 41, 0.12);
+  font-size: 0.86rem;
 }
 
 .laag-signup-form {
@@ -165,10 +167,10 @@
 
 .laag-signup-label {
   color: #f5f3ec;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: .92rem;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -183,22 +185,78 @@
   color: #f5f3ec;
   background: #090909;
   font: inherit;
-  font-size: .92rem;
+  font-size: 0.92rem;
 }
 
-.laag-signup-input::placeholder { color: #777; }
-.laag-signup-input:focus,
-.laag-signup-select:focus { border-color: #ff5429; box-shadow: 0 0 0 3px rgba(255,84,41,.16); }
+.laag-signup-focus-picker {
+  display: none;
+}
 
-.laag-signup-password-control { position: relative; }
-.laag-signup-password-control .laag-signup-input { padding-right: 64px; }
-.laag-signup-password-control button { position: absolute; top: 50%; right: 9px; padding: 5px 7px; transform: translateY(-50%); border: 0; border-radius: 5px; color: #eaff3d; background: transparent; font: inherit; font-size: .72rem; font-weight: 700; cursor: pointer; }
-.laag-signup-username-status { margin-top: 5px; color: #b9bec8; font-size: .72rem; line-height: 1.45; }
-.laag-signup-username-hint { margin-top: 5px; color: #929292; font-size: .67rem; line-height: 1.4; }
-.laag-signup-username-status.is-available { color: #cbed85; }
-.laag-signup-username-status.is-unavailable { color: #ff9d8c; }
-.laag-signup-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-.laag-signup-suggestions button { padding: 5px 8px; border: 1px solid rgba(234,255,61,.28); border-radius: 999px; color: #eaff3d; background: rgba(234,255,61,.06); font: inherit; font-size: .7rem; font-weight: 650; cursor: pointer; }
+.laag-signup-input::placeholder {
+  color: #777;
+}
+.laag-signup-input:focus,
+.laag-signup-select:focus {
+  border-color: #ff5429;
+  box-shadow: 0 0 0 3px rgba(255, 84, 41, 0.16);
+}
+
+.laag-signup-password-control {
+  position: relative;
+}
+.laag-signup-password-control .laag-signup-input {
+  padding-right: 64px;
+}
+.laag-signup-password-control button {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  padding: 5px 7px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 5px;
+  color: #eaff3d;
+  background: transparent;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.laag-signup-username-status {
+  margin-top: 5px;
+  color: #b9bec8;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+.laag-signup-username-hint {
+  margin-top: 5px;
+  color: #929292;
+  font-size: 0.67rem;
+  line-height: 1.4;
+}
+.laag-signup-username-status.is-available {
+  color: #cbed85;
+}
+.laag-signup-username-status.is-unavailable {
+  color: #ff9d8c;
+}
+.laag-signup-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.laag-signup-suggestions button {
+  padding: 5px 8px;
+  border: 1px solid rgba(234, 255, 61, 0.28);
+  border-radius: 999px;
+  color: #eaff3d;
+  background: rgba(234, 255, 61, 0.06);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
 
 .laag-signup-submit {
   width: 100%;
@@ -209,10 +267,10 @@
   border-radius: 7px;
   color: #090909;
   background: #ff5429;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: "Barlow Condensed", sans-serif;
   font-size: 1.08rem;
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -222,20 +280,34 @@
   align-items: flex-start;
   gap: 9px;
   color: #aaa;
-  font-size: .76rem;
+  font-size: 0.76rem;
   line-height: 1.5;
 }
 
-.laag-signup-policy-consent input { flex: 0 0 auto; width: 16px; height: 16px; margin: 2px 0 0; accent-color: #ff5429; }
-.laag-signup-policy-consent a { color: #eaff3d; text-underline-offset: 3px; }
+.laag-signup-policy-consent input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: #ff5429;
+}
+.laag-signup-policy-consent a {
+  color: #eaff3d;
+  text-underline-offset: 3px;
+}
 
-.laag-signup-submit:hover:not(:disabled) { background: #ff6944; }
-.laag-signup-submit:disabled { opacity: .65; cursor: wait; }
+.laag-signup-submit:hover:not(:disabled) {
+  background: #ff6944;
+}
+.laag-signup-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
 
 .laag-signup-footer {
   margin: 17px 0 0;
   color: #999;
-  font-size: .82rem;
+  font-size: 0.82rem;
   text-align: center;
 }
 
@@ -254,37 +326,76 @@
 }
 
 @media (max-width: 899px) {
-  .laag-signup-main { padding: 28px 0; }
+  .laag-signup-main {
+    padding: 28px 0;
+  }
   .laag-signup-layout {
     max-width: 560px;
     grid-template-columns: minmax(0, 1fr);
   }
-  .laag-signup-page .auth-showcase { display: none; }
+  .laag-signup-page .auth-showcase {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
-  .laag-signup-header-inner { min-height: 60px; }
-  .laag-signup-brand-mark { width: 40px; height: 28px; }
-  .laag-signup-brand-wordmark { width: 54px; height: 22px; }
-  .laag-signup-back { font-size: .76rem; }
-  .laag-signup-main { align-items: start; padding: 14px 0 22px; }
-  .laag-signup-container { width: calc(100% - 28px); }
-  .laag-signup-layout { min-width: 0; }
-  .laag-signup-row-2 { grid-template-columns: 1fr; }
-  .laag-signup-card { padding: 17px 15px; border-radius: 10px; }
-  .laag-signup-steps { margin-bottom: 12px; }
-  .laag-signup-heading { margin-bottom: 15px; }
-  .laag-signup-form { gap: 10px; }
-  .laag-signup-field { gap: 5px; }
+  .laag-signup-header-inner {
+    min-height: 60px;
+  }
+  .laag-signup-brand-mark {
+    width: 40px;
+    height: 28px;
+  }
+  .laag-signup-brand-wordmark {
+    width: 54px;
+    height: 22px;
+  }
+  .laag-signup-back {
+    font-size: 0.76rem;
+  }
+  .laag-signup-main {
+    align-items: start;
+    padding: 14px 0 22px;
+  }
+  .laag-signup-container {
+    width: calc(100% - 28px);
+  }
+  .laag-signup-layout {
+    min-width: 0;
+  }
+  .laag-signup-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .laag-signup-card {
+    padding: 17px 15px;
+    border-radius: 10px;
+  }
+  .laag-signup-steps {
+    margin-bottom: 12px;
+  }
+  .laag-signup-heading {
+    margin-bottom: 15px;
+  }
+  .laag-signup-form {
+    gap: 10px;
+  }
+  .laag-signup-field {
+    gap: 5px;
+  }
   .laag-signup-input,
-  .laag-signup-select { min-height: 44px; padding: 9px 11px; }
-  .laag-signup-submit { min-height: 46px; }
+  .laag-signup-select {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+  .laag-signup-submit {
+    min-height: 46px;
+  }
 }
 
 @media (max-width: 560px) {
   .laag-signup-page {
     min-height: 100vh;
-    min-height: 100svh;
+    min-height: 100vh;
   }
 
   .laag-signup-header-inner {
@@ -295,7 +406,7 @@
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    font-size: .76rem;
+    font-size: 0.76rem;
   }
 
   .laag-signup-main {
@@ -309,7 +420,7 @@
 
   .laag-signup-page .auth-showcase {
     min-height: 0;
-    display: flex;
+    display: none;
     align-items: flex-start;
     padding: 13px 16px;
     border-color: transparent;
@@ -323,8 +434,8 @@
   }
 
   .laag-signup-page .auth-showcase-eyebrow {
-    font-size: .58rem;
-    letter-spacing: .11em;
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
   }
 
   .laag-signup-page .auth-showcase h2 {
@@ -358,7 +469,7 @@
   }
 
   .laag-signup-label {
-    font-size: .76rem;
+    font-size: 0.76rem;
   }
 
   .laag-signup-input,
@@ -370,17 +481,66 @@
     font-size: 16px;
   }
 
-  .laag-signup-select {
-    appearance: none;
-    padding-right: 36px;
-    background-image:
-      linear-gradient(45deg, transparent 50%, #a9a9a9 50%),
-      linear-gradient(135deg, #a9a9a9 50%, transparent 50%);
-    background-position:
-      calc(100% - 17px) 50%,
-      calc(100% - 12px) 50%;
-    background-repeat: no-repeat;
-    background-size: 5px 5px;
+  .laag-signup-select--desktop {
+    display: none;
+  }
+
+  .laag-signup-focus-picker {
+    position: relative;
+    display: block;
+  }
+
+  .laag-signup-focus-trigger {
+    width: 100%;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #f5f3ec;
+    background: #090909;
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .laag-signup-focus-options {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 10;
+    width: min(100%, 240px);
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid #363636;
+    border-radius: 10px;
+    background: #24262b;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .laag-signup-focus-options button {
+    width: 100%;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 6px;
+    color: #f5f3ec;
+    background: transparent;
+    font: inherit;
+    font-size: 0.82rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .laag-signup-focus-options button.is-selected,
+  .laag-signup-focus-options button:hover {
+    background: rgba(234, 255, 61, 0.1);
   }
 
   .laag-signup-submit {
@@ -392,7 +552,7 @@
 
   .laag-signup-footer {
     margin-top: 14px;
-    font-size: .76rem;
+    font-size: 0.76rem;
     line-height: 1.5;
   }
 }
@@ -412,6 +572,6 @@
 
   .laag-signup-steps span {
     padding: 5px 8px;
-    font-size: .64rem;
+    font-size: 0.64rem;
   }
 }

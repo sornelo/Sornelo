@@ -52,16 +52,17 @@ Authenticated feature routes use the HTTP only session cookie. A bearer session 
 | POST | `/api/guilds/:guildId/habits` | Create a guild habit |
 | PUT, DELETE | `/api/guilds/:guildId/habits/:habitId` | Update or remove a guild habit |
 | POST | `/api/guilds/:guildId/habits/:habitId/completions` | Complete a guild habit and earn guild-only XP |
-| PUT | `/api/guilds/:guildId/members/:playerId/xp` | Leader updates a member's guild XP |
-| PUT | `/api/guilds/:guildId/my-avatar` | Set the current player's guild avatar |
+| PUT | `/api/guilds/:guildId/profile-avatar` | Group leader changes the group picture |
 | PUT | `/api/me/profile-photo` | Save or clear a JPEG, PNG, or WebP profile photo |
 | PUT | `/api/me/username` | Update a player name using letters, numbers, periods, and underscores |
 | GET | `/api/badges` | Read current badge progress |
+| POST | `/api/login-rewards/claim` | Claim all unclaimed daily login XP and streak bonuses |
 | GET | `/api/dashboard` | Read a player dashboard summary |
-| GET | `/api/admin/overview` | Read signup, active-user, and account summary metrics (admin only) |
+| GET | `/api/admin/overview` | Read signup, activity, and cohort retention metrics excluding test accounts (admin only) |
 | GET | `/api/admin/users` | Search and page through accounts (admin only) |
 | GET | `/api/admin/spam` | List accounts matched by spam review checks (admin only) |
 | PUT | `/api/admin/users/:userId/status` | Suspend or restore an account (admin only) |
+| PUT | `/api/admin/users/:userId/test-status` | Mark or unmark a test account excluded from analytics (admin only) |
 | POST | `/api/admin/users/:userId/review` | Dismiss a spam check from the review queue (admin only) |
 | GET, POST | `/api/skills` | List or create skills |
 | DELETE | `/api/skills/:skillId` | Remove a skill from the current player's list |
@@ -105,6 +106,10 @@ The repository root `Dockerfile` builds the frontend and runs the API and built 
 Run schema changes before replacing or starting the app container: `docker run --rm --env-file /etc/sornelo/backend.env sornelo:release npm run db:migrate`. Keep one app container while rate limits use the in-memory store. The root Docker build excludes `.env` files; runtime secrets are supplied only through the external environment file.
 
 
-Before enabling public signup, finish the draft Privacy Notice and Terms at `/privacy` and `/terms`: replace the legal owner, country, address, age, hosting/email providers, processing regions, log and backup retention, and governing-law placeholders; review the final text for each launch country. The policy versions used by signup acceptance are `draft-1` constants in `src/modules/auth/auth.service.js` and `Frontend/src/pages/policies/PolicyPages.jsx`; update both when publishing revised policies.
+Before enabling public signup, finish the draft Privacy Notice and Terms at `/privacy` and `/terms`: replace the legal owner, country, address, age, hosting/email providers, processing regions, log and backup retention, and governing-law placeholders; review the final text for each launch country. The current signup acceptance versions are Terms `draft-1` and Privacy Notice `draft-2` in `src/modules/auth/auth.service.js` and `Frontend/src/pages/policies/PolicyPages.jsx`; update both when publishing revised policies.
+
+User retention cohorts begin on the UTC date of a user's first successful authenticated visit. Day 1, 2, 7, and 30 count activity on that exact UTC calendar date after the cohort date. Daily activity is unique per user and UTC date. Test accounts are excluded from admin analytics. Activity history starts when migration `020_add_user_retention_tracking.sql` is deployed because earlier daily visits and first-login dates were not stored.
+
+Daily login XP and streak state use UTC calendar dates. The first authenticated visit on each UTC day creates an unclaimed 10 XP reward. A 7, 14, 30, 60, or 100 day streak adds 50, 100, 300, 600, or 1,000 XP respectively. Players claim pending rewards from the Daily Login XP app badge; unclaimed days remain available. Returning after one missed UTC date recovers the streak; returning after two or more missed dates starts a new one. Migrations `021_add_login_streak_rewards.sql` and `024_add_claimable_login_rewards.sql` store streak state and reward details. Migration `023_remove_streak_notifications.sql` removes the unused browser push subscription and reminder tables.
 
 Personal habits, check-ins, tomorrow's routine, guilds, invitations, guild habits and EXP, skills, personal achievements, and derived badges are loaded from the account API. The landing page's missions remain sample content.

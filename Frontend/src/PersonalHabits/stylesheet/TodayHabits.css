@@ -137,7 +137,7 @@
   .sornelo-add-habit-actions { grid-column: 1 / -1; }
 
   .sornelo-add-habit-field input,
-  .sornelo-add-habit-field select {
+  .sornelo-compact-dropdown-trigger {
     min-height: 44px;
     font-size: 16px;
   }

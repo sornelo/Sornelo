@@ -1,95 +1,46 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { apiRequest, getCachedApiData } from '../../shared/api';
+import { apiRequest, clearApiCache, getCachedApiData } from '../../shared/api';
 import AppSectionIcon from '../../shared/AppSectionIcon';
+import CompactDropdown from '../../shared/CompactDropdown';
 import ConfirmActionDialog from '../../shared/ConfirmActionDialog';
+import { useGuildInvitations } from '../../shared/GuildInvitationContext';
 import PageSkeleton from '../../shared/PageSkeleton';
 import './stylesheet/AchievementsSkills.css';
 
-const BADGE_RULES = [
-  {
-    id: 'guild',
-    icon: 'guild',
-    title: 'Join a Guild',
-    description: 'Join a guild to earn a badge for your player profile.',
-    badge: 'Guild badge',
-    detail: 'Awarded after joining your first guild.',
-    progress: 'First guild joined',
-    progressValue: 100,
-    unlocked: true,
-  },
-  {
-    id: 'active',
-    icon: 'active',
-    title: 'Keep showing up',
-    description: 'Build a daily login streak and earn an Active badge at each milestone.',
-    badge: 'Active badge',
-    detail: 'Current streak: 0 days',
-    progress: '0 day streak',
-    milestones: ['1 week', '1 month', '2 months', '3 months'],
-  },
-  {
-    id: 'friend',
-    icon: 'friend',
-    title: 'Invite a friend',
-    description: 'Invite a verified Sornelo player to a guild you lead. They earn the Guild badge when they accept.',
-    badge: 'Friendly badge',
-    detail: 'Create a guild or invite from a guild you lead. Your friend gets the Guild badge and you get Friendly after they accept.',
-    progress: '0 / 1 friends',
-  },
-];
-
-function BadgeIcon({ name }) {
-  const shapes = {
-    guild: <><path d="m12 3 2.2 5 5.4.5-4.1 3.5 1.2 5.3-4.7-2.8-4.7 2.8 1.2-5.3-4.1-3.5 5.4-.5L12 3Z" /></>,
-    active: <><path d="M13.2 2.8 6.8 13h4.7l-.7 8.2L17.2 11h-4.7l.7-8.2Z" /></>,
-    friend: <><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3.5 19c.6-3.2 2.5-5 5.5-5s4.9 1.8 5.5 5M14 14.5c3.6-.7 6 1 6.5 4.5" /></>,
-  };
-
-  return (
-    <span className={`sornelo-as-badge-icon is-${name}`} aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{shapes[name]}</svg>
-    </span>
-  );
+function formatRewardDate(value) {
+  const date = new Date(`${String(value).slice(0, 10)}T00:00:00.000Z`);
+  return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date);
 }
 
+const SKILL_CATEGORIES = ['Personal', 'Career', 'Learning', 'Health', 'Others'];
+
 export default function AchievementsSkills() {
+  const { invites } = useGuildInvitations();
+  const pendingInviteCount = invites.length;
   const cachedSkills = getCachedApiData('/api/skills');
-  const cachedAchievements = getCachedApiData('/api/personal-achievements');
   const cachedBadges = getCachedApiData('/api/badges');
   const [skills, setSkills] = useState(cachedSkills?.skills || []);
-  const [customAchievements, setCustomAchievements] = useState(cachedAchievements?.achievements || []);
   const [badgeStatus, setBadgeStatus] = useState(Object.fromEntries((cachedBadges?.badges || []).map((badge) => [badge.id, badge])));
-  const [isLoading, setIsLoading] = useState(!cachedSkills || !cachedAchievements || !cachedBadges);
+  const [isLoading, setIsLoading] = useState(!cachedSkills || !cachedBadges);
   const [errorMessage, setErrorMessage] = useState('');
-  const [mobileSection, setMobileSection] = useState('skills');
+  const [statusMessage, setStatusMessage] = useState('');
   const [showSkillForm, setShowSkillForm] = useState(false);
-  const [showAchievementForm, setShowAchievementForm] = useState(false);
   const [skillName, setSkillName] = useState('');
   const [skillCategory, setSkillCategory] = useState('Personal');
-  const [achievementTitle, setAchievementTitle] = useState('');
-  const [achievementCondition, setAchievementCondition] = useState('');
   const [deletingSkillIds, setDeletingSkillIds] = useState(() => new Set());
-  const [deletingAchievementIds, setDeletingAchievementIds] = useState(() => new Set());
   const [pendingDeletion, setPendingDeletion] = useState(null);
+  const [isClaimingLoginXp, setIsClaimingLoginXp] = useState('');
 
-  const badges = BADGE_RULES.map((rule) => ({
-    ...rule,
-    ...(badgeStatus[rule.id] || {}),
-    unlocked: badgeStatus[rule.id]?.unlocked ?? false,
-  }));
+  const loginReward = badgeStatus.loginXp || { rewards: [] };
+  const hasUnclaimedLoginXp = Number(badgeStatus.loginXp?.pendingXp || 0) > 0;
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      apiRequest('/api/skills'),
-      apiRequest('/api/personal-achievements'),
-      apiRequest('/api/badges'),
-    ])
-      .then(([skillData, achievementData, badgeData]) => {
+    Promise.all([apiRequest('/api/skills'), apiRequest('/api/badges')])
+      .then(([skillData, badgeData]) => {
         if (!active) return;
         setSkills(skillData.skills || []);
-        setCustomAchievements(achievementData.achievements || []);
         setBadgeStatus(Object.fromEntries((badgeData.badges || []).map((badge) => [badge.id, badge])));
       })
       .catch((error) => {
@@ -104,7 +55,7 @@ export default function AchievementsSkills() {
     };
   }, []);
 
-  if (isLoading) return <PageSkeleton label="Loading your skills and achievements" />;
+  if (isLoading) return <PageSkeleton label="Loading your skills and rewards" />;
 
   const addSkill = async (event) => {
     event.preventDefault();
@@ -125,58 +76,25 @@ export default function AchievementsSkills() {
     }
   };
 
-  const addAchievement = async (event) => {
-    event.preventDefault();
-    const title = achievementTitle.trim();
-    if (!title) return;
-    setErrorMessage('');
-    try {
-      const { achievement } = await apiRequest('/api/personal-achievements', {
-        method: 'POST',
-        body: { title, condition: achievementCondition.trim() },
-      });
-      setCustomAchievements((previous) => [achievement, ...previous]);
-      setAchievementTitle('');
-      setAchievementCondition('');
-      setShowAchievementForm(false);
-    } catch (error) {
-      setErrorMessage(error.message);
-    }
-  };
-
   const requestSkillDeletion = (skill) => {
     setErrorMessage('');
-    setPendingDeletion({ type: 'skill', item: skill });
-  };
-
-  const requestAchievementDeletion = (achievement) => {
-    setErrorMessage('');
-    setPendingDeletion({ type: 'achievement', item: achievement });
+    setPendingDeletion(skill);
   };
 
   const confirmDeletion = async () => {
     if (!pendingDeletion) return;
-    const { type, item } = pendingDeletion;
-    const isSkill = type === 'skill';
-    const setDeletingIds = isSkill ? setDeletingSkillIds : setDeletingAchievementIds;
-    setDeletingIds((previous) => new Set(previous).add(item.id));
+    const skill = pendingDeletion;
+    setDeletingSkillIds((previous) => new Set(previous).add(skill.id));
     try {
-      const path = isSkill
-        ? `/api/skills/${item.id}`
-        : `/api/personal-achievements/${item.id}`;
-      await apiRequest(path, { method: 'DELETE' });
-      if (isSkill) {
-        setSkills((previous) => previous.filter((skill) => skill.id !== item.id));
-      } else {
-        setCustomAchievements((previous) => previous.filter((achievement) => achievement.id !== item.id));
-      }
+      await apiRequest(`/api/skills/${skill.id}`, { method: 'DELETE' });
+      setSkills((previous) => previous.filter((item) => item.id !== skill.id));
       setPendingDeletion(null);
     } catch (error) {
       setErrorMessage(error.message);
     } finally {
-      setDeletingIds((previous) => {
+      setDeletingSkillIds((previous) => {
         const next = new Set(previous);
-        next.delete(item.id);
+        next.delete(skill.id);
         return next;
       });
     }
@@ -185,6 +103,45 @@ export default function AchievementsSkills() {
   const cancelDeletion = () => {
     setPendingDeletion(null);
     setErrorMessage('');
+  };
+
+  const claimLoginXp = async (rewardDate) => {
+    if (isClaimingLoginXp) return;
+    const selectedReward = badgeStatus.loginXp?.rewards?.find((reward) => reward.date === rewardDate);
+    if (!selectedReward) return;
+    setIsClaimingLoginXp(rewardDate);
+    setErrorMessage('');
+    setStatusMessage('');
+    try {
+      const result = await apiRequest('/api/login-rewards/claim', { method: 'POST', body: { date: rewardDate } });
+      clearApiCache();
+      const remainingRewards = (badgeStatus.loginXp?.rewards || []).filter((reward) => reward.date !== rewardDate);
+      const remainingXp = remainingRewards.reduce((total, reward) => total + Number(reward.totalXp || 0), 0);
+      setBadgeStatus((current) => ({
+        ...current,
+        loginXp: {
+          ...(current.loginXp || {}),
+          claimAvailable: remainingRewards.length > 0,
+          pendingDays: remainingRewards.length,
+          pendingXp: remainingXp,
+          rewards: remainingRewards,
+          progress: remainingRewards.length ? `${remainingRewards.length} reward${remainingRewards.length === 1 ? '' : 's'} ready` : 'No unclaimed login XP',
+        },
+      }));
+      window.dispatchEvent(new CustomEvent('sornelo:login-reward-claimed', {
+        detail: {
+          claimedXp: result.claimedXp,
+          claimedDays: result.claimedDays,
+          clearedXp: selectedReward.totalXp,
+        },
+      }));
+      if (result.claimedXp > 0) setStatusMessage(`Claimed ${result.claimedXp} XP for ${formatRewardDate(rewardDate)}.`);
+      else setStatusMessage('That login reward was already claimed.');
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setIsClaimingLoginXp(false);
+    }
   };
 
   const logSkillPractice = async (skillId) => {
@@ -207,45 +164,91 @@ export default function AchievementsSkills() {
           <nav className="sornelo-as-nav" aria-label="Main navigation">
             <Link to="/dashboard">Dashboard</Link>
             <Link to="/habits">Personal habits</Link>
-            <Link to="/guilds">Guilds</Link>
-            <Link to="/achievements" className="is-current" aria-current="page">Achievements &amp; Skills</Link>
+            <Link
+              to="/guilds"
+              className="sornelo-as-guild-link"
+              aria-label={pendingInviteCount > 0 ? `Groups, ${pendingInviteCount} pending invitations` : undefined}
+            >
+              Groups
+              {pendingInviteCount > 0 && <span className="sornelo-as-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
+            </Link>
+            <Link to="/achievements" className="is-current" aria-current="page">
+              Rewards &amp; Progress
+              {hasUnclaimedLoginXp && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+            </Link>
           </nav>
         </header>
         <section className="sornelo-as-content" aria-labelledby="sornelo-as-title">
           <div className="sornelo-as-page-heading">
             <div>
               <span className="sornelo-as-eyebrow">Your progress, made visible</span>
-              <h1 id="sornelo-as-title">Achievements <span>&amp; Skills</span></h1>
-              <p>Build your skills and mark the moments you earn.</p>
+              <h1 id="sornelo-as-title">Rewards</h1>
+              <p>Claim daily XP and streak bonuses.</p>
             </div>
           </div>
 
           {errorMessage && <p role="alert" className="sornelo-as-error">{errorMessage}</p>}
+          {statusMessage && <p role="status" className="sornelo-as-login-xp-status">{statusMessage}</p>}
 
-          <nav className="sornelo-as-mobile-sections" aria-label="Achievements and skills sections">
-            {[
-              ['skills', 'Skills'],
-              ['custom', 'My achievements'],
-              ['app', 'App badges'],
-            ].map(([section, label]) => (
-              <button
-                key={section}
-                type="button"
-                className={mobileSection === section ? 'is-active' : ''}
-                aria-pressed={mobileSection === section}
-                onClick={() => setMobileSection(section)}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
+          <section id="app-badges" className="sornelo-as-login-rewards" aria-labelledby="sornelo-login-rewards-title">
+            <div className="sornelo-as-login-rewards-heading">
+              <div>
+                <span className="sornelo-as-eyebrow">DAILY REWARD</span>
+                <h2 id="sornelo-login-rewards-title">Daily login</h2>
+              </div>
+              <span className="sornelo-as-login-rewards-timezone">UTC</span>
+            </div>
+            <p className="sornelo-as-login-rewards-intro">Earn 10 XP each UTC day. Streaks add bonuses.</p>
+            {loginReward?.rewards?.length ? (
+              <div className="sornelo-as-login-reward-rows">
+                {loginReward.rewards.map((reward) => (
+                  <article className="sornelo-as-login-reward-row" key={reward.date}>
+                    <div className="sornelo-as-login-reward-copy">
+                      <strong>Day {reward.streak} - {formatRewardDate(reward.date)}</strong>
+                      <span>{reward.streakBonusXp ? `Daily + ${reward.streakBonusXp} streak bonus` : 'Daily login'}</span>
+                    </div>
+                    <div className="sornelo-as-login-reward-action">
+                      <strong>+{reward.totalXp} XP</strong>
+                      <button
+                        className="sornelo-as-claim-login-xp"
+                        type="button"
+                        onClick={() => claimLoginXp(reward.date)}
+                        disabled={Boolean(isClaimingLoginXp)}
+                        aria-label={`Claim ${reward.totalXp} XP for day ${reward.streak}`}
+                      >
+                        {isClaimingLoginXp === reward.date ? 'Claiming...' : 'Claim'}
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="sornelo-as-login-xp-empty">No XP to claim. Check in tomorrow to earn 10 XP.</p>
+            )}
+          </section>
 
-          <div className="sornelo-as-builder-grid">
-            <section className={`sornelo-as-panel sornelo-as-skills-panel ${mobileSection === 'skills' ? 'is-mobile-active' : ''}`} aria-labelledby="sornelo-skills-title">
+          <details className="sornelo-as-secondary-tools">
+            <summary>
+              <span className="sornelo-as-tools-summary-copy">
+                <strong>More tools</strong>
+                <small className="sornelo-as-tools-summary-hint">
+                  <span className="is-closed">Tap to view your skills</span>
+                  <span className="is-open">Tap to hide your skills</span>
+                </small>
+              </span>
+              <span className="sornelo-as-tools-chevron" aria-hidden="true" />
+            </summary>
+            <div className="sornelo-as-builder-grid">
+              <section className="sornelo-as-about-skills" aria-labelledby="sornelo-about-skills-title">
+                <span className="sornelo-as-section-label">About skills</span>
+                <h2 id="sornelo-about-skills-title">Build skills through practice</h2>
+                <p>Add a skill, log practice, and gain 10% progress each time.</p>
+              </section>
+            <section className="sornelo-as-panel sornelo-as-skills-panel" aria-labelledby="sornelo-skills-title">
               <div className="sornelo-as-panel-heading">
                 <div>
                   <span className="sornelo-as-section-label">Your growth</span>
-                  <h2 id="sornelo-skills-title">Set skills</h2>
+                  <h2 id="sornelo-skills-title">Your skills</h2>
                 </div>
                 <button className="sornelo-as-add-button" type="button" onClick={() => setShowSkillForm((open) => !open)}>
                   <span aria-hidden="true">+</span> Add skill
@@ -258,12 +261,10 @@ export default function AchievementsSkills() {
                     <span>Skill name</span>
                     <input autoFocus value={skillName} onChange={(event) => setSkillName(event.target.value)} placeholder="e.g. Public speaking" maxLength={60} />
                   </label>
-                  <label>
+                  <div className="sornelo-as-form-field">
                     <span>Category</span>
-                    <select value={skillCategory} onChange={(event) => setSkillCategory(event.target.value)}>
-                      <option>Personal</option><option>Career</option><option>Learning</option><option>Health</option>
-                    </select>
-                  </label>
+                    <CompactDropdown id="sornelo-skill-category" label="Skill category" options={SKILL_CATEGORIES} value={skillCategory} onChange={setSkillCategory} />
+                  </div>
                   <div className="sornelo-as-form-actions">
                     <button className="sornelo-as-quiet-button" type="button" onClick={() => setShowSkillForm(false)}>Cancel</button>
                     <button className="sornelo-as-submit-button" type="submit" disabled={!skillName.trim()}>Set skill</button>
@@ -308,120 +309,37 @@ export default function AchievementsSkills() {
               </div>
             </section>
 
-            <section className={`sornelo-as-panel sornelo-as-set-achievements ${mobileSection === 'custom' ? 'is-mobile-active' : ''}`} aria-labelledby="sornelo-set-achievements-title">
-              <div className="sornelo-as-panel-heading">
-                <div>
-                  <span className="sornelo-as-section-label">Make a milestone</span>
-                  <h2 id="sornelo-set-achievements-title">Set achievements</h2>
-                </div>
-                <button className="sornelo-as-add-button" type="button" onClick={() => setShowAchievementForm((open) => !open)}>
-                  <span aria-hidden="true">+</span> Set achievement
-                </button>
-              </div>
-
-              {showAchievementForm && (
-                <form className="sornelo-as-form" onSubmit={addAchievement}>
-                  <label>
-                    <span>Achievement name</span>
-                    <input autoFocus value={achievementTitle} onChange={(event) => setAchievementTitle(event.target.value)} placeholder="e.g. Finish my first book" maxLength={60} />
-                  </label>
-                  <label>
-                    <span>What earns it?</span>
-                    <input value={achievementCondition} onChange={(event) => setAchievementCondition(event.target.value)} placeholder="e.g. Read 20 pages every day for a week" maxLength={120} />
-                  </label>
-                  <div className="sornelo-as-form-actions">
-                    <button className="sornelo-as-quiet-button" type="button" onClick={() => setShowAchievementForm(false)}>Cancel</button>
-                    <button className="sornelo-as-submit-button" type="submit" disabled={!achievementTitle.trim()}>Set achievement</button>
-                  </div>
-                </form>
-              )}
-
-              <div className="sornelo-as-custom-list">
-                {customAchievements.map((item) => (
-                  <article className="sornelo-as-custom-card" key={item.id}>
-                    <span className="sornelo-as-custom-mark" aria-hidden="true">&#10022;</span>
-                    <div><h3>{item.title}</h3><p>{item.condition}</p></div>
-                    <span className="sornelo-as-locked-pill">Set</span>
-                    <button
-                      className="sornelo-as-delete-button"
-                      type="button"
-                      onClick={() => requestAchievementDeletion(item)}
-                      disabled={deletingAchievementIds.has(item.id)}
-                      aria-label={`Delete ${item.title} achievement`}
-                    >
-                      {deletingAchievementIds.has(item.id) ? 'Deleting...' : 'Delete'}
-                    </button>
-                  </article>
-                ))}
-                {!customAchievements.length && !showAchievementForm && (
-                  <div className="sornelo-as-custom-empty">
-                    <span className="sornelo-as-empty-mark" aria-hidden="true">+</span>
-                    <p>Set a personal achievement to mark a milestone that matters to you.</p>
-                  </div>
-                )}
-              </div>
-            </section>
-          </div>
-
-          <section className={`sornelo-as-app-achievements ${mobileSection === 'app' ? 'is-mobile-active' : ''}`} aria-labelledby="sornelo-app-achievements-title">
-            <div className="sornelo-as-app-heading">
-              <div>
-                <span className="sornelo-as-eyebrow">Earned by showing up</span>
-                <h2 id="sornelo-app-achievements-title">Achievements from this app</h2>
-              </div>
-              <span className="sornelo-as-app-count">{badges.length} badge paths</span>
             </div>
-
-            <div className="sornelo-as-badge-grid">
-              {badges.map((item) => (
-                <article className={`sornelo-as-badge-card ${item.unlocked ? 'is-earned' : ''}`} key={item.id}>
-                  <div className="sornelo-as-badge-card-top">
-                    <BadgeIcon name={item.icon} />
-                    <span className="sornelo-as-locked-pill">{item.unlocked ? 'Earned' : 'In progress'}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p className="sornelo-as-badge-description">{item.description}</p>
-                  <div className="sornelo-as-badge-reward">
-                    <span>Reward</span>
-                    <strong>{item.badge}</strong>
-                  </div>
-                  <p className="sornelo-as-badge-detail">{item.detail}</p>
-                  {item.id === 'friend' && !item.unlocked && (
-                    <Link className="sornelo-as-invite-friend-link" to="/guilds">Go to Guilds to invite a friend</Link>
-                  )}
-                  {item.milestones ? (
-                    <div className="sornelo-as-streak-milestones" aria-label="Active badge streak milestones">
-                      {item.milestones.map((milestone) => <span key={milestone}>{milestone}</span>)}
-                    </div>
-                  ) : (
-                    <div className="sornelo-as-badge-progress">
-                      <span>{item.progress}</span>
-                      <div className="sornelo-as-progress" aria-hidden="true"><span style={{ width: `${item.progressValue || 0}%` }} /></div>
-                    </div>
-                  )}
-                </article>
-              ))}
-            </div>
-          </section>
+          </details>
         </section>
       </div>
       <nav className="sornelo-as-mobile-nav" aria-label="App sections">
         <Link to="/dashboard" className="sornelo-as-mobile-link"><AppSectionIcon name="dashboard" className="sornelo-as-mobile-icon" /><span>Dashboard</span></Link>
         <Link to="/habits" className="sornelo-as-mobile-link"><AppSectionIcon name="habits" className="sornelo-as-mobile-icon" /><span>Habits</span></Link>
-        <Link to="/guilds" className="sornelo-as-mobile-link"><AppSectionIcon name="guilds" className="sornelo-as-mobile-icon" /><span>Guilds</span></Link>
-        <Link to="/achievements" className="sornelo-as-mobile-link is-current" aria-current="page"><AppSectionIcon name="achievements" className="sornelo-as-mobile-icon" /><span>Achievements</span></Link>
+        <Link
+          to="/guilds"
+          className="sornelo-as-mobile-link sornelo-as-guild-link"
+          aria-label={pendingInviteCount > 0 ? `Groups, ${pendingInviteCount} pending invitations` : undefined}
+        >
+          <AppSectionIcon name="guilds" className="sornelo-as-mobile-icon" />
+          <span>Groups</span>
+          {pendingInviteCount > 0 && <span className="sornelo-as-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
+        </Link>
+        <Link to="/achievements" className="sornelo-as-mobile-link is-current" aria-current="page">
+          <AppSectionIcon name="achievements" className="sornelo-as-mobile-icon" />
+          <span>Rewards</span>
+          {hasUnclaimedLoginXp && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+        </Link>
       </nav>
       {pendingDeletion && (
         <ConfirmActionDialog
-          eyebrow={pendingDeletion.type === 'skill' ? 'Skills' : 'Personal achievements'}
-          title={`Delete ${pendingDeletion.type === 'skill' ? 'skill' : 'achievement'}?`}
-          message={`"${pendingDeletion.item.name || pendingDeletion.item.title}" will be removed from your list.`}
+          eyebrow="Skills"
+          title="Delete skill?"
+          message={`"${pendingDeletion.name}" will be removed from your list.`}
           confirmText="Delete"
           cancelText="Keep it"
           errorMessage={errorMessage}
-          isPending={pendingDeletion.type === 'skill'
-            ? deletingSkillIds.has(pendingDeletion.item.id)
-            : deletingAchievementIds.has(pendingDeletion.item.id)}
+          isPending={deletingSkillIds.has(pendingDeletion.id)}
           onCancel={cancelDeletion}
           onConfirm={confirmDeletion}
         />

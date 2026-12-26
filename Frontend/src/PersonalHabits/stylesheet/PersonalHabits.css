@@ -40,6 +40,12 @@
 
 .sornelo-habits-primary-nav a.is-current { box-shadow: inset 0 -2px var(--habits-orange); }
 
+.sornelo-habits-primary-nav a.sornelo-habits-guild-link { display: inline-flex; align-items: center; gap: 6px; }
+
+.sornelo-habits-guild-link { position: relative; }
+
+.sornelo-habits-invite-badge { min-width: 18px; height: 18px; display: inline-grid; place-items: center; padding: 0 4px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; color: #fff; background: #dc3545; box-shadow: 0 0 0 2px var(--habits-panel); font-size: .58rem; font-weight: 850; line-height: 1; }
+
 .sornelo-habits-workspace { width: min(100%, 920px); margin: 34px auto 0; }
 
 .sornelo-habits-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
@@ -114,6 +120,19 @@
 
 .sornelo-habits-page a:focus-visible { outline: 2px solid var(--habits-lime); outline-offset: 2px; }
 
+.sornelo-first-habit-guide { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid rgba(217,245,106,.24); border-radius: 11px; background: rgba(217,245,106,.045); }
+.sornelo-first-habit-guide-step { color: var(--habits-lime); font-size: .65rem; font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+.sornelo-first-habit-guide strong { display: block; color: var(--habits-text); font-size: .79rem; }
+.sornelo-first-habit-guide p { margin: 3px 0 0; color: var(--habits-muted); font-size: .7rem; line-height: 1.4; }
+.sornelo-first-habit-guide-link { min-height: 38px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(217,245,106,.28); border-radius: 8px; color: var(--habits-lime); font-size: .72rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sornelo-first-habit-guide-link:hover { background: rgba(217,245,106,.07); }
+
+@media (max-width: 520px) {
+  .sornelo-first-habit-guide { grid-template-columns: 1fr auto; gap: 7px 10px; padding: 11px; }
+  .sornelo-first-habit-guide-step { grid-column: 1 / -1; }
+  .sornelo-first-habit-guide-link { min-height: 34px; font-size: .67rem; }
+}
+
 @media (max-width: 760px) {
 .sornelo-habits-page { padding: 0 16px 86px; }
 .sornelo-habits-header { min-height: 53px; flex-direction: row; align-items: center; justify-content: flex-start; padding: 0; }
@@ -132,6 +151,10 @@
 .sornelo-habit-time-chip svg { width: 13px; height: 13px; }
 .sornelo-habits-mobile-nav { position: fixed; z-index: 30; right: 10px; bottom: max(8px,env(safe-area-inset-bottom)); left: 10px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; padding: 6px 5px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(18,22,30,.96); box-shadow: 0 10px 28px rgba(0,0,0,.38); backdrop-filter: blur(14px); }
 .sornelo-habits-mobile-link { min-width: 0; min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px 2px; border-radius: 9px; color: #9299a6; text-decoration: none; font-size: .61rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.sornelo-habits-mobile-link.sornelo-habits-guild-link { position: relative; }
+.sornelo-habits-mobile-link.sornelo-habits-rewards-link { position: relative; }
+.sornelo-habits-mobile-link.sornelo-habits-rewards-link .sornelo-as-unclaimed-dot { position: absolute; top: 2px; right: calc(50% - 19px); }
+.sornelo-habits-mobile-link .sornelo-habits-invite-badge { position: absolute; top: 0; right: calc(50% - 22px); }
 .sornelo-habits-mobile-icon { width: 19px; height: 19px; }
 .sornelo-habits-mobile-link.is-current { color: var(--habits-lime); background: rgba(217,245,106,.07); }
 }

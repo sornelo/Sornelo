@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { apiRequest, clearApiCache, getCachedApiData } from '../../shared/api';
-import { AVATAR_OPTIONS, MAX_GUILDS_PER_PLAYER } from '../guildModel';
+import { MAX_GUILDS_PER_PLAYER } from '../guildModel';
 
 export default function useGuilds(currentPlayerId, preferredGuildId = '', refreshKey = '') {
   const cachedGuilds = getCachedApiData('/api/guilds');
@@ -22,10 +22,8 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
   const [editingHabitId, setEditingHabitId] = useState(null);
   const [habitName, setHabitName] = useState('');
   const [habitDetail, setHabitDetail] = useState('');
-  const [habitXp, setHabitXp] = useState('10');
   const [habitError, setHabitError] = useState('');
   const [profileMemberId, setProfileMemberId] = useState(null);
-  const [guildXpDraft, setGuildXpDraft] = useState('0');
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
   const [notice, setNotice] = useState('');
   const [pendingKickMember, setPendingKickMember] = useState(null);
@@ -69,6 +67,10 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     };
   }, [currentPlayerId, preferredGuildId, refreshKey]);
 
+  useEffect(() => {
+    if (preferredGuildId) setSection('overview');
+  }, [preferredGuildId]);
+
   const activeGuild = useMemo(
     () => joinedGuilds.find((guild) => guild.id === activeGuildId) || null,
     [joinedGuilds, activeGuildId],
@@ -100,14 +102,17 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
   const createGuild = async (event) => {
     event.preventDefault();
     const cleanName = guildName.trim();
-    if (!cleanName) return setCreateError('Enter a name for your guild.');
+    if (!cleanName) return setCreateError('Enter a name for your group.');
     setCreateError('');
     try {
       const { guild } = await apiRequest('/api/guilds', { method: 'POST', body: { name: cleanName } });
       await refresh(guild.id);
       setGuildName('');
       setShowCreateForm(false);
-      setNotice(`${cleanName} is ready. You are its leader.`);
+      setInviteName('');
+      setInviteError('');
+      setShowInviteForm(true);
+      setNotice(`${cleanName} is ready. Invite a friend to join you.`);
     } catch (error) {
       setCreateError(error.message);
     }
@@ -135,7 +140,7 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     try {
       await apiRequest(`/api/guilds/${guildId}/invites/${inviteId}`, { method: 'DELETE' });
       await refresh(guildId);
-      setNotice('Guild invite cancelled.');
+      setNotice('Group invite cancelled.');
     } catch (error) {
       setNotice(error.message);
     }
@@ -170,7 +175,6 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     setEditingHabitId(null);
     setHabitName('');
     setHabitDetail('');
-    setHabitXp('10');
     setHabitError('');
     setHabitFormOpen(false);
   };
@@ -180,7 +184,6 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     setEditingHabitId(null);
     setHabitName('');
     setHabitDetail('');
-    setHabitXp('10');
     setHabitError('');
     setHabitFormOpen(true);
   };
@@ -189,7 +192,6 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     setEditingHabitId(habit.id);
     setHabitName(habit.name);
     setHabitDetail(habit.detail || '');
-    setHabitXp(String(habit.xp));
     setHabitError('');
     setHabitFormOpen(true);
   };
@@ -197,15 +199,13 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
   const saveHabit = async (event) => {
     event.preventDefault();
     const cleanName = habitName.trim();
-    const reward = Number(habitXp);
-    if (!activeGuild || !cleanName) return setHabitError('Give this guild habit a name.');
-    if (!Number.isInteger(reward) || reward < 1 || reward > 100) return setHabitError('EXP reward must be a whole number from 1 to 100.');
+    if (!activeGuild || !cleanName) return setHabitError('Give this group habit a name.');
     setHabitError('');
     try {
       const path = `/api/guilds/${activeGuild.id}/habits${editingHabitId ? `/${editingHabitId}` : ''}`;
       await apiRequest(path, {
         method: editingHabitId ? 'PUT' : 'POST',
-        body: { name: cleanName, detail: habitDetail.trim(), xp: reward },
+        body: { name: cleanName, detail: habitDetail.trim() },
       });
       clearApiCache();
       await refresh(activeGuild.id);
@@ -231,12 +231,12 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
   const completeHabit = async (habit) => {
     if (!activeGuild || habit.completedBy?.[currentPlayerId]) return;
     try {
-      const result = await apiRequest(`/api/guilds/${activeGuild.id}/habits/${habit.id}/completions`, {
+      await apiRequest(`/api/guilds/${activeGuild.id}/habits/${habit.id}/completions`, {
         method: 'POST',
         body: {},
       });
       await refresh(activeGuild.id);
-      setNotice(`+${result.xpEarned} guild EXP added to your ${activeGuild.name} profile.`);
+      setNotice(`Nice work. You checked off a shared habit in ${activeGuild.name}.`);
     } catch (error) {
       setNotice(error.message);
     }
@@ -244,36 +244,22 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
 
   const openPlayerProfile = (member) => {
     setProfileMemberId(member.id);
-    setGuildXpDraft(String(member.xp));
   };
 
-  const updateMyGuildAvatar = async (avatarId) => {
-    if (!activeGuild || !AVATAR_OPTIONS.some((avatar) => avatar.id === avatarId)) return;
+  const updateGroupProfileAvatar = async (profileAvatar) => {
+    if (!activeGuild) return false;
     try {
-      await apiRequest(`/api/guilds/${activeGuild.id}/my-avatar`, {
+      await apiRequest(`/api/guilds/${activeGuild.id}/profile-avatar`, {
         method: 'PUT',
-        body: { avatar: avatarId },
+        body: { profileAvatar },
       });
+      clearApiCache();
       await refresh(activeGuild.id);
+      setNotice('Group picture updated.');
+      return true;
     } catch (error) {
       setNotice(error.message);
-    }
-  };
-
-  const saveGuildXp = async (event) => {
-    event.preventDefault();
-    const nextXp = Number(guildXpDraft);
-    if (!activeGuild || !activeProfileMember || !Number.isInteger(nextXp) || nextXp < 0) return;
-    try {
-      await apiRequest(`/api/guilds/${activeGuild.id}/members/${activeProfileMember.id}/xp`, {
-        method: 'PUT',
-        body: { xp: nextXp },
-      });
-      await refresh(activeGuild.id);
-      setNotice(`${activeProfileMember.name}'s EXP was updated in ${activeGuild.name} only.`);
-      setProfileMemberId(null);
-    } catch (error) {
-      setNotice(error.message);
+      return error.message;
     }
   };
 
@@ -289,7 +275,7 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
       setNotice(result.closed
         ? `You left ${result.guildName}. It closed because you were its last player.`
         : result.newLeader
-          ? `You left ${result.guildName}. ${result.newLeader.name} is now the guild leader.`
+          ? `You left ${result.guildName}. ${result.newLeader.name} is now the group leader.`
           : `You left ${result.guildName}.`);
     } catch (error) {
       setNotice(error.message);
@@ -343,8 +329,6 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     setHabitName,
     habitDetail,
     setHabitDetail,
-    habitXp,
-    setHabitXp,
     habitError,
     toggleHabitForm,
     startHabitEdit,
@@ -354,10 +338,7 @@ export default function useGuilds(currentPlayerId, preferredGuildId = '', refres
     completeHabit,
     openPlayerProfile,
     closePlayerProfile: () => setProfileMemberId(null),
-    guildXpDraft,
-    setGuildXpDraft,
-    saveGuildXp,
-    updateMyGuildAvatar,
+    updateGroupProfileAvatar,
     showLeaveConfirm,
     openLeaveConfirm: () => setShowLeaveConfirm(true),
     closeLeaveConfirm: () => setShowLeaveConfirm(false),

@@ -19,7 +19,6 @@ router.post("/:guildId/habits", asyncHandler(controller.createHabit));
 router.put("/:guildId/habits/:habitId", asyncHandler(controller.updateHabit));
 router.delete("/:guildId/habits/:habitId", asyncHandler(controller.deleteHabit));
 router.post("/:guildId/habits/:habitId/completions", asyncHandler(controller.completeHabit));
-router.put("/:guildId/members/:playerId/xp", asyncHandler(controller.updateMemberXp));
-router.put("/:guildId/my-avatar", asyncHandler(controller.updateMyAvatar));
+router.put("/:guildId/profile-avatar", asyncHandler(controller.updateGroupProfileAvatar));
 
 module.exports = router;

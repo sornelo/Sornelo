@@ -1,5 +1,11 @@
 const db = require("../../config/database");
 const AppError = require("../../shared/app-error");
+const {
+  buildRetentionCohorts,
+  buildRetentionSummary,
+  retentionActivityJoins,
+  retentionCountExpressions,
+} = require("./retention-calculations");
 
 const DISPOSABLE_DOMAINS = [
   "10minutemail.com",
@@ -40,23 +46,89 @@ function mapUser(row) {
     lastActiveAt: row.last_active_at,
     emailVerifiedAt: row.email_verified_at,
     accountStatus: row.account_status,
+    isTest: Number(row.is_test) === 1,
   };
 }
 
+function retentionSummaryQuery() {
+  return `SELECT
+       COALESCE(SUM(CASE WHEN EXISTS (
+         SELECT 1 FROM user_activity_days AS laterActivity
+         WHERE laterActivity.user_id = u.id
+           AND laterActivity.activity_date > DATE(u.first_login_at)
+       ) THEN 1 ELSE 0 END), 0) AS returningUsers,
+       ${retentionCountExpressions()}
+     FROM users AS u
+     ${retentionActivityJoins()}
+     WHERE u.is_test = 0 AND u.email_verified_at IS NOT NULL AND u.first_login_at IS NOT NULL`;
+}
+
+function retentionCohortsQuery() {
+  return `SELECT DATE(u.first_login_at) AS cohortDate,
+       COUNT(*) AS cohortUsers,
+       ${retentionCountExpressions()}
+     FROM users AS u
+     ${retentionActivityJoins()}
+     WHERE u.is_test = 0 AND u.email_verified_at IS NOT NULL AND u.first_login_at IS NOT NULL
+       AND u.first_login_at >= DATE_SUB(UTC_DATE(), INTERVAL 89 DAY)
+       AND u.first_login_at < DATE_ADD(UTC_DATE(), INTERVAL 1 DAY)
+     GROUP BY DATE(u.first_login_at)
+     ORDER BY cohortDate ASC`;
+}
+
 async function getOverview() {
+  const productUsageQuery = `SELECT
+       COUNT(CASE WHEN u.email_verified_at IS NOT NULL AND (
+         EXISTS (SELECT 1 FROM personal_habits AS habit WHERE habit.user_id = u.id)
+         OR EXISTS (SELECT 1 FROM guild_habits AS habit INNER JOIN guild_memberships AS membership
+                    ON membership.guild_id = habit.guild_id AND membership.user_id = u.id
+                    WHERE habit.created_by_user_id = u.id)
+       ) THEN 1 END) AS accountsCreatedHabits,
+       COUNT(CASE WHEN u.email_verified_at IS NOT NULL AND (
+         EXISTS (SELECT 1 FROM personal_habit_logs AS log WHERE log.user_id = u.id
+                 AND log.status IN ('done', 'avoided', 'partial'))
+         OR EXISTS (SELECT 1 FROM guild_habit_completions AS completion WHERE completion.user_id = u.id)
+       ) THEN 1 END) AS accountsCompletedHabits,
+       COUNT(CASE WHEN u.email_verified_at IS NOT NULL AND EXISTS (
+         SELECT 1 FROM guild_memberships AS membership WHERE membership.user_id = u.id
+       ) THEN 1 END) AS accountsJoinedGroups,
+       COUNT(CASE WHEN u.email_verified_at IS NOT NULL AND EXISTS (
+         SELECT 1 FROM guild_invites AS invite
+         INNER JOIN users AS invited ON invited.id = invite.invited_user_id AND invited.is_test = 0
+         WHERE invite.invited_by_user_id = u.id AND invite.status IN ('pending', 'accepted')
+       ) THEN 1 END) AS accountsSentInvites,
+       (SELECT COUNT(*) FROM personal_habit_logs AS log
+        INNER JOIN users AS actor ON actor.id = log.user_id
+        WHERE actor.is_test = 0 AND log.status IN ('done', 'avoided', 'partial')
+          AND log.log_date BETWEEN DATE_SUB(UTC_DATE(), INTERVAL 6 DAY) AND UTC_DATE()) AS personalCheckins7d,
+       (SELECT COUNT(*) FROM guild_habit_completions AS completion
+        INNER JOIN users AS actor ON actor.id = completion.user_id
+        WHERE actor.is_test = 0
+          AND completion.completed_on BETWEEN DATE_SUB(UTC_DATE(), INTERVAL 6 DAY) AND UTC_DATE()) AS groupCheckins7d
+     FROM users AS u WHERE u.is_test = 0`;
   const statements = [
-    ["SELECT COUNT(*) AS value FROM users", []],
-    ["SELECT COUNT(*) AS value FROM users WHERE created_at >= UTC_DATE()", []],
-    ["SELECT COUNT(*) AS value FROM users WHERE created_at >= DATE_SUB(UTC_DATE(), INTERVAL 6 DAY)", []],
-    ["SELECT COUNT(*) AS value FROM users WHERE last_active_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 24 HOUR)", []],
-    ["SELECT COUNT(*) AS value FROM users WHERE last_active_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 7 DAY)", []],
-    ["SELECT COUNT(*) AS value FROM users WHERE email_verified_at IS NULL", []],
-    ["SELECT COUNT(*) AS value FROM users WHERE account_status = 'suspended'", []],
+    ["SELECT COUNT(*) AS value FROM users WHERE is_test = 0", []],
+    ["SELECT COUNT(*) AS value FROM users WHERE is_test = 0 AND created_at >= UTC_DATE()", []],
+    ["SELECT COUNT(*) AS value FROM users WHERE is_test = 0 AND created_at >= DATE_SUB(UTC_DATE(), INTERVAL 6 DAY)", []],
+    [`SELECT COUNT(DISTINCT activity.user_id) AS value
+      FROM user_activity_days AS activity
+      INNER JOIN users AS u ON u.id = activity.user_id
+      WHERE activity.activity_date = UTC_DATE() AND u.is_test = 0 AND u.email_verified_at IS NOT NULL`, []],
+    [`SELECT COUNT(DISTINCT activity.user_id) AS value
+      FROM user_activity_days AS activity
+      INNER JOIN users AS u ON u.id = activity.user_id
+      WHERE activity.activity_date BETWEEN DATE_SUB(UTC_DATE(), INTERVAL 6 DAY) AND UTC_DATE()
+        AND u.is_test = 0 AND u.email_verified_at IS NOT NULL`, []],
+    ["SELECT COUNT(*) AS value FROM users WHERE is_test = 0 AND email_verified_at IS NULL", []],
+    ["SELECT COUNT(*) AS value FROM users WHERE is_test = 0 AND account_status = 'suspended'", []],
     [`SELECT DATE(created_at) AS signup_date, COUNT(*) AS count
-      FROM users WHERE created_at >= DATE_SUB(UTC_DATE(), INTERVAL 13 DAY)
+      FROM users WHERE is_test = 0 AND created_at >= DATE_SUB(UTC_DATE(), INTERVAL 13 DAY)
       GROUP BY DATE(created_at) ORDER BY signup_date ASC`, []],
-    [`SELECT id, username, email, created_at, email_verified_at, account_status
-      FROM users ORDER BY created_at DESC LIMIT 6`, []],
+    [`SELECT id, username, email, created_at, email_verified_at, account_status, is_test
+      FROM users WHERE is_test = 0 ORDER BY created_at DESC LIMIT 6`, []],
+    [retentionSummaryQuery(), []],
+    [retentionCohortsQuery(), []],
+    [productUsageQuery, []],
   ];
   const results = await Promise.all(statements.map(([sql, params]) => db.execute(sql, params)));
   const scalar = (index) => Number(results[index][0][0]?.value || 0);
@@ -81,6 +153,16 @@ async function getOverview() {
     },
     signupsByDay,
     recentSignups: results[8][0].map(mapUser),
+    retention: buildRetentionSummary(results[9][0][0] || {}),
+    retentionByCohort: buildRetentionCohorts(results[10][0]),
+    productUsage: {
+      accountsCreatedHabits: Number(results[11][0][0]?.accountsCreatedHabits || 0),
+      accountsCompletedHabits: Number(results[11][0][0]?.accountsCompletedHabits || 0),
+      accountsJoinedGroups: Number(results[11][0][0]?.accountsJoinedGroups || 0),
+      accountsSentInvites: Number(results[11][0][0]?.accountsSentInvites || 0),
+      personalCheckins7d: Number(results[11][0][0]?.personalCheckins7d || 0),
+      groupCheckins7d: Number(results[11][0][0]?.groupCheckins7d || 0),
+    },
   };
 }
 
@@ -104,7 +186,7 @@ async function listUsers({ query = "", status = "all", page = 1 }) {
     db.execute(`SELECT COUNT(*) AS total FROM users ${where}`, params),
     db.execute(
       `SELECT id, username, email, primary_focus, created_at, last_active_at,
-              email_verified_at, account_status
+              email_verified_at, account_status, is_test
        FROM users ${where} ORDER BY created_at DESC LIMIT ? OFFSET ?`,
       [...params, pageSize, offset],
     ),
@@ -119,7 +201,7 @@ async function listSpamCandidates() {
     db.execute(`SELECT COUNT(*) AS total FROM users WHERE spam_reviewed_at IS NULL AND ${SPAM_FILTER_SQL}`, params),
     db.execute(
       `SELECT id, username, email, primary_focus, created_at, last_active_at,
-              email_verified_at, account_status
+              email_verified_at, account_status, is_test
        FROM users WHERE spam_reviewed_at IS NULL AND ${SPAM_FILTER_SQL}
        ORDER BY created_at DESC LIMIT 100`,
       params,
@@ -155,4 +237,23 @@ async function markSpamReviewed(userId) {
   return { id: userId, reviewed: true };
 }
 
-module.exports = { getOverview, listUsers, listSpamCandidates, updateAccountStatus, markSpamReviewed };
+async function updateTestStatus(userId, isTest) {
+  if (typeof isTest !== "boolean") {
+    throw new AppError(400, "Test account status must be true or false", "INVALID_TEST_STATUS");
+  }
+  const [result] = await db.execute("UPDATE users SET is_test = ? WHERE id = ?", [isTest ? 1 : 0, userId]);
+  if (result.affectedRows === 0) {
+    const [rows] = await db.execute("SELECT id FROM users WHERE id = ? LIMIT 1", [userId]);
+    if (!rows[0]) throw new AppError(404, "That account could not be found", "USER_NOT_FOUND");
+  }
+  return { id: userId, isTest };
+}
+
+module.exports = {
+  getOverview,
+  listUsers,
+  listSpamCandidates,
+  updateAccountStatus,
+  updateTestStatus,
+  markSpamReviewed,
+};

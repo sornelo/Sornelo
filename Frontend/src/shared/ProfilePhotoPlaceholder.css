@@ -1,0 +1,21 @@
+.sornelo-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  color: rgba(217,245,106,.78);
+  background: radial-gradient(circle at 50% 28%, rgba(217,245,106,.12), transparent 48%), linear-gradient(145deg, #202833, #11151d);
+}
+
+.sornelo-photo-placeholder svg {
+  width: 48%;
+  height: 48%;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

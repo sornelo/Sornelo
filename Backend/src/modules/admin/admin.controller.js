@@ -16,8 +16,12 @@ async function updateAccountStatus(req, res) {
   return res.status(200).json({ user: await service.updateAccountStatus(req.player.id, req.params.userId, req.body?.status) });
 }
 
+async function updateTestStatus(req, res) {
+  return res.status(200).json({ user: await service.updateTestStatus(req.params.userId, req.body?.isTest) });
+}
+
 async function markSpamReviewed(req, res) {
   return res.status(200).json(await service.markSpamReviewed(req.params.userId));
 }
 
-module.exports = { getOverview, listUsers, listSpamCandidates, updateAccountStatus, markSpamReviewed };
+module.exports = { getOverview, listUsers, listSpamCandidates, updateAccountStatus, updateTestStatus, markSpamReviewed };

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
-  width: min(100%, 540px);
+  width: min(100%, 675px);
   margin: 0 0 13px;
   padding: 4px;
   border: 1px solid var(--sg-border);
@@ -11,6 +11,7 @@
 }
 
 .sg-section-tabs button {
+  position: relative;
   min-width: 0;
   min-height: 35px;
   display: inline-flex;
@@ -41,6 +42,18 @@
 .sg-section-label-short {
   display: none;
 }
+
+.sg-section-invite-badge { position: absolute; top: -5px; right: -4px; }
+
+.sg-desktop-nav .sg-nav-link { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+
+.sg-invite-badge { min-width: 16px; height: 16px; display: inline-grid; place-items: center; padding: 0 4px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; color: #fff; background: #dc3545; box-shadow: 0 0 0 2px var(--sg-panel); font-size: .57rem; font-weight: 850; line-height: 1; }
+
+.sg-nav-invite-badge { min-width: 18px; height: 18px; }
+
+.sg-mobile-guild-link { position: relative; }
+
+.sg-mobile-invite-badge { position: absolute; top: 0; right: calc(50% - 24px); }
 
 .sg-mobile-nav {
   display: none;
@@ -114,6 +127,8 @@
     color: var(--sg-lime);
     background: rgba(217,245,106,.07);
   }
+
+  .sg-section-tabs button { overflow: visible; }
 }
 
 @media (max-width: 380px) {

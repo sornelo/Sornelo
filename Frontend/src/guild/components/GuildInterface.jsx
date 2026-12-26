@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import '../stylesheet/GuildInterface.css';
-import { getGuildLevel, MAX_GUILD_MEMBERS } from '../guildModel';
-import { GuildAvatar, GuildSectionIcon } from './GuildIcons';
+import { MAX_GUILD_MEMBERS } from '../guildModel';
+import GroupAvatar, { GROUP_AVATAR_OPTIONS } from './GroupAvatar';
 
 export default function GuildInterface({
   guild,
   isLeader,
-  onViewHabits,
-  onOpenProfile,
+  onLeaveGroup,
+  onSaveGroupAvatar,
   showInviteForm,
   onToggleInvite,
   inviteName,
@@ -15,60 +16,113 @@ export default function GuildInterface({
   inviteError,
   onSendInvite,
   onRemoveInvite,
-  onRemoveMember,
 }) {
+  const groupAvatarTriggerRef = useRef(null);
+  const groupAvatarPickerRef = useRef(null);
+  const [isGroupAvatarPickerOpen, setIsGroupAvatarPickerOpen] = useState(false);
+  const [groupAvatarDraft, setGroupAvatarDraft] = useState(guild.profileAvatar || 'orbit');
+  const [groupAvatarError, setGroupAvatarError] = useState('');
+  const [isSavingGroupAvatar, setIsSavingGroupAvatar] = useState(false);
   const remainingSlots = MAX_GUILD_MEMBERS - guild.members.length - guild.invites.length;
 
-  return (
-    <section className="sg-panel sg-overview-panel" aria-labelledby="sg-roster-title">
-      <div className="sg-panel-heading">
-        <div><span className="sg-eyebrow">Guild interface</span><h2 id="sg-roster-title">Players <span>{guild.members.length}/{MAX_GUILD_MEMBERS}</span></h2></div>
-        <span className="sg-panel-icon" aria-hidden="true"><GuildSectionIcon name="interface" /></span>
-      </div>
-      <p className="sg-panel-description">See each player's level and EXP for this guild.</p>
-      <button type="button" className="sg-watch-habits" onClick={onViewHabits}>
-        <GuildSectionIcon name="habits" /> View guild habits <span aria-hidden="true">→</span>
-      </button>
+  const openGroupAvatarPicker = () => {
+    setGroupAvatarDraft(guild.profileAvatar || 'orbit');
+    setGroupAvatarError('');
+    setIsGroupAvatarPickerOpen(true);
+  };
 
-      <div className="sg-roster">
-        {guild.members.map((member) => {
-          const progress = getGuildLevel(member.xp);
-          return (
-            <article className="sg-member-card" key={member.id}>
-              <span className={`sg-avatar is-${member.avatar || 'ember'}`} role="img" aria-label={`${member.name}'s profile photo`}>
-                {member.profilePhoto ? <img className="sg-avatar-photo" src={member.profilePhoto} alt="" /> : <GuildAvatar name={member.avatar} />}
-              </span>
-              <div className="sg-member-info">
-                <div className="sg-member-name-line"><h3>{member.name}</h3>{member.id === guild.leaderId && <span className="sg-leader-badge">Leader</span>}</div>
-                <div className="sg-member-level-line"><span>Level {progress.level}</span><span>{progress.currentLevelXp} / {progress.nextLevelXp} EXP</span></div>
-                <div className="sg-meter" role="progressbar" aria-label={`${member.name} guild level progress`} aria-valuemin="0" aria-valuemax={progress.nextLevelXp} aria-valuenow={progress.currentLevelXp}><span style={{ width: `${progress.currentLevelXp}%` }} /></div>
-              </div>
-              <div className="sg-member-actions">
-                <button type="button" className="sg-profile-button" onClick={() => onOpenProfile(member)}>Profile</button>
-                {isLeader && member.id !== guild.leaderId && (
-                  <button type="button" className="sg-kick-button" onClick={() => onRemoveMember(member)}>Kick</button>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+  const closeGroupAvatarPicker = useCallback(() => {
+    setIsGroupAvatarPickerOpen(false);
+    groupAvatarTriggerRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!isGroupAvatarPickerOpen) return undefined;
+    const dialog = groupAvatarPickerRef.current;
+    const focusable = Array.from(dialog?.querySelectorAll('button:not([disabled])') || []);
+    const selectedOption = dialog?.querySelector('[aria-pressed="true"]');
+    (selectedOption || focusable[0])?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeGroupAvatarPicker();
+        return;
+      }
+      if (event.key !== 'Tab' || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isGroupAvatarPickerOpen, closeGroupAvatarPicker]);
+
+  const saveGroupAvatar = async () => {
+    if (isSavingGroupAvatar || groupAvatarDraft === (guild.profileAvatar || 'orbit')) return;
+    setIsSavingGroupAvatar(true);
+    const result = await onSaveGroupAvatar(groupAvatarDraft);
+    setIsSavingGroupAvatar(false);
+    if (result === true) {
+      setGroupAvatarError('');
+      closeGroupAvatarPicker();
+    } else {
+      setGroupAvatarError(typeof result === 'string' ? result : 'Could not update the group picture. Please try again.');
+    }
+  };
+
+  return (
+    <section className="sg-panel sg-overview-panel" aria-labelledby="sg-group-title">
+      <section className="sg-group-card" aria-labelledby="sg-group-title">
+        <div className="sg-group-card-top">
+          {isLeader ? (
+            <button ref={groupAvatarTriggerRef} type="button" className="sg-group-avatar" onClick={openGroupAvatarPicker} aria-label={`Change ${guild.name} group picture`} title="Change group picture">
+              <GroupAvatar variant={guild.profileAvatar || 'orbit'} />
+              <span className="sg-group-avatar-edit-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" /></svg></span>
+            </button>
+          ) : (
+            <span className="sg-group-avatar" aria-label={`${guild.name} group picture`}>
+              <GroupAvatar variant={guild.profileAvatar || 'orbit'} />
+            </span>
+          )}
+          <div className="sg-group-card-copy">
+            <span className="sg-eyebrow">{isLeader ? 'Your group · Leader' : 'Your group'}</span>
+            <h2 id="sg-group-title">{guild.name}</h2>
+            <p>Small steps add up when you take them together.</p>
+          </div>
+          <button type="button" className="sg-leave-button" onClick={onLeaveGroup}>Leave group</button>
+        </div>
+        <div className="sg-group-card-bottom">
+          <div className="sg-group-stat"><span>Shared habits</span><strong>{guild.habits.length}</strong></div>
+          <div className="sg-group-stat"><span>Players</span><strong>{guild.members.length} / {MAX_GUILD_MEMBERS}</strong></div>
+          <Link className="sg-see-players" to={`/groups/${guild.id}/players`}>
+            See players <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
 
       <div className="sg-invite-block">
         <div className="sg-invite-heading">
-          <div><h3>Invite a player</h3><p>{isLeader ? `${remainingSlots} player slots open.` : 'Only the guild leader can invite players.'}</p></div>
+          <div><h3>Invite a friend</h3><p>{isLeader ? `${remainingSlots} player slots open. Invite by Sornelo username.` : 'Only the group leader can invite players.'}</p></div>
           {isLeader && <button type="button" className="sg-small-button" disabled={remainingSlots <= 0} onClick={onToggleInvite}>+ Invite</button>}
         </div>
         {showInviteForm && isLeader && (
           <form className="sg-invite-form" onSubmit={onSendInvite}>
-            <label className="sg-field"><span>Player name</span><input value={inviteName} onChange={(event) => setInviteName(event.target.value)} maxLength={32} placeholder="Enter the player's name" autoFocus /></label>
+            <label className="sg-field"><span>Friend's Sornelo username</span><input value={inviteName} onChange={(event) => setInviteName(event.target.value)} maxLength={32} placeholder="Enter their username" /></label>
             {inviteError && <p className="sg-error" role="alert">{inviteError}</p>}
-            <button type="submit" className="sg-primary-button" disabled={!inviteName.trim()}>Send invite</button>
+            <button type="submit" className="sg-primary-button" disabled={!inviteName.trim()}>Send invitation</button>
           </form>
         )}
         {guild.invites.length > 0 && (
           <div className="sg-pending-list">
-            <h4>Pending invites <span>{guild.invites.length}</span></h4>
+            <h4>Pending invitations <span>{guild.invites.length}</span></h4>
             {guild.invites.map((invite) => (
               <div className="sg-pending-invite" key={invite.id}>
                 <span>{invite.name}</span><span className="sg-pending-label">Pending</span>
@@ -77,8 +131,41 @@ export default function GuildInterface({
             ))}
           </div>
         )}
-        <p className="sg-form-hint">Invites go to verified Sornelo players and reserve a guild slot.</p>
+        <p className="sg-form-hint">Invitations go to verified Sornelo players and reserve a group spot.</p>
       </div>
+      {isGroupAvatarPickerOpen && (
+        <div className="sg-group-avatar-picker-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) closeGroupAvatarPicker(); }}>
+          <section ref={groupAvatarPickerRef} className="sg-group-avatar-picker" role="dialog" aria-modal="true" aria-labelledby="sg-group-avatar-picker-title" aria-describedby="sg-group-avatar-picker-help" tabIndex={-1}>
+            <div className="sg-group-avatar-picker-heading">
+              <div>
+                <span className="sg-eyebrow">{guild.name}</span>
+                <h2 id="sg-group-avatar-picker-title">Choose a group picture</h2>
+                <p id="sg-group-avatar-picker-help">Pick one of these five designs for your group.</p>
+              </div>
+              <button type="button" className="sg-group-avatar-picker-close" onClick={closeGroupAvatarPicker} aria-label="Close group picture choices">×</button>
+            </div>
+            <div className="sg-group-avatar-options" role="group" aria-label="Group picture choices">
+              {GROUP_AVATAR_OPTIONS.map((option) => {
+                const selected = groupAvatarDraft === option.id;
+                return (
+                  <button key={option.id} type="button" aria-pressed={selected} className={`sg-group-avatar-option ${selected ? 'is-selected' : ''}`} onClick={() => { setGroupAvatarDraft(option.id); setGroupAvatarError(''); }}>
+                    <GroupAvatar variant={option.id} className="sg-group-avatar-option-art" />
+                    <span>{option.label}</span>
+                    <span className="sg-group-avatar-option-check" aria-hidden="true">{selected ? '✓' : ''}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {groupAvatarError && <p className="sg-group-avatar-error" role="alert">{groupAvatarError}</p>}
+            <div className="sg-group-avatar-picker-actions">
+              <button type="button" className="sg-group-avatar-picker-cancel" onClick={closeGroupAvatarPicker} disabled={isSavingGroupAvatar}>Cancel</button>
+              <button type="button" className="sg-group-avatar-picker-save" onClick={saveGroupAvatar} disabled={isSavingGroupAvatar || groupAvatarDraft === (guild.profileAvatar || 'orbit')}>
+                {isSavingGroupAvatar ? 'Saving…' : 'Use this group picture'}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </section>
   );
 }

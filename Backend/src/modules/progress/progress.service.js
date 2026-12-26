@@ -2,6 +2,8 @@ const crypto = require("node:crypto");
 const db = require("../../config/database");
 const AppError = require("../../shared/app-error");
 const { requiredString, uuid } = require("../../shared/validation");
+const { claimLoginRewards } = require("./login-rewards.service");
+const { buildWeeklyRecap } = require("./progress-calculations");
 
 async function listSkills(userId) {
   const [rows] = await db.execute(
@@ -145,26 +147,14 @@ async function listBadges(userId) {
     "SELECT COUNT(*) AS friend_count FROM guild_invites WHERE invited_by_user_id = ? AND status = 'accepted'",
     [userId],
   );
-  const [dayRows] = await db.execute(
-    `SELECT DISTINCT log_date FROM personal_habit_logs
-     WHERE user_id = ? AND log_date <= UTC_DATE()
-     ORDER BY log_date DESC LIMIT 120`,
+  const [loginRewardRows] = await db.execute(
+    `SELECT activity_date, login_reward_streak, login_reward_xp
+     FROM user_activity_days
+     WHERE user_id = ? AND activity_date <= UTC_DATE()
+       AND login_reward_claimed = 0 AND login_reward_xp > 0
+     ORDER BY activity_date ASC`,
     [userId],
   );
-
-  const today = new Date().toISOString().slice(0, 10);
-  const yesterdayDate = new Date(`${today}T00:00:00.000Z`);
-  yesterdayDate.setUTCDate(yesterdayDate.getUTCDate() - 1);
-  const yesterday = yesterdayDate.toISOString().slice(0, 10);
-  let streak = 0;
-  let expectedDate = dayRows[0]?.log_date === today ? today : yesterday;
-  for (const row of dayRows) {
-    if (row.log_date !== expectedDate) break;
-    streak += 1;
-    const nextDate = new Date(`${expectedDate}T00:00:00.000Z`);
-    nextDate.setUTCDate(nextDate.getUTCDate() - 1);
-    expectedDate = nextDate.toISOString().slice(0, 10);
-  }
 
   const guildCount = Number(guildRows[0].guild_count);
   const friendCount = Number(friendRows[0].friend_count);
@@ -178,13 +168,22 @@ async function listBadges(userId) {
       detail: guildCount > 0 ? "Awarded after joining your first guild." : "Awarded after joining your first guild.",
     },
     {
-      id: "active",
-      title: "Keep showing up",
-      unlocked: streak >= 7,
-      streak,
-      progressValue: Math.min(100, Math.round((streak / 7) * 100)),
-      progress: `${streak} day streak`,
-      detail: `Current check-in streak: ${streak} ${streak === 1 ? "day" : "days"}`,
+      id: "loginXp",
+      title: "Daily Login XP",
+      unlocked: false,
+      claimAvailable: loginRewardRows.length > 0,
+      pendingDays: loginRewardRows.length,
+      pendingXp: loginRewardRows.reduce((total, row) => total + Number(row.login_reward_xp), 0),
+      rewards: loginRewardRows.map((row) => ({
+        date: row.activity_date,
+        streak: Number(row.login_reward_streak),
+        dailyXp: 10,
+        streakBonusXp: Math.max(0, Number(row.login_reward_xp) - 10),
+        totalXp: Number(row.login_reward_xp),
+      })),
+      progressValue: loginRewardRows.length ? 100 : 0,
+      progress: loginRewardRows.length ? `${loginRewardRows.length} reward${loginRewardRows.length === 1 ? "" : "s"} ready` : "No unclaimed login XP",
+      detail: "Earn 10 XP for each UTC day you visit. Keep your streak for bonus XP at 7, 14, 30, 60, and 100 days.",
     },
     {
       id: "friend",
@@ -198,10 +197,15 @@ async function listBadges(userId) {
   ];
 }
 
+async function claimLoginXp(userId, activityDate = null) {
+  return claimLoginRewards(userId, db, activityDate);
+}
+
 async function dashboard(userId) {
   const date = new Date().toISOString().slice(0, 10);
   const [playerRows] = await db.execute(
-    `SELECT id, username, email, primary_focus, experience_points, avatar_style, profile_photo_data, created_at
+    `SELECT id, username, email, primary_focus, experience_points, profile_photo_data, created_at,
+            current_login_streak, longest_login_streak, streak_last_date
      FROM users WHERE id = ? LIMIT 1`,
     [userId],
   );
@@ -226,14 +230,46 @@ async function dashboard(userId) {
         WHERE gm.user_id = ? AND gh.deleted_at IS NULL) AS habit_count`,
     [userId, userId],
   );
+  const [onboardingRows] = await db.execute(
+    `SELECT
+       (SELECT COUNT(*) FROM personal_habits
+        WHERE user_id = ? AND archived_at IS NULL) AS personal_habit_count,
+       EXISTS (
+         SELECT 1
+         FROM personal_habit_logs AS l
+         INNER JOIN personal_habits AS h ON h.id = l.habit_id
+         WHERE h.user_id = ? AND h.archived_at IS NULL
+           AND l.status IN ('done', 'avoided')
+       ) AS has_habit_checkin`,
+    [userId, userId],
+  );
   const [guildRows] = await db.execute(
-    `SELECT g.id, g.name, m.guild_xp, m.avatar
+    `SELECT g.id, g.name, g.profile_avatar_key
      FROM guild_memberships AS m INNER JOIN guilds AS g ON g.id = m.guild_id
      WHERE m.user_id = ? ORDER BY m.joined_at ASC`,
     [userId],
   );
   const [skillRows] = await db.execute(
     "SELECT COUNT(*) AS skill_count FROM player_skills WHERE user_id = ? AND deleted_at IS NULL",
+    [userId],
+  );
+  const [weeklyPersonalRows] = await db.execute(
+    `SELECT h.planned_for AS activity_date,
+            COUNT(*) AS scheduled_habits,
+            SUM(CASE WHEN l.status IN ('done', 'avoided') THEN 1 ELSE 0 END) AS completed_habits,
+            SUM(CASE WHEN l.status IN ('partial', 'slipped') THEN 1 ELSE 0 END) AS partial_checkins
+     FROM personal_habits AS h
+     LEFT JOIN personal_habit_logs AS l ON l.habit_id = h.id AND l.log_date = h.planned_for
+     WHERE h.user_id = ? AND h.archived_at IS NULL
+       AND h.planned_for BETWEEN DATE_SUB(UTC_DATE(), INTERVAL 6 DAY) AND UTC_DATE()
+     GROUP BY h.planned_for ORDER BY h.planned_for ASC`,
+    [userId],
+  );
+  const [weeklyGroupRows] = await db.execute(
+    `SELECT completed_on AS activity_date, COUNT(*) AS group_completions
+     FROM guild_habit_completions
+     WHERE user_id = ? AND completed_on BETWEEN DATE_SUB(UTC_DATE(), INTERVAL 6 DAY) AND UTC_DATE()
+     GROUP BY completed_on ORDER BY completed_on ASC`,
     [userId],
   );
   const xp = Number(player.experience_points || 0);
@@ -244,9 +280,11 @@ async function dashboard(userId) {
       username: player.username,
       email: player.email,
       primaryFocus: player.primary_focus,
-      avatar: player.avatar_style,
       profilePhoto: player.profile_photo_data,
       experiencePoints: xp,
+      currentLoginStreak: Number(player.current_login_streak || 0),
+      longestLoginStreak: Number(player.longest_login_streak || 0),
+      streakLastDate: player.streak_last_date,
       level: Math.floor(xp / 300) + 1,
       createdAt: player.created_at,
     },
@@ -258,13 +296,18 @@ async function dashboard(userId) {
       status: row.status || "Next up",
     })),
     hasAnyHabits: Number(habitCountRows[0].habit_count) > 0,
+    onboarding: {
+      hasPersonalHabit: Number(onboardingRows[0].personal_habit_count) > 0,
+      hasHabitCheckin: Boolean(Number(onboardingRows[0].has_habit_checkin)),
+      hasGroup: guildRows.length > 0,
+    },
     guilds: guildRows.map((row) => ({
       id: row.id,
       name: row.name,
-      xp: Number(row.guild_xp),
-      avatar: row.avatar,
+      profileAvatar: row.profile_avatar_key || 'orbit',
     })),
     skillCount: Number(skillRows[0].skill_count),
+    weeklyRecap: buildWeeklyRecap(date, weeklyPersonalRows, weeklyGroupRows),
     date,
   };
 }
@@ -279,5 +322,6 @@ module.exports = {
   deletePersonalAchievement,
   markAchievementEarned,
   listBadges,
+  claimLoginXp,
   dashboard,
 };

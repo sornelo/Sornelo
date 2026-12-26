@@ -1,4 +1,5 @@
 const service = require("./progress.service");
+const { isoDate } = require("../../shared/validation");
 
 async function getDashboard(req, res) {
   return res.status(200).json(await service.dashboard(req.player.id));
@@ -44,6 +45,11 @@ async function listBadges(req, res) {
   return res.status(200).json({ badges: await service.listBadges(req.player.id) });
 }
 
+async function claimLoginXp(req, res) {
+  const activityDate = req.body?.date === undefined ? null : isoDate(req.body.date, "Reward date");
+  return res.status(200).json(await service.claimLoginXp(req.player.id, activityDate));
+}
+
 module.exports = {
   getDashboard,
   listSkills,
@@ -55,4 +61,5 @@ module.exports = {
   deleteAchievement,
   markAchievementEarned,
   listBadges,
+  claimLoginXp,
 };

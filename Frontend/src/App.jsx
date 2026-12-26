@@ -10,6 +10,7 @@ import Dashboard from './pages/dashboard/Dashboard';
 import ProfileEditPage from './pages/profile/ProfileEditPage';
 import PersonalHabits from './PersonalHabits/PersonalHabits';
 import Guilds from './guild/Guilds';
+import GroupPlayersPage from './guild/GroupPlayersPage';
 import AchievementsSkills from './pages/achievements/AchievementsSkills';
 import AdminPage from './pages/admin/AdminPage';
 import ProtectedRoute from './shared/ProtectedRoute';
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/profile/edit" element={<ProfileEditPage />} />
           <Route path="/habits" element={<PersonalHabits />} />
           <Route path="/guilds" element={<Guilds />} />
+          <Route path="/groups/:groupId/players" element={<GroupPlayersPage />} />
           <Route path="/achievements" element={<AchievementsSkills />} />
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<AdminPage />} />

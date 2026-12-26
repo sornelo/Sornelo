@@ -138,6 +138,24 @@
 .sornelo-admin-metric.is-blue .sornelo-admin-metric-icon { color: #5089c4; background: #ebf4ff; }
 .sornelo-admin-metric > strong { display: block; margin-top: 11px; color: #1d2839; font-size: 29px; font-weight: 750; letter-spacing: -.05em; line-height: 1; }
 .sornelo-admin-metric > small { display: block; margin-top: 8px; color: #9ba2ad; font-size: 9px; }
+.sornelo-admin-product-usage { margin: 0 0 17px; padding: 14px; border: 1px solid #e9ebef; border-radius: 13px; background: #f9fafc; }
+.sornelo-admin-usage-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+.sornelo-admin-usage-card { min-width: 0; display: grid; gap: 4px; padding: 11px 12px; border: 1px solid #e9ebef; border-radius: 9px; background: #fff; }
+.sornelo-admin-usage-card strong { color: #263143; font-size: 20px; letter-spacing: -.035em; }
+.sornelo-admin-usage-card span { color: #546071; font-size: 9px; font-weight: 750; }
+.sornelo-admin-usage-card small { color: #9ba2ad; font-size: 8px; }
+.sornelo-admin-usage-weekly { margin: 10px 1px 0; color: #7d8795; font-size: 9px; }
+.sornelo-admin-usage-weekly strong { color: #344154; }
+
+.sornelo-admin-retention-section { margin: 0 0 14px; }
+.sornelo-admin-retention-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0 2px 9px; }
+.sornelo-admin-retention-heading h2 { margin: 5px 0 0; color: #263143; font-size: 14px; font-weight: 750; letter-spacing: -.02em; }
+.sornelo-admin-retention-heading > span { color: #929aa7; font-size: 9px; }
+.sornelo-admin-retention-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sornelo-admin-retention-metric { min-width: 0; display: grid; gap: 7px; padding: 12px 14px; border: 1px solid #e9ebef; border-radius: 11px; background: #fff; }
+.sornelo-admin-retention-metric > span { color: #7c8695; font-size: 9px; font-weight: 750; }
+.sornelo-admin-retention-metric > strong { color: #202b3c; font-size: 22px; font-weight: 750; letter-spacing: -.04em; line-height: 1; }
+.sornelo-admin-retention-metric > small { overflow: hidden; color: #9ba2ad; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 
 .sornelo-admin-overview-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(310px, .85fr); gap: 14px; }
 .sornelo-admin-panel { min-width: 0; border: 1px solid #e9ebef; border-radius: 13px; background: #fff; box-shadow: 0 3px 12px rgba(28, 42, 65, .018); }
@@ -156,6 +174,15 @@
 .sornelo-admin-chart-track { width: min(100%, 20px); height: 118px; display: flex; align-items: flex-end; overflow: hidden; border-radius: 5px 5px 2px 2px; background: #f5f6f8; }
 .sornelo-admin-chart-track > span { width: 100%; min-height: 2px; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #ff987c, #fa7554); transition: height 220ms ease; }
 .sornelo-admin-chart-column small { height: 12px; color: #9ca4af; font-size: 8px; }
+.sornelo-admin-retention-chart-panel { margin-top: 14px; padding: 18px 19px 14px; }
+.sornelo-admin-retention-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0 2px; }
+.sornelo-admin-retention-legend span { display: inline-flex; align-items: center; gap: 6px; color: #7d8795; font-size: 9px; font-weight: 650; }
+.sornelo-admin-retention-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.sornelo-admin-retention-chart { width: 100%; height: auto; overflow: visible; }
+.sornelo-admin-retention-chart line { stroke: #edf0f3; stroke-width: 1; }
+.sornelo-admin-retention-chart text { fill: #9ba3ae; font-family: inherit; font-size: 9px; }
+.sornelo-admin-retention-chart path { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sornelo-admin-chart-note { margin: 2px 0 0; color: #9aa2ae; font-size: 8px; }
 .sornelo-admin-text-button { padding: 5px 0 5px 8px; border: 0; color: #e47456; background: transparent; font: inherit; font-size: 9px; font-weight: 750; cursor: pointer; }
 .sornelo-admin-text-button span { margin-left: 4px; font-size: 12px; }
 .sornelo-admin-recent-list { margin-top: 12px; }
@@ -208,6 +235,10 @@
 .sornelo-admin-focus { display: inline-block; max-width: 135px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 .sornelo-admin-row-action { min-height: 27px; padding: 0 9px; border: 1px solid #f1d9d5; border-radius: 7px; color: #c36a5b; background: #fff7f5; font: inherit; font-size: 8px; font-weight: 750; cursor: pointer; }
 .sornelo-admin-row-action:hover { background: #fff0ed; }
+.sornelo-admin-row-actions { display: flex; align-items: center; gap: 5px; }
+.sornelo-admin-row-action.is-test { border-color: #d9e7ef; color: #4c7891; background: #f3f9fc; }
+.sornelo-admin-row-action.is-test:hover { background: #eaf5fa; }
+.sornelo-admin-test-badge { margin-left: 6px; padding: 2px 5px; border-radius: 4px; color: #4c7891; background: #eef7fb; font-size: 7px; font-style: normal; font-weight: 750; }
 .sornelo-admin-row-action.is-restore { border-color: #d9ebdf; color: #4d946d; background: #f3faf5; }
 .sornelo-admin-row-action.is-restore:hover { background: #e9f7ee; }
 .sornelo-admin-no-results { height: 115px !important; color: #929aa6 !important; text-align: center; }
@@ -275,6 +306,8 @@
   .sornelo-admin-shell { grid-template-columns: 210px minmax(0, 1fr); }
   .sornelo-admin-sidebar { padding-right: 13px; padding-left: 13px; }
   .sornelo-admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sornelo-admin-usage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sornelo-admin-retention-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sornelo-admin-overview-grid { grid-template-columns: minmax(0, 1.1fr) minmax(275px, .9fr); }
   .sornelo-admin-overview-foot article { gap: 7px; padding-right: 9px; padding-left: 9px; }
   .sornelo-admin-overview-foot article button { font-size: 7px; }
@@ -350,6 +383,8 @@
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-sidebar,
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-panel,
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-metric,
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-product-usage,
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-card,
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-overview-foot article,
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-spam-card {
   border-color: #252f3d;
@@ -401,13 +436,30 @@
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-metric-top { color: #aab4c2; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-metric > strong { color: #f0f3f8; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-metric > small { color: #909bad; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-heading h2 { color: #e5eaf2; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-heading > span,
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-legend span,
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-chart-note { color: #9aa5b4; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-metric { border-color: #252f3d; background: #141b26; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-metric > span { color: #aab4c2; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-metric > strong { color: #f0f3f8; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-metric > small { color: #909bad; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-panel-heading h2 { color: #e5eaf2; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-product-usage { border-color: #252e3b; background: #121923; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-card { border-color: #252e3b; background: #171f2a; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-card strong { color: #e3e9f1; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-card span { color: #c1cad6; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-card small,
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-weekly { color: #929eae; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-usage-weekly strong { color: #d9f56a; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-period-pill { border-color: #2a3442; color: #abb5c3; background: #19222e; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-chart-summary { color: #9aa5b4; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-chart-summary strong { color: #f0f3f8; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-chart-track { background: #202a37; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-chart-value,
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-chart-column small { color: #94a0b1; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-chart line { stroke: #27313f; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-retention-chart text { fill: #94a0b1; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-text-button { color: #ff987a; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-recent-row { border-bottom-color: #252e3b; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-recent-copy strong { color: #dfe5ee; }
@@ -440,6 +492,9 @@
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-table-user small { color: #99a4b3; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-row-action { border-color: #563735; color: #ff9b8b; background: #302221; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-row-action:hover { background: #3a2927; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-row-action.is-test { border-color: #2d4757; color: #9ac8db; background: #1c2d38; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-row-action.is-test:hover { background: #233946; }
+.sornelo-admin-shell[data-theme="dark"] .sornelo-admin-test-badge { color: #9ac8db; background: #1c2d38; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-row-action.is-restore { border-color: #31513f; color: #91d6a6; background: #1d3026; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-row-action.is-restore:hover { background: #253c2f; }
 .sornelo-admin-shell[data-theme="dark"] .sornelo-admin-no-results { color: #a5afbd !important; }

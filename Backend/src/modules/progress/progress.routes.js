@@ -12,6 +12,7 @@ router.post("/skills", asyncHandler(controller.createSkill));
 router.delete("/skills/:skillId", asyncHandler(controller.deleteSkill));
 router.post("/skills/:skillId/practice", asyncHandler(controller.logPractice));
 router.get("/badges", asyncHandler(controller.listBadges));
+router.post("/login-rewards/claim", asyncHandler(controller.claimLoginXp));
 router.get("/personal-achievements", asyncHandler(controller.listAchievements));
 router.post("/personal-achievements", asyncHandler(controller.createAchievement));
 router.delete("/personal-achievements/:achievementId", asyncHandler(controller.deleteAchievement));

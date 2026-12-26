@@ -58,12 +58,8 @@ async function completeHabit(req, res) {
   return res.status(201).json(await service.completeGuildHabit(req.player.id, req.params.guildId, req.params.habitId));
 }
 
-async function updateMemberXp(req, res) {
-  return res.status(200).json(await service.updateMemberXp(req.player.id, req.params.guildId, req.params.playerId, req.body || {}));
-}
-
-async function updateMyAvatar(req, res) {
-  return res.status(200).json(await service.updateMyAvatar(req.player.id, req.params.guildId, req.body || {}));
+async function updateGroupProfileAvatar(req, res) {
+  return res.status(200).json(await service.updateGroupProfileAvatar(req.player.id, req.params.guildId, req.body || {}));
 }
 
 module.exports = {
@@ -80,6 +76,5 @@ module.exports = {
   updateHabit,
   deleteHabit,
   completeHabit,
-  updateMemberXp,
-  updateMyAvatar,
+  updateGroupProfileAvatar,
 };
