@@ -6,6 +6,8 @@
 
 @media (max-width: 640px) {
 .sg-profile-modal { padding: 13px; }
+.sg-profile-modal { max-height: calc(100svh - 28px); overflow-y: auto; overscroll-behavior: contain; }
+.sg-profile-button { min-height: 44px; font-size: .72rem; }
 }
 
 .sg-profile-button { min-height: 29px; padding: 5px 8px; border: 1px solid var(--sg-border); border-radius: 6px; color: var(--sg-muted); background: var(--sg-raised); font-size: .62rem; font-weight: 650; }

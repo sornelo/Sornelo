@@ -874,10 +874,7 @@ html:has(.laag-page) {
   }
 
   .laag-hero-cta-row .laag-btn-secondary,
-  .laag-hud-card,
-  .laag-section,
-  .laag-final-cta,
-  .laag-footer {
+  .laag-hud-card {
     display: none;
   }
 
@@ -995,6 +992,33 @@ html:has(.laag-page) {
 
   .laag-page a:focus-visible,
   .laag-page button:focus-visible { outline: 2px solid var(--accent-yellow); outline-offset: 3px; }
+
+  .laag-section {
+    display: block;
+    padding: 48px 0;
+  }
+
+  .laag-section-header { margin-bottom: 24px; }
+  .laag-section-title { font-size: clamp(2rem, 10vw, 2.75rem); line-height: .98; }
+  .laag-section-desc { font-size: .9rem; }
+  .laag-steps-grid,
+  .laag-pillars-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .laag-step-card,
+  .laag-pillar-card { padding: 18px; border-radius: 13px; }
+  .laag-step-title,
+  .laag-pillar-title { font-size: 1.4rem; }
+
+  .laag-final-cta { display: block; padding: 38px 0; }
+  .laag-cta-box { align-items: stretch; flex-direction: column; gap: 18px; padding: 22px 18px; border-radius: 15px; }
+  .laag-cta-title { font-size: clamp(2rem, 10vw, 2.7rem); }
+  .laag-final-cta .laag-hero-cta-row { margin-top: 0; flex-wrap: wrap; }
+  .laag-final-cta .laag-hero-cta-row .laag-btn-primary,
+  .laag-final-cta .laag-hero-cta-row .laag-btn-secondary { display: inline-flex; min-width: 125px; min-height: 48px; flex: 1; font-size: .92rem; }
+
+  .laag-footer { display: block; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .laag-footer-inner { align-items: flex-start; flex-direction: column; gap: 14px; font-size: .78rem; }
+  .laag-footer-links { flex-wrap: wrap; gap: 12px 18px; }
+  .laag-footer-links a { min-height: 36px; display: inline-flex; align-items: center; }
 }
 
 @media (max-width: 380px) {

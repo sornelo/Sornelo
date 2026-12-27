@@ -285,7 +285,7 @@
   .sg-intro .sg-eyebrow { display: block; font-size: .57rem; }
   .sg-intro h1 { margin-top: 3px; font-size: 1.85rem; }
   .sg-intro p { max-width: 250px; margin-top: 5px; font-size: .72rem; line-height: 1.4; }
-  .sg-intro > .sg-primary-button { min-height: 40px; padding: 8px 11px; font-size: .72rem; }
+  .sg-intro > .sg-primary-button { min-height: 44px; padding: 8px 11px; font-size: .72rem; }
   .sg-limit-strip { margin-bottom: 12px; padding: 11px 12px; }
   .sg-limit-item span { font-size: .62rem; }
   .sg-limit-item strong { font-size: .84rem; }
@@ -295,7 +295,7 @@
   .sg-current-guild-copy strong { font-size: .86rem; }
   .sg-current-guild-label { font-size: .58rem; }
   .sg-current-guild-meta { font-size: .65rem; }
-  .sg-switch-guild-action { padding: 6px 8px; font-size: .65rem; }
+  .sg-switch-guild-action { min-height: 44px; padding: 6px 8px; font-size: .65rem; }
   .sg-section-tabs { margin-bottom: 11px; }
   .sg-section-tabs button { min-height: 52px; gap: 3px; padding: 5px 3px; font-size: .68rem; }
   .sg-section-tabs .sg-section-icon { width: 18px; height: 18px; }
@@ -308,7 +308,7 @@
   .sg-group-card-copy .sg-eyebrow { font-size: .55rem; }
   .sg-group-card-copy h2 { font-size: 1.65rem; }
   .sg-group-card-copy p { margin-top: 4px; font-size: .68rem; }
-  .sg-group-card .sg-leave-button { grid-column: 2; justify-self: start; min-height: 34px; margin-top: 1px; font-size: .65rem; }
+  .sg-group-card .sg-leave-button { grid-column: 2; justify-self: start; min-height: 44px; margin-top: 1px; font-size: .68rem; }
   .sg-group-card-bottom { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; margin-top: 14px; padding-top: 12px; }
   .sg-group-stat { min-width: 0; }
   .sg-group-stat span { font-size: .59rem; }
@@ -325,10 +325,15 @@
   .sg-invite-block { margin-top: 16px; padding-top: 13px; }
   .sg-invite-heading h3 { font-size: .83rem; }
   .sg-invite-heading p { font-size: .67rem; }
-  .sg-small-button { min-height: 36px; padding: 7px 10px; font-size: .68rem; }
+  .sg-small-button { min-height: 44px; padding: 7px 10px; font-size: .68rem; }
+  .sg-icon-button { width: 44px; height: 44px; }
   .sg-field { font-size: .73rem; }
-  .sg-field input { min-height: 42px; font-size: .85rem; }
+  .sg-field input { min-height: 44px; font-size: 16px; }
   .sg-form-hint { font-size: .66rem; }
+  .sg-page .sg-profile-button,
+  .sg-page .sg-kick-button,
+  .sg-page .sg-confirm-leave-button,
+  .sg-page .sg-leave-actions .sg-secondary-button { min-height: 44px; font-size: .74rem; }
   .sg-no-guild-state { margin-top: 8px; }
   .sg-no-guild-state h2 { font-size: 1.45rem; }
 }

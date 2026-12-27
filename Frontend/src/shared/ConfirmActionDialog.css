@@ -11,6 +11,9 @@
 
 .sornelo-confirm-dialog {
   width: min(100%, 520px);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: clamp(24px, 5vw, 34px);
   border: 1px solid rgba(255, 105, 71, .42);
   border-radius: 16px;
@@ -96,6 +99,7 @@
 
 @media (max-width: 480px) {
   .sornelo-confirm-overlay { padding: 14px; }
-  .sornelo-confirm-dialog { border-radius: 13px; }
-  .sornelo-confirm-actions button { min-height: 46px; }
+  .sornelo-confirm-dialog { max-height: calc(100svh - 28px); border-radius: 13px; }
+  .sornelo-confirm-actions { flex-wrap: wrap; }
+  .sornelo-confirm-actions button { min-height: 46px; flex: 1; }
 }

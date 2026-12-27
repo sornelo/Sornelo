@@ -58,12 +58,13 @@
 .sg-group-avatar-picker-save:disabled { opacity: .55; cursor: not-allowed; }
 
 @media (max-width: 540px) {
-  .sg-group-avatar-picker { padding: 18px 14px 14px; border-radius: 16px; }
+  .sg-group-avatar-picker { max-height: min(90dvh, 680px); padding: 18px 14px 14px; border-radius: 16px; overscroll-behavior: contain; }
   .sg-group-avatar-picker-heading h2 { font-size: 1.45rem; }
+  .sg-group-avatar-picker-close { width: 44px; height: 44px; }
   .sg-group-avatar-options { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 16px 0; }
   .sg-group-avatar-option { min-height: 104px; gap: 7px; padding: 9px 5px; }
   .sg-group-avatar-option-art { width: 56px; height: 56px; }
-  .sg-group-avatar-picker-actions > button { flex: 1; }
+  .sg-group-avatar-picker-actions > button { min-height: 46px; flex: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

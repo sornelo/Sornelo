@@ -282,4 +282,6 @@
   .laag-edit-account-section { grid-template-columns: 1fr auto; }
   .laag-edit-danger-section { grid-template-columns: 1fr; gap: 13px; }
   .laag-edit-danger-form { max-width: none; }
+  .laag-edit-field input,
+  .laag-edit-danger-form input { min-height: 48px; font-size: 16px; }
 }

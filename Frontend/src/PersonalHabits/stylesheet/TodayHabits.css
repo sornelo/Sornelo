@@ -137,12 +137,18 @@
   .sornelo-add-habit-actions { grid-column: 1 / -1; }
 
   .sornelo-add-habit-field input,
+  .sornelo-add-habit-field select,
   .sornelo-compact-dropdown-trigger {
     min-height: 44px;
     font-size: 16px;
   }
 
   .sornelo-add-habit-actions > button { flex: 1; }
+}
+
+@media (max-width: 760px) {
+  .sornelo-habit-status { min-height: 44px; }
+  .sornelo-habit-card-heading > .sornelo-habit-delete { width: 40px; height: 40px; }
 }
 
 @media (max-width: 380px) {

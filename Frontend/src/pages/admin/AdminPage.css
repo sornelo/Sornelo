@@ -355,9 +355,11 @@
   .sornelo-admin-overview-foot article { padding-right: 12px; padding-left: 12px; }
   .sornelo-admin-overview-foot article button { font-size: 8px; }
   .sornelo-admin-user-toolbar { align-items: stretch; flex-direction: column; padding: 11px; }
-  .sornelo-admin-search { width: 100%; }
+  .sornelo-admin-search { width: 100%; height: 44px; }
+  .sornelo-admin-search input { min-height: 42px; font-size: 16px; }
+  .sornelo-admin-search kbd { display: none; }
   .sornelo-admin-filter { width: 100%; margin: 0; }
-  .sornelo-admin-filter select { width: 100%; }
+  .sornelo-admin-filter select { width: 100%; min-height: 44px; font-size: 16px; }
   .sornelo-admin-pagination { align-items: flex-start; flex-direction: column; }
   .sornelo-admin-pagination > div { width: 100%; justify-content: space-between; }
   .sornelo-admin-spam-card { display: grid; grid-template-columns: 37px minmax(0, 1fr); padding: 12px; }

@@ -131,7 +131,8 @@
   .sornelo-as-form { gap: 7px; padding: 9px; }
   .sornelo-as-form label { gap: 4px; font-size: .64rem; }
   .sornelo-as-form-field { gap: 4px; font-size: .64rem; }
-  .sornelo-as-form input { min-height: 44px; padding: 10px 11px; font-size: .82rem; }
+  .sornelo-as-form input,
+  .sornelo-as-form select { min-height: 44px; padding: 10px 11px; font-size: 16px; }
   .sornelo-as-login-rewards { margin-top: 8px; padding: 10px; border-radius: 10px; }
   .sornelo-as-login-reward-row { gap: 7px; padding: 7px 8px; }
   .sornelo-as-login-reward-copy strong { font-size: .7rem; }
