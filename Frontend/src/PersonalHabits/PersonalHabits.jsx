@@ -37,7 +37,7 @@ function ViewIcon({ name }) {
     chart: <><path d="M4 19V5M4 19h17" /><path d="M8 16v-4m5 4V8m5 8V4" /></>,
   };
 
-  return <svg className="sornelo-habits-tab-icon" {...shared}>{icons[name]}</svg>;
+  return <svg className="davrilo-habits-tab-icon" {...shared}>{icons[name]}</svg>;
 }
 
 function formatDate(date) {
@@ -212,42 +212,42 @@ export default function PersonalHabits() {
   const weekRange = `${formatDate(weekDays[0])} – ${formatDate(weekDays[6])}`;
 
   return (
-    <main className="sornelo-habits-page">
-      <div className="sornelo-habits-container">
-        <header className="sornelo-habits-header">
-          <Link to="/dashboard" className="sornelo-habits-brand">SORNE<span>LO</span></Link>
-          <nav className="sornelo-habits-primary-nav" aria-label="Main navigation">
+    <main className="davrilo-habits-page">
+      <div className="davrilo-habits-container">
+        <header className="davrilo-habits-header">
+          <Link to="/dashboard" className="davrilo-habits-brand">DAVRI<span>LO</span></Link>
+          <nav className="davrilo-habits-primary-nav" aria-label="Main navigation">
             <Link to="/dashboard">Dashboard</Link>
             <Link to="/habits" className="is-current" aria-current="page">Personal habits</Link>
             <Link
               to="/guilds"
-              className="sornelo-habits-guild-link"
+              className="davrilo-habits-guild-link"
               aria-label={pendingInviteCount > 0 ? `Groups, ${pendingInviteCount} pending invitations` : undefined}
             >
               Groups
-              {pendingInviteCount > 0 && <span className="sornelo-habits-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
+              {pendingInviteCount > 0 && <span className="davrilo-habits-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
             </Link>
             <Link to="/achievements">
               Rewards
-              {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+              {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="davrilo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
             </Link>
           </nav>
         </header>
-        <section className="sornelo-habits-workspace" aria-labelledby="personal-habits-title">
-          <div className="sornelo-habits-heading">
+        <section className="davrilo-habits-workspace" aria-labelledby="personal-habits-title">
+          <div className="davrilo-habits-heading">
             <div>
-              <span className="sornelo-habits-kicker">Build a rhythm that feels like yours</span>
+              <span className="davrilo-habits-kicker">Build a rhythm that feels like yours</span>
               <h1 id="personal-habits-title">Personal habits</h1>
               <p>{formatDate(today)}</p>
             </div>
-            <div className="sornelo-habits-local-status" aria-label="Habits are saved to your account">
+            <div className="davrilo-habits-local-status" aria-label="Habits are saved to your account">
               <span aria-hidden="true" /> Saved to your account
             </div>
           </div>
 
-          {errorMessage && <p className="sornelo-habits-error" role="alert">{errorMessage}</p>}
+          {errorMessage && <p className="davrilo-habits-error" role="alert">{errorMessage}</p>}
 
-          <div className="sornelo-habits-tabs" role="tablist" aria-label="Personal habit views">
+          <div className="davrilo-habits-tabs" role="tablist" aria-label="Personal habit views">
             {VIEWS.map((item) => (
               <button
                 key={item.id}
@@ -255,7 +255,7 @@ export default function PersonalHabits() {
                 role="tab"
                 aria-selected={view === item.id}
                 aria-controls="personal-habits-panel"
-                className={`sornelo-habits-tab sornelo-habits-tab--${item.id} ${view === item.id ? 'is-active' : ''}`}
+                className={`davrilo-habits-tab davrilo-habits-tab--${item.id} ${view === item.id ? 'is-active' : ''}`}
                 onClick={() => setView(item.id)}
               >
                 <ViewIcon name={item.icon} />
@@ -264,17 +264,17 @@ export default function PersonalHabits() {
             ))}
           </div>
 
-          <div id="personal-habits-panel" role="tabpanel" className="sornelo-habits-panel">
+          <div id="personal-habits-panel" role="tabpanel" className="davrilo-habits-panel">
             {view === 'today' && (
               <>
                 {firstHabitFlow && (
-                  <section className={`sornelo-first-habit-guide ${firstHabitChecked ? 'is-complete' : ''}`} aria-live="polite">
-                    <span className="sornelo-first-habit-guide-step">STEP {firstHabitChecked ? '3' : habits.length ? '2' : '1'} OF 3</span>
+                  <section className={`davrilo-first-habit-guide ${firstHabitChecked ? 'is-complete' : ''}`} aria-live="polite">
+                    <span className="davrilo-first-habit-guide-step">STEP {firstHabitChecked ? '3' : habits.length ? '2' : '1'} OF 3</span>
                     <div>
                       <strong>{firstHabitChecked ? 'Nice work. Your first check-in is done.' : habits.length ? 'Now check off the habit you finished.' : 'Start with one small habit.'}</strong>
                       <p>{firstHabitChecked ? 'Next, join a group or invite a friend to keep each other going.' : habits.length ? 'Tap Done on your habit when you complete it today.' : 'Give it a clear name and choose a time if that helps.'}</p>
                     </div>
-                    {firstHabitChecked && <Link to="/guilds" className="sornelo-first-habit-guide-link">Find a group <span aria-hidden="true">→</span></Link>}
+                    {firstHabitChecked && <Link to="/guilds" className="davrilo-first-habit-guide-link">Find a group <span aria-hidden="true">→</span></Link>}
                   </section>
                 )}
               <TodayHabits
@@ -312,22 +312,22 @@ export default function PersonalHabits() {
           </div>
         </section>
       </div>
-      <nav className="sornelo-habits-mobile-nav" aria-label="App sections">
-        <Link to="/dashboard" className="sornelo-habits-mobile-link"><AppSectionIcon name="dashboard" className="sornelo-habits-mobile-icon" /><span>Dashboard</span></Link>
-        <Link to="/habits" className="sornelo-habits-mobile-link is-current" aria-current="page"><AppSectionIcon name="habits" className="sornelo-habits-mobile-icon" /><span>Habits</span></Link>
+      <nav className="davrilo-habits-mobile-nav" aria-label="App sections">
+        <Link to="/dashboard" className="davrilo-habits-mobile-link"><AppSectionIcon name="dashboard" className="davrilo-habits-mobile-icon" /><span>Dashboard</span></Link>
+        <Link to="/habits" className="davrilo-habits-mobile-link is-current" aria-current="page"><AppSectionIcon name="habits" className="davrilo-habits-mobile-icon" /><span>Habits</span></Link>
         <Link
           to="/guilds"
-          className="sornelo-habits-mobile-link sornelo-habits-guild-link"
+          className="davrilo-habits-mobile-link davrilo-habits-guild-link"
           aria-label={pendingInviteCount > 0 ? `Groups, ${pendingInviteCount} pending invitations` : undefined}
         >
-          <AppSectionIcon name="guilds" className="sornelo-habits-mobile-icon" />
+          <AppSectionIcon name="guilds" className="davrilo-habits-mobile-icon" />
           <span>Groups</span>
-          {pendingInviteCount > 0 && <span className="sornelo-habits-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
+          {pendingInviteCount > 0 && <span className="davrilo-habits-invite-badge" aria-hidden="true">{pendingInviteCount > 9 ? '9+' : pendingInviteCount}</span>}
         </Link>
-        <Link to="/achievements" className="sornelo-habits-mobile-link sornelo-habits-rewards-link">
-          <AppSectionIcon name="achievements" className="sornelo-habits-mobile-icon" />
+        <Link to="/achievements" className="davrilo-habits-mobile-link davrilo-habits-rewards-link">
+          <AppSectionIcon name="achievements" className="davrilo-habits-mobile-icon" />
           <span>Rewards</span>
-          {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+          {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="davrilo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
         </Link>
       </nav>
     </main>

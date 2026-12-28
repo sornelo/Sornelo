@@ -1,7 +1,7 @@
 ﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './stylesheet/LandingPage.css';
-import SorneLoText from '../../shared/brand/SorneLoText';
+import DavriloWordmark from '../../shared/brand/DavriloWordmark';
 
 const SAMPLE_HABITS = [
   {
@@ -110,9 +110,9 @@ export default function MainPage() {
       <header className="laag-nav">
         <div className="laag-container laag-nav-inner">
           <a href="#top" className="laag-brand">
-            <img className="laag-brand-mark" src="/logo.png" alt="" />
-            <span className="laag-brand-wordmark" aria-label="Sornelo">
-              <SorneLoText />
+            <img className="laag-brand-mark" src="/davrilo-mark.png" alt="" />
+            <span className="laag-brand-wordmark" aria-label="Davrilo">
+              <DavriloWordmark />
             </span>
           </a>
 
@@ -127,7 +127,7 @@ export default function MainPage() {
               Login
             </Link>
             <Link to="/signup" className="laag-btn-primary laag-nav-btn">
-              Join Sornelo
+              Join Davrilo
             </Link>
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function MainPage() {
 
               <div className="laag-hero-cta-row">
                 <Link to="/signup" className="laag-btn-primary">
-                  Join Sornelo
+                  Join Davrilo
                 </Link>
                 <Link to="/login" className="laag-btn-secondary">
                   Login
@@ -351,7 +351,7 @@ export default function MainPage() {
       {/* Footer */}
       <footer className="laag-footer">
         <div className="laag-container laag-footer-inner">
-          <div>SORNELO — Real-world progression system.</div>
+          <div>DAVRILO — Real-world progression system.</div>
           <div className="laag-footer-links">
             <Link to="/login">Login</Link>
             <Link to="/signup">Sign Up</Link>

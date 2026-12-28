@@ -1,4 +1,4 @@
-.sornelo-confirm-overlay {
+.davrilo-confirm-overlay {
   position: fixed;
   z-index: 1000;
   inset: 0;
@@ -9,7 +9,7 @@
   backdrop-filter: blur(4px);
 }
 
-.sornelo-confirm-dialog {
+.davrilo-confirm-dialog {
   width: min(100%, 520px);
   max-height: min(90vh, 760px);
   overflow-y: auto;
@@ -22,7 +22,7 @@
   box-shadow: 0 28px 90px rgba(0, 0, 0, .72);
 }
 
-.sornelo-confirm-eyebrow {
+.davrilo-confirm-eyebrow {
   display: block;
   color: #d9f56a;
   font-size: .72rem;
@@ -31,21 +31,21 @@
   text-transform: uppercase;
 }
 
-.sornelo-confirm-dialog h2 {
+.davrilo-confirm-dialog h2 {
   margin: 8px 0 0;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: clamp(1.7rem, 5vw, 2.2rem);
   line-height: 1.05;
 }
 
-.sornelo-confirm-dialog > p {
+.davrilo-confirm-dialog > p {
   margin: 12px 0 0;
   color: #b6bdc8;
   font-size: .94rem;
   line-height: 1.55;
 }
 
-.sornelo-confirm-dialog > .sornelo-confirm-error {
+.davrilo-confirm-dialog > .davrilo-confirm-error {
   padding: 10px 12px;
   border: 1px solid rgba(255, 105, 71, .38);
   border-radius: 8px;
@@ -54,14 +54,14 @@
   font-size: .82rem;
 }
 
-.sornelo-confirm-actions {
+.davrilo-confirm-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 24px;
 }
 
-.sornelo-confirm-actions button {
+.davrilo-confirm-actions button {
   min-height: 44px;
   padding: 10px 16px;
   border: 1px solid rgba(226, 232, 240, .2);
@@ -72,34 +72,34 @@
   cursor: pointer;
 }
 
-.sornelo-confirm-cancel {
+.davrilo-confirm-cancel {
   color: #f5f3ec;
   background: #202630;
 }
 
-.sornelo-confirm-submit {
+.davrilo-confirm-submit {
   border-color: #e94d5e !important;
   color: #fff;
   background: #c9364a;
 }
 
-.sornelo-confirm-submit:hover:not(:disabled) {
+.davrilo-confirm-submit:hover:not(:disabled) {
   background: #e1475b;
 }
 
-.sornelo-confirm-actions button:disabled {
+.davrilo-confirm-actions button:disabled {
   opacity: .6;
   cursor: wait;
 }
 
-.sornelo-confirm-actions button:focus-visible {
+.davrilo-confirm-actions button:focus-visible {
   outline: 2px solid #d9f56a;
   outline-offset: 3px;
 }
 
 @media (max-width: 480px) {
-  .sornelo-confirm-overlay { padding: 14px; }
-  .sornelo-confirm-dialog { max-height: calc(100svh - 28px); border-radius: 13px; }
-  .sornelo-confirm-actions { flex-wrap: wrap; }
-  .sornelo-confirm-actions button { min-height: 46px; flex: 1; }
+  .davrilo-confirm-overlay { padding: 14px; }
+  .davrilo-confirm-dialog { max-height: calc(100svh - 28px); border-radius: 13px; }
+  .davrilo-confirm-actions { flex-wrap: wrap; }
+  .davrilo-confirm-actions button { min-height: 46px; flex: 1; }
 }

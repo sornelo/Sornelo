@@ -4,9 +4,9 @@ const { once } = require("node:events");
 
 process.env.NODE_ENV = "production";
 process.env.DATABASE_HOST ||= "127.0.0.1";
-process.env.DATABASE_USER ||= "sornelo_test";
+process.env.DATABASE_USER ||= "davrilo_test";
 process.env.DATABASE_PASSWORD ||= "unit-test-password";
-process.env.DATABASE_NAME ||= "sornelo_test";
+process.env.DATABASE_NAME ||= "davrilo_test";
 process.env.DATABASE_SSL = "true";
 process.env.SMTP_HOST ||= "smtp.example.test";
 process.env.SMTP_USER ||= "test@example.test";
@@ -40,7 +40,7 @@ test("raw legacy codes are rejected after the one-time migration hashes them", (
   assert.equal(codesMatch("012345", "012345", "player@example.com", "verification"), false);
 });
 
-function runOriginCheck({ method = "POST", origin, host = "sornelo.example", protocol = "https", cookie = "", authorization, contentType = "application/json" }) {
+function runOriginCheck({ method = "POST", origin, host = "davrilo.example", protocol = "https", cookie = "", authorization, contentType = "application/json" }) {
   const req = {
     method,
     protocol,
@@ -65,20 +65,20 @@ function runOriginCheck({ method = "POST", origin, host = "sornelo.example", pro
 }
 
 test("production cookie writes accept same-origin and reject foreign or unverifiable origins", () => {
-  assert.equal(runOriginCheck({ origin: "https://sornelo.example", cookie: "sornelo_session=secret" }).passed, true);
-  assert.equal(runOriginCheck({ origin: "https://attacker.example", cookie: "sornelo_session=secret" }).statusCode, 403);
-  assert.equal(runOriginCheck({ cookie: "sornelo_session=secret" }).statusCode, 403);
+  assert.equal(runOriginCheck({ origin: "https://davrilo.example", cookie: "davrilo_session=secret" }).passed, true);
+  assert.equal(runOriginCheck({ origin: "https://attacker.example", cookie: "davrilo_session=secret" }).statusCode, 403);
+  assert.equal(runOriginCheck({ cookie: "davrilo_session=secret" }).statusCode, 403);
 });
 
 test("non-cookie API clients can submit requests without a browser origin", () => {
   assert.equal(runOriginCheck({}).passed, true);
   assert.equal(runOriginCheck({ authorization: "Bearer api-token" }).passed, true);
   assert.equal(runOriginCheck({ contentType: "application/x-www-form-urlencoded" }).statusCode, 403);
-  assert.equal(runOriginCheck({ cookie: "sornelo_session=secret" }).statusCode, 403);
+  assert.equal(runOriginCheck({ cookie: "davrilo_session=secret" }).statusCode, 403);
 });
 
 test("safe requests do not need an origin check", () => {
-  assert.equal(runOriginCheck({ method: "GET", cookie: "sornelo_session=secret" }).passed, true);
+  assert.equal(runOriginCheck({ method: "GET", cookie: "davrilo_session=secret" }).passed, true);
 });
 
 test("session cookie is HttpOnly, Secure in production, and cleared at the same path", () => {

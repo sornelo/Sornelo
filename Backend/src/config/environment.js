@@ -46,7 +46,7 @@ const smtpPort = Number(process.env.SMTP_PORT || 587);
 if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
   throw new Error("SMTP_PORT must be a valid TCP port number");
 }
-const adminEmail = (process.env.ADMIN_EMAIL || "hello.sornelo@gmail.com").trim().toLowerCase();
+const adminEmail = (process.env.ADMIN_EMAIL || "hello.davrilo@gmail.com").trim().toLowerCase();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail)) {
   throw new Error("ADMIN_EMAIL must be a valid email address");
 }

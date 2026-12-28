@@ -56,10 +56,10 @@ export default function CompactDropdown({ id, label, options, value, onChange })
   };
 
   return (
-    <div className="sornelo-compact-dropdown" ref={dropdownRef}>
+    <div className="davrilo-compact-dropdown" ref={dropdownRef}>
       <button
         ref={triggerRef}
-        className="sornelo-compact-dropdown-trigger"
+        className="davrilo-compact-dropdown-trigger"
         id={id}
         type="button"
         aria-label={label}
@@ -69,18 +69,18 @@ export default function CompactDropdown({ id, label, options, value, onChange })
         onClick={() => setIsOpen((open) => !open)}
       >
         <span>{selected?.label ?? String(value)}</span>
-        <span className="sornelo-compact-dropdown-chevron" aria-hidden="true" />
+        <span className="davrilo-compact-dropdown-chevron" aria-hidden="true" />
       </button>
       {isOpen && (
         <div
-          className="sornelo-compact-dropdown-options"
+          className="davrilo-compact-dropdown-options"
           id={`${id}-options`}
           role="listbox"
           aria-label={label}
         >
           {normalizedOptions.map((option) => (
             <button
-              className="sornelo-compact-dropdown-option"
+              className="davrilo-compact-dropdown-option"
               key={String(option.value)}
               type="button"
               role="option"

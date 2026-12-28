@@ -81,7 +81,7 @@ export default function GroupPlayersPage() {
               <h2 id="sg-players-title">Group players <span>{selectedGroup.members.length}/{MAX_GUILD_MEMBERS}</span></h2>
             </div>
           </div>
-          <p className="sg-panel-description">Player photos come from their Sornelo profiles. A neutral placeholder appears when a player has not added a photo.</p>
+          <p className="sg-panel-description">Player photos come from their Davrilo profiles. A neutral placeholder appears when a player has not added a photo.</p>
 
           <div className="sg-player-roster">
             {selectedGroup.members.map((member) => {

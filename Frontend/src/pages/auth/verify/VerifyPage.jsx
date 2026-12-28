@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./stylesheet/VerifyPage.css";
-import SorneLoText from "../../../shared/brand/SorneLoText";
+import DavriloWordmark from "../../../shared/brand/DavriloWordmark";
 
 const CODE_LENGTH = 6;
 
@@ -154,9 +154,9 @@ export default function Verify() {
       <header className="laag-verify-header">
         <div className="laag-verify-container laag-verify-header-inner">
           <Link to="/" className="laag-verify-brand">
-            <img className="laag-verify-brand-mark" src="/logo.png" alt="" />
-            <span className="laag-verify-brand-wordmark" aria-label="Sornelo">
-              <SorneLoText />
+            <img className="laag-verify-brand-mark" src="/davrilo-mark.png" alt="" />
+            <span className="laag-verify-brand-wordmark" aria-label="Davrilo">
+              <DavriloWordmark />
             </span>
           </Link>
 

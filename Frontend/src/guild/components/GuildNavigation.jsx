@@ -20,7 +20,7 @@ export function GuildNavigation({ pendingInviteCount = 0, hasUnclaimedLoginRewar
   return (
     <>
       <header className="sg-header">
-        <Link to="/dashboard" className="sg-brand">SORNE<span>LO</span></Link>
+        <Link to="/dashboard" className="sg-brand">DAVRI<span>LO</span></Link>
         <nav className="sg-desktop-nav" aria-label="Main navigation">
           {APP_SECTIONS.map((item) => (
             <Link
@@ -32,7 +32,7 @@ export function GuildNavigation({ pendingInviteCount = 0, hasUnclaimedLoginRewar
             >
               <span>{item.label}</span>
               {item.icon === 'guilds' && <InviteCountBadge count={pendingInviteCount} className="sg-nav-invite-badge" />}
-              {item.icon === 'achievements' && hasUnclaimedLoginReward && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+              {item.icon === 'achievements' && hasUnclaimedLoginReward && <span className="davrilo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
             </Link>
           ))}
         </nav>
@@ -49,7 +49,7 @@ export function GuildNavigation({ pendingInviteCount = 0, hasUnclaimedLoginRewar
             <AppSectionIcon name={item.icon} className="sg-mobile-nav-icon" />
             <span>{item.shortLabel || item.label}</span>
             {item.icon === 'guilds' && <InviteCountBadge count={pendingInviteCount} className="sg-mobile-invite-badge" />}
-            {item.icon === 'achievements' && hasUnclaimedLoginReward && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+            {item.icon === 'achievements' && hasUnclaimedLoginReward && <span className="davrilo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
           </Link>
         ))}
       </nav>

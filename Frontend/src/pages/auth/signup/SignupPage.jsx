@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./stylesheet/SignupPage.css";
-import SorneLoText from "../../../shared/brand/SorneLoText";
+import DavriloWordmark from "../../../shared/brand/DavriloWordmark";
 import AuthShowcase from "../components/AuthShowcase";
 
 const FOCUS_CATEGORIES = [
@@ -196,11 +196,11 @@ export default function SignupPage() {
           <Link
             to="/"
             className="laag-signup-brand"
-            aria-label="Sornelo landing page"
+            aria-label="Davrilo landing page"
           >
-            <img className="laag-signup-brand-mark" src="/logo.png" alt="" />
+            <img className="laag-signup-brand-mark" src="/davrilo-mark.png" alt="" />
             <span className="laag-signup-brand-wordmark" aria-hidden="true">
-              <SorneLoText />
+              <DavriloWordmark />
             </span>
           </Link>
           <Link to="/" className="laag-signup-back">
@@ -218,7 +218,7 @@ export default function SignupPage() {
             </div>
 
             <h1 id="signup-title" className="laag-signup-heading">
-              Create your Sornelo account
+              Create your Davrilo account
             </h1>
 
             {errorMsg && (

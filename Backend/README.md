@@ -1,4 +1,4 @@
-# Sornelo backend
+# Davrilo backend
 
 The backend is an Express API backed by MySQL. Feature code is grouped under `src/modules`, shared request and database code is under `src`, and numbered SQL files in `migrations` define the database structure.
 
@@ -16,7 +16,7 @@ The migration runner records applied files in `schema_migrations`. It also toler
 
 ## Environment settings
 
-`DATABASE_HOST`, `DATABASE_USER`, and `DATABASE_NAME` are required. `DATABASE_PASSWORD` may be blank for a local database, but production startup requires it and `DATABASE_SSL=true`. `DATABASE_SSL_CA` can hold a provider CA certificate with line breaks encoded as `\n`; the connection verifies certificates. Production startup also requires `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, and a private `OTP_HASH_SECRET` of at least 32 characters. Keep the OTP hash secret stable across deploys; changing it invalidates active hashed codes. `ADMIN_EMAIL` sets the email address allowed into the admin console; it defaults to `hello.sornelo@gmail.com`. `TRUST_PROXY_HOPS` must match the number of trusted reverse proxies in front of the API (commonly `1`); leave it at `0` for direct local development. The session cookie is HTTP only, uses `SameSite=Lax`, lasts seven days, and uses the `Secure` flag in production.
+`DATABASE_HOST`, `DATABASE_USER`, and `DATABASE_NAME` are required. `DATABASE_PASSWORD` may be blank for a local database, but production startup requires it and `DATABASE_SSL=true`. `DATABASE_SSL_CA` can hold a provider CA certificate with line breaks encoded as `\n`; the connection verifies certificates. Production startup also requires `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, and a private `OTP_HASH_SECRET` of at least 32 characters. Keep the OTP hash secret stable across deploys; changing it invalidates active hashed codes. `ADMIN_EMAIL` sets the email address allowed into the admin console; it defaults to `hello.davrilo@gmail.com`. `TRUST_PROXY_HOPS` must match the number of trusted reverse proxies in front of the API (commonly `1`); leave it at `0` for direct local development. The session cookie is HTTP only, uses `SameSite=Lax`, lasts seven days, and uses the `Secure` flag in production.
 
 ## API routes
 
@@ -101,9 +101,9 @@ Run `npm run db:migrate` once as a release step using the production database se
 
 ### VPS container build
 
-The repository root `Dockerfile` builds the frontend and runs the API and built site from one production container. Build it from the repository root with `docker build -t sornelo:release .`. Store the production environment file outside the repository (for example `/etc/sornelo/backend.env`), configure a MySQL database reachable from the VPS with TLS, and put the container behind an HTTPS reverse proxy on the same domain. Bind the app port to localhost so it is not exposed directly: `docker run -d --name sornelo --restart unless-stopped --env-file /etc/sornelo/backend.env -v /etc/sornelo/mysql-ca.pem:/etc/sornelo/mysql-ca.pem:ro -p 127.0.0.1:3000:3000 sornelo:release`.
+The repository root `Dockerfile` builds the frontend and runs the API and built site from one production container. Build it from the repository root with `docker build -t davrilo:release .`. Store the production environment file outside the repository (for example `/etc/davrilo/backend.env`), configure a MySQL database reachable from the VPS with TLS, and put the container behind an HTTPS reverse proxy on the same domain. Bind the app port to localhost so it is not exposed directly: `docker run -d --name davrilo --restart unless-stopped --env-file /etc/davrilo/backend.env -v /etc/davrilo/mysql-ca.pem:/etc/davrilo/mysql-ca.pem:ro -p 127.0.0.1:3000:3000 davrilo:release`.
 
-Run schema changes before replacing or starting the app container: `docker run --rm --env-file /etc/sornelo/backend.env sornelo:release npm run db:migrate`. Keep one app container while rate limits use the in-memory store. The root Docker build excludes `.env` files; runtime secrets are supplied only through the external environment file.
+Run schema changes before replacing or starting the app container: `docker run --rm --env-file /etc/davrilo/backend.env davrilo:release npm run db:migrate`. Keep one app container while rate limits use the in-memory store. The root Docker build excludes `.env` files; runtime secrets are supplied only through the external environment file.
 
 
 Before enabling public signup, finish the draft Privacy Notice and Terms at `/privacy` and `/terms`: replace the legal owner, country, address, age, hosting/email providers, processing regions, log and backup retention, and governing-law placeholders; review the final text for each launch country. The current signup acceptance versions are Terms `draft-1` and Privacy Notice `draft-2` in `src/modules/auth/auth.service.js` and `Frontend/src/pages/policies/PolicyPages.jsx`; update both when publishing revised policies.

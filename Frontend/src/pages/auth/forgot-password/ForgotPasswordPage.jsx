@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./stylesheet/ForgotPasswordPage.css";
-import SorneLoText from "../../../shared/brand/SorneLoText";
+import DavriloWordmark from "../../../shared/brand/DavriloWordmark";
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
@@ -107,9 +107,9 @@ export default function ForgotPassword() {
       <header className="laag-reset-header">
         <div className="laag-reset-container laag-reset-header-inner">
           <Link to="/" className="laag-reset-brand">
-            <img className="laag-reset-brand-mark" src="/logo.png" alt="" />
-            <span className="laag-reset-brand-wordmark" aria-label="Sornelo">
-              <SorneLoText />
+            <img className="laag-reset-brand-mark" src="/davrilo-mark.png" alt="" />
+            <span className="laag-reset-brand-wordmark" aria-label="Davrilo">
+              <DavriloWordmark />
             </span>
           </Link>
 

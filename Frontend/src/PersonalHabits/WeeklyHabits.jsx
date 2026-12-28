@@ -27,33 +27,33 @@ export default function WeeklyHabits({ habits, logs, days, range, onPrevious, on
   });
 
   return (
-    <section className="sornelo-week-view" aria-label="Weekly habit summary">
-      <div className="sornelo-week-range">
+    <section className="davrilo-week-view" aria-label="Weekly habit summary">
+      <div className="davrilo-week-range">
         <button type="button" onClick={onPrevious} aria-label="Previous week">‹</button>
         <strong>{range}</strong>
         <button type="button" onClick={onNext} disabled={currentWeek} aria-label="Next week">›</button>
       </div>
 
-      <article className="sornelo-week-average">
-        <div className="sornelo-week-average-copy">
+      <article className="davrilo-week-average">
+        <div className="davrilo-week-average-copy">
           <div>
-            <span className="sornelo-section-eyebrow">A little progress, every day</span>
+            <span className="davrilo-section-eyebrow">A little progress, every day</span>
             <h2>Weekly average</h2>
           </div>
           <strong>{average}%</strong>
         </div>
-        <div className="sornelo-habit-progress" role="progressbar" aria-label="Weekly habit average" aria-valuemin="0" aria-valuemax="100" aria-valuenow={average}>
+        <div className="davrilo-habit-progress" role="progressbar" aria-label="Weekly habit average" aria-valuemin="0" aria-valuemax="100" aria-valuenow={average}>
           <span style={{ width: `${average}%` }} />
         </div>
       </article>
 
-      <article className="sornelo-week-chart" aria-label="Daily scores this week">
+      <article className="davrilo-week-chart" aria-label="Daily scores this week">
         {days.map((date, index) => {
           const score = dailyScores[index];
           const isToday = date.toDateString() === new Date().toDateString();
           return (
-            <div className={`sornelo-week-day ${isToday ? 'is-today' : ''}`} key={date.toISOString()}>
-              <div className="sornelo-week-day-track" aria-label={`${DAY_NAMES[index]} score ${score}%`}>
+            <div className={`davrilo-week-day ${isToday ? 'is-today' : ''}`} key={date.toISOString()}>
+              <div className="davrilo-week-day-track" aria-label={`${DAY_NAMES[index]} score ${score}%`}>
                 <span style={{ height: `${score}%` }} />
               </div>
               <strong>{DAY_NAMES[index]}</strong>
@@ -63,11 +63,11 @@ export default function WeeklyHabits({ habits, logs, days, range, onPrevious, on
         })}
       </article>
 
-      <div className="sornelo-week-habit-heading">
+      <div className="davrilo-week-habit-heading">
         <h2>This week, by habit</h2>
         <span>{habits.length} {habits.length === 1 ? 'habit' : 'habits'}</span>
       </div>
-      <div className="sornelo-week-habit-list">
+      <div className="davrilo-week-habit-list">
         {habits.map((habit) => {
           const entries = logs.filter((entry) => entry.habitId === habit.id && days.some((date) => {
             const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -76,15 +76,15 @@ export default function WeeklyHabits({ habits, logs, days, range, onPrevious, on
           const successful = entries.filter((entry) => entry.status === 'done' || entry.status === 'avoided').length;
           const averageHabit = entries.length ? Math.round(entries.reduce((total, entry) => total + (entry.status === 'done' || entry.status === 'avoided' ? 100 : entry.status === 'partial' || entry.status === 'slipped' ? 50 : 0), 0) / entries.length) : 0;
           return (
-            <article className="sornelo-week-habit-row" key={habit.id}>
-              <span className={`sornelo-habit-kind is-${habit.kind}`}>{habit.kind === 'good' ? 'Build' : 'Break'}</span>
+            <article className="davrilo-week-habit-row" key={habit.id}>
+              <span className={`davrilo-habit-kind is-${habit.kind}`}>{habit.kind === 'good' ? 'Build' : 'Break'}</span>
               <strong>{habit.title}</strong>
-              <span className="sornelo-habit-points-badge" aria-label={`${habit.weight} points`}>{habit.weight} pt</span>
-              <span className="sornelo-week-habit-stat">{successful}/{Math.max(entries.length, 1)} full <span aria-hidden="true">·</span> avg {averageHabit}%</span>
+              <span className="davrilo-habit-points-badge" aria-label={`${habit.weight} points`}>{habit.weight} pt</span>
+              <span className="davrilo-week-habit-stat">{successful}/{Math.max(entries.length, 1)} full <span aria-hidden="true">·</span> avg {averageHabit}%</span>
             </article>
           );
         })}
-        {!habits.length && <p className="sornelo-habits-empty">Your weekly habit summary will appear here.</p>}
+        {!habits.length && <p className="davrilo-habits-empty">Your weekly habit summary will appear here.</p>}
       </div>
     </section>
   );

@@ -1,9 +1,9 @@
-.sornelo-compact-time-picker {
+.davrilo-compact-time-picker {
   position: relative;
   width: 100%;
 }
 
-.sornelo-compact-time-trigger {
+.davrilo-compact-time-trigger {
   width: 100%;
   min-height: 39px;
   display: flex;
@@ -20,23 +20,23 @@
   cursor: pointer;
 }
 
-.sornelo-compact-time-trigger:hover,
-.sornelo-compact-time-trigger[aria-expanded="true"] {
+.davrilo-compact-time-trigger:hover,
+.davrilo-compact-time-trigger[aria-expanded="true"] {
   border-color: var(--habits-orange, #ff6947);
 }
 
-.sornelo-compact-time-trigger:focus-visible {
+.davrilo-compact-time-trigger:focus-visible {
   outline: 2px solid var(--habits-orange, #ff6947);
   outline-offset: 2px;
 }
 
-.sornelo-compact-time-clock {
+.davrilo-compact-time-clock {
   color: var(--habits-lime, #d9f56a);
   font-size: 1rem;
   line-height: 1;
 }
 
-.sornelo-compact-time-chevron {
+.davrilo-compact-time-chevron {
   width: 8px;
   height: 8px;
   flex: 0 0 auto;
@@ -46,11 +46,11 @@
   transform: translateY(-2px) rotate(45deg);
 }
 
-.sornelo-compact-time-trigger[aria-expanded="true"] .sornelo-compact-time-chevron {
+.davrilo-compact-time-trigger[aria-expanded="true"] .davrilo-compact-time-chevron {
   transform: translateY(2px) rotate(225deg);
 }
 
-.sornelo-compact-time-panel {
+.davrilo-compact-time-panel {
   position: absolute;
   z-index: 35;
   top: calc(100% + 6px);
@@ -66,21 +66,21 @@
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
 }
 
-.sornelo-compact-time-panel-heading,
-.sornelo-compact-time-actions {
+.davrilo-compact-time-panel-heading,
+.davrilo-compact-time-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.sornelo-compact-time-panel-heading strong {
+.davrilo-compact-time-panel-heading strong {
   font-size: 0.78rem;
   font-weight: 700;
 }
 
-.sornelo-compact-time-panel-heading button,
-.sornelo-compact-time-actions button {
+.davrilo-compact-time-panel-heading button,
+.davrilo-compact-time-actions button {
   min-height: 32px;
   padding: 5px 9px;
   border: 1px solid rgba(255, 105, 71, 0.35);
@@ -93,14 +93,14 @@
   cursor: pointer;
 }
 
-.sornelo-compact-time-inputs {
+.davrilo-compact-time-inputs {
   display: grid;
   grid-template-columns: minmax(45px, 0.75fr) minmax(50px, 0.9fr) auto;
   align-items: end;
   gap: 6px;
 }
 
-.sornelo-compact-time-inputs > label {
+.davrilo-compact-time-inputs > label {
   min-width: 0;
   display: grid;
   gap: 4px;
@@ -109,7 +109,7 @@
   font-weight: 600;
 }
 
-.sornelo-compact-time-inputs input {
+.davrilo-compact-time-inputs input {
   width: 100%;
   min-width: 0;
   min-height: 40px;
@@ -123,19 +123,19 @@
   text-align: center;
 }
 
-.sornelo-compact-time-inputs input:focus {
+.davrilo-compact-time-inputs input:focus {
   outline: 2px solid var(--habits-orange, #ff6947);
   outline-offset: 1px;
 }
 
-.sornelo-compact-time-period {
+.davrilo-compact-time-period {
   min-height: 40px;
   display: flex;
   align-items: stretch;
   gap: 3px;
 }
 
-.sornelo-compact-time-period button {
+.davrilo-compact-time-period button {
   min-width: 35px;
   padding: 0 6px;
   border: 1px solid rgba(226, 232, 240, 0.15);
@@ -148,27 +148,27 @@
   cursor: pointer;
 }
 
-.sornelo-compact-time-period button[aria-pressed="true"] {
+.davrilo-compact-time-period button[aria-pressed="true"] {
   border-color: rgba(217, 245, 106, 0.4);
   color: var(--habits-lime, #d9f56a);
   background: rgba(217, 245, 106, 0.08);
 }
 
-.sornelo-compact-time-actions > span {
+.davrilo-compact-time-actions > span {
   color: var(--habits-muted, #9299a6);
   font-size: 0.65rem;
 }
 
 @media (max-width: 760px) {
-  .sornelo-compact-time-trigger { min-height: 44px; font-size: 0.8rem; }
-  .sornelo-compact-time-panel { position: fixed; z-index: 1100; top: auto; right: auto; bottom: calc(88px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(320px, calc(100vw - 28px)); gap: 12px; padding: 15px; border-radius: 14px; }
-  .sornelo-compact-time-panel-heading strong { font-size: .9rem; }
-  .sornelo-compact-time-panel-heading button,
-  .sornelo-compact-time-actions button { min-height: 40px; padding: 7px 12px; font-size: .76rem; }
-  .sornelo-compact-time-inputs { grid-template-columns: minmax(55px, .8fr) minmax(60px, .9fr) auto; gap: 8px; }
-  .sornelo-compact-time-inputs > label { font-size: .68rem; }
-  .sornelo-compact-time-inputs input { min-height: 48px; font-size: 1rem; }
-  .sornelo-compact-time-period { min-height: 48px; gap: 4px; }
-  .sornelo-compact-time-period button { min-width: 42px; font-size: .72rem; }
-  .sornelo-compact-time-actions > span { font-size: .72rem; }
+  .davrilo-compact-time-trigger { min-height: 44px; font-size: 0.8rem; }
+  .davrilo-compact-time-panel { position: fixed; z-index: 1100; top: auto; right: auto; bottom: calc(88px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(320px, calc(100vw - 28px)); gap: 12px; padding: 15px; border-radius: 14px; }
+  .davrilo-compact-time-panel-heading strong { font-size: .9rem; }
+  .davrilo-compact-time-panel-heading button,
+  .davrilo-compact-time-actions button { min-height: 40px; padding: 7px 12px; font-size: .76rem; }
+  .davrilo-compact-time-inputs { grid-template-columns: minmax(55px, .8fr) minmax(60px, .9fr) auto; gap: 8px; }
+  .davrilo-compact-time-inputs > label { font-size: .68rem; }
+  .davrilo-compact-time-inputs input { min-height: 48px; font-size: 1rem; }
+  .davrilo-compact-time-period { min-height: 48px; gap: 4px; }
+  .davrilo-compact-time-period button { min-width: 42px; font-size: .72rem; }
+  .davrilo-compact-time-actions > span { font-size: .72rem; }
 }

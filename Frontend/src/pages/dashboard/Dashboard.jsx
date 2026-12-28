@@ -307,8 +307,8 @@ export default function Dashboard() {
     <>
     <div className="laag-dashboard-shell">
       <aside className="laag-date-rail" aria-label="Dashboard page details">
-        <Link to="/" className="laag-rail-mark" aria-label="Sornelo home">
-          S<span>O</span>
+        <Link to="/" className="laag-rail-mark" aria-label="Davrilo home">
+          <img src="/davrilo-mark.png" alt="" />
         </Link>
 
         <div className="laag-rail-rule" />
@@ -327,7 +327,7 @@ export default function Dashboard() {
       <div className="laag-dashboard-frame">
         <header className="laag-dashboard-topbar">
           <Link to="/dashboard" className="laag-dashboard-brand">
-            SORNE<span>LO</span>
+            DAVRI<span>LO</span>
           </Link>
           <nav className="laag-desktop-nav" aria-label="Main navigation">
             <Link to="/dashboard" className="laag-desktop-link is-active" aria-current="page">Dashboard</Link>
@@ -342,7 +342,7 @@ export default function Dashboard() {
             </Link>
             <Link to="/achievements" className="laag-desktop-link">
               Rewards
-              {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+              {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="davrilo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
             </Link>
             {signedInPlayer.isAdmin && <Link to="/admin" className="laag-desktop-link">Admin</Link>}
           </nav>
@@ -389,7 +389,7 @@ export default function Dashboard() {
                         <span>&#128293;</span>
                         <span className="laag-profile-streak-count">{signedInPlayer.currentLoginStreak}</span>
                       </span>
-                      {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-streak-unclaimed-dot" aria-hidden="true" />}
+                      {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="davrilo-streak-unclaimed-dot" aria-hidden="true" />}
                     </Link>
                     <h1 id="laag-player-title" className="laag-profile-name" title={PLAYER.name}>{PLAYER.name}</h1>
                   </div>
@@ -728,7 +728,7 @@ export default function Dashboard() {
         <Link to="/achievements" className="laag-mobile-link">
           <AppSectionIcon name="achievements" className="laag-mobile-nav-icon" />
           <span>Rewards</span>
-          {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="sornelo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
+          {signedInPlayer.pendingLoginReward?.pendingXp > 0 && <span className="davrilo-as-unclaimed-dot" aria-label="Unclaimed login XP" />}
         </Link>
         {signedInPlayer.isAdmin && (
           <Link to="/admin" className="laag-mobile-link">
@@ -741,10 +741,10 @@ export default function Dashboard() {
         <div className="laag-welcome-backdrop">
           <section ref={welcomeDialogRef} className="laag-welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="laag-welcome-title" aria-describedby="laag-welcome-description">
             <button type="button" className="laag-welcome-close" onClick={dismissWelcome} aria-label="Close welcome guide">&times;</button>
-            <span className="laag-welcome-eyebrow">WELCOME TO SORNELO</span>
+            <span className="laag-welcome-eyebrow">WELCOME TO DAVRILO</span>
             <h2 id="laag-welcome-title">Turn small actions into real progress.</h2>
             <p id="laag-welcome-description" className="laag-welcome-description">
-              Hey, {PLAYER.name}. Sornelo helps you build habits around the life you want, track each check-in, and earn XP as your consistency grows.
+              Hey, {PLAYER.name}. Davrilo helps you build habits around the life you want, track each check-in, and earn XP as your consistency grows.
             </p>
 
             <div className="laag-welcome-features laag-welcome-quick-start">

@@ -192,7 +192,7 @@ async function listBadges(userId) {
       count: friendCount,
       progressValue: friendCount > 0 ? 100 : 0,
       progress: `${friendCount} / 1 friends`,
-      detail: "Invite a verified Sornelo player to a guild you lead. When they accept, they earn the Guild badge and you earn Friendly.",
+      detail: "Invite a verified Davrilo player to a guild you lead. When they accept, they earn the Guild badge and you earn Friendly.",
     },
   ];
 }

@@ -100,7 +100,7 @@ export default function Guilds() {
           </div>
         ) : !guild.activeGuild && guild.section !== 'invitations' ? (
           <div className="sg-empty-state sg-no-guild-state">
-            <span className="sg-empty-mark">+</span><h2>Your group space is ready</h2><p>Create a group, or ask a friend's group leader to invite your Sornelo username.</p>
+            <span className="sg-empty-mark">+</span><h2>Your group space is ready</h2><p>Create a group, or ask a friend's group leader to invite your Davrilo username.</p>
             <button type="button" className="sg-primary-button" onClick={guild.openCreateForm} disabled={!guild.canCreateGuild}>Create a group</button>
           </div>
         ) : null}

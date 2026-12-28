@@ -61,8 +61,8 @@
 .sg-group-switcher-trigger.is-open { border-color: rgba(217,245,106,.46); background: linear-gradient(130deg, rgba(255,105,71,.13), #151b24 55%); box-shadow: 0 0 0 3px rgba(217,245,106,.055), 0 9px 22px rgba(0,0,0,.2); }
 .sg-group-switcher-current { grid-template-columns: 42px minmax(0,1fr); }
 .sg-group-switcher-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(217,245,106,.25); border-radius: 50%; color: var(--sg-lime); background: rgba(217,245,106,.07); }
-.sg-group-switcher-icon .sornelo-group-avatar-art { border-radius: inherit; }
-.sg-group-option-icon .sornelo-group-avatar-art { border-radius: inherit; }
+.sg-group-switcher-icon .davrilo-group-avatar-art { border-radius: inherit; }
+.sg-group-option-icon .davrilo-group-avatar-art { border-radius: inherit; }
 .sg-group-switcher-copy { min-width: 0; display: grid; gap: 2px; }
 .sg-group-switcher-label { color: var(--sg-lime); font-size: .58rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .sg-group-switcher-copy strong { overflow: hidden; font-size: .9rem; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }

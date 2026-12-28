@@ -1,4 +1,4 @@
-.sornelo-group-avatar-art {
+.davrilo-group-avatar-art {
   width: 100%;
   height: 100%;
   display: grid;
@@ -9,12 +9,12 @@
   background: radial-gradient(circle at 28% 18%, rgba(255,255,255,.18), transparent 42%), linear-gradient(145deg, #5c6cf5, #27306f);
 }
 
-.sornelo-group-avatar-art svg { width: 62%; height: 62%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.22)); }
-.sornelo-group-avatar-art.is-orbit { color: #e7e6ff; background: radial-gradient(circle at 30% 15%, #7784ff, transparent 52%), linear-gradient(145deg, #393f98, #1d2457); }
-.sornelo-group-avatar-art.is-ember { color: #fff0d5; background: radial-gradient(circle at 32% 15%, #ffad68, transparent 50%), linear-gradient(145deg, #c45136, #632633); }
-.sornelo-group-avatar-art.is-grove { color: #e8ffd4; background: radial-gradient(circle at 30% 15%, #9bda72, transparent 50%), linear-gradient(145deg, #438354, #19423c); }
-.sornelo-group-avatar-art.is-summit { color: #e1f4ff; background: radial-gradient(circle at 32% 15%, #83c5e8, transparent 50%), linear-gradient(145deg, #39759d, #1d3d61); }
-.sornelo-group-avatar-art.is-tide { color: #dcfff9; background: radial-gradient(circle at 30% 15%, #70d9c8, transparent 50%), linear-gradient(145deg, #278e8e, #17435e); }
+.davrilo-group-avatar-art svg { width: 62%; height: 62%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.22)); }
+.davrilo-group-avatar-art.is-orbit { color: #e7e6ff; background: radial-gradient(circle at 30% 15%, #7784ff, transparent 52%), linear-gradient(145deg, #393f98, #1d2457); }
+.davrilo-group-avatar-art.is-ember { color: #fff0d5; background: radial-gradient(circle at 32% 15%, #ffad68, transparent 50%), linear-gradient(145deg, #c45136, #632633); }
+.davrilo-group-avatar-art.is-grove { color: #e8ffd4; background: radial-gradient(circle at 30% 15%, #9bda72, transparent 50%), linear-gradient(145deg, #438354, #19423c); }
+.davrilo-group-avatar-art.is-summit { color: #e1f4ff; background: radial-gradient(circle at 32% 15%, #83c5e8, transparent 50%), linear-gradient(145deg, #39759d, #1d3d61); }
+.davrilo-group-avatar-art.is-tide { color: #dcfff9; background: radial-gradient(circle at 30% 15%, #70d9c8, transparent 50%), linear-gradient(145deg, #278e8e, #17435e); }
 
 .sg-group-avatar-picker-scrim {
   position: fixed;

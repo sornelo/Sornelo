@@ -80,10 +80,10 @@ export default function CompactTimePicker({ id, value, onChange }) {
   };
 
   return (
-    <div className="sornelo-compact-time-picker" ref={pickerRef}>
+    <div className="davrilo-compact-time-picker" ref={pickerRef}>
       <button
         ref={triggerRef}
-        className="sornelo-compact-time-trigger"
+        className="davrilo-compact-time-trigger"
         id={id}
         type="button"
         aria-label={value ? `Target time ${formatTime(value)}` : 'Choose target time'}
@@ -92,17 +92,17 @@ export default function CompactTimePicker({ id, value, onChange }) {
         aria-controls={`${id}-panel`}
         onClick={() => (isOpen ? finishPicking() : openPicker())}
       >
-        <span className="sornelo-compact-time-clock" aria-hidden="true">&#9716;</span>
+        <span className="davrilo-compact-time-clock" aria-hidden="true">&#9716;</span>
         <span>{value ? formatTime(value) : 'Choose a time'}</span>
-        <span className="sornelo-compact-time-chevron" aria-hidden="true" />
+        <span className="davrilo-compact-time-chevron" aria-hidden="true" />
       </button>
       {isOpen && (
-        <div className="sornelo-compact-time-panel" id={`${id}-panel`} role="dialog" aria-label="Choose target time">
-          <div className="sornelo-compact-time-panel-heading">
+        <div className="davrilo-compact-time-panel" id={`${id}-panel`} role="dialog" aria-label="Choose target time">
+          <div className="davrilo-compact-time-panel-heading">
             <strong>Target time</strong>
             {value && <button type="button" onClick={clearTime}>Clear</button>}
           </div>
-          <div className="sornelo-compact-time-inputs">
+          <div className="davrilo-compact-time-inputs">
             <label>
               <span>Hour</span>
               <input
@@ -129,7 +129,7 @@ export default function CompactTimePicker({ id, value, onChange }) {
                 onChange={(event) => updateTime({ ...parts, minute: event.target.value.replace(/\D/g, '').slice(0, 2) })}
               />
             </label>
-            <div className="sornelo-compact-time-period" role="group" aria-label="AM or PM">
+            <div className="davrilo-compact-time-period" role="group" aria-label="AM or PM">
               {['AM', 'PM'].map((period) => (
                 <button
                   key={period}
@@ -142,7 +142,7 @@ export default function CompactTimePicker({ id, value, onChange }) {
               ))}
             </div>
           </div>
-          <div className="sornelo-compact-time-actions">
+          <div className="davrilo-compact-time-actions">
             <span>{formatTime(toTimeValue(parts.hour, parts.minute, parts.period)) || 'Enter a valid time'}</span>
             <button type="button" onClick={finishPicking}>Done</button>
           </div>

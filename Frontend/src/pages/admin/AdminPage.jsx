@@ -45,26 +45,26 @@ function AdminSidebar({ view, onChange, adminEmail }) {
     { id: 'spam', label: 'Spam checks', glyph: '⌁' },
   ];
   return (
-    <aside className="sornelo-admin-sidebar">
-      <Link to="/dashboard" className="sornelo-admin-brand" aria-label="Sornelo dashboard">
-        <span className="sornelo-admin-brand-mark">S</span>
-        <span>SORNELO<small>ADMIN CONSOLE</small></span>
+    <aside className="davrilo-admin-sidebar">
+      <Link to="/dashboard" className="davrilo-admin-brand" aria-label="Davrilo dashboard">
+        <img className="davrilo-admin-brand-mark" src="/davrilo-mark.png" alt="" />
+        <span>DAVRILO<small>ADMIN CONSOLE</small></span>
       </Link>
-      <span className="sornelo-admin-nav-label">WORKSPACE</span>
-      <nav className="sornelo-admin-nav" aria-label="Admin sections">
+      <span className="davrilo-admin-nav-label">WORKSPACE</span>
+      <nav className="davrilo-admin-nav" aria-label="Admin sections">
         {items.map((item) => (
           <button key={item.id} type="button" className={view === item.id ? 'is-active' : ''} onClick={() => onChange(item.id)} aria-current={view === item.id ? 'page' : undefined}>
-            <AppSectionIcon name={item.id === 'overview' ? 'dashboard' : item.id} className="sornelo-admin-nav-glyph" />{item.label}
+            <AppSectionIcon name={item.id === 'overview' ? 'dashboard' : item.id} className="davrilo-admin-nav-glyph" />{item.label}
           </button>
         ))}
       </nav>
-      <div className="sornelo-admin-sidebar-bottom">
-        <div className="sornelo-admin-admin-card">
-          <span className="sornelo-admin-admin-avatar">{adminEmail?.slice(0, 1).toUpperCase() || 'A'}</span>
-          <span className="sornelo-admin-admin-copy"><strong>Administrator</strong><small>{adminEmail}</small></span>
-          <span className="sornelo-admin-online-dot" aria-label="Signed in" />
+      <div className="davrilo-admin-sidebar-bottom">
+        <div className="davrilo-admin-admin-card">
+          <span className="davrilo-admin-admin-avatar">{adminEmail?.slice(0, 1).toUpperCase() || 'A'}</span>
+          <span className="davrilo-admin-admin-copy"><strong>Administrator</strong><small>{adminEmail}</small></span>
+          <span className="davrilo-admin-online-dot" aria-label="Signed in" />
         </div>
-        <Link to="/dashboard" className="sornelo-admin-back-link">← Back to Sornelo</Link>
+        <Link to="/dashboard" className="davrilo-admin-back-link">← Back to Davrilo</Link>
       </div>
     </aside>
   );
@@ -72,8 +72,8 @@ function AdminSidebar({ view, onChange, adminEmail }) {
 
 function SectionHeading({ eyebrow, title, detail, action }) {
   return (
-    <div className="sornelo-admin-heading">
-      <div><span className="sornelo-admin-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{detail}</p></div>
+    <div className="davrilo-admin-heading">
+      <div><span className="davrilo-admin-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{detail}</p></div>
       {action}
     </div>
   );
@@ -122,19 +122,19 @@ function RetentionTrendChart({ cohorts }) {
   });
 
   return (
-    <section className="sornelo-admin-panel sornelo-admin-retention-chart-panel" aria-labelledby="retention-chart-title">
-      <div className="sornelo-admin-panel-heading">
-        <div><span className="sornelo-admin-panel-kicker">COHORT RETENTION</span><h2 id="retention-chart-title">Retention by first-login date</h2></div>
-        <span className="sornelo-admin-period-pill">Recent 90 days</span>
+    <section className="davrilo-admin-panel davrilo-admin-retention-chart-panel" aria-labelledby="retention-chart-title">
+      <div className="davrilo-admin-panel-heading">
+        <div><span className="davrilo-admin-panel-kicker">COHORT RETENTION</span><h2 id="retention-chart-title">Retention by first-login date</h2></div>
+        <span className="davrilo-admin-period-pill">Recent 90 days</span>
       </div>
       {!cohorts.length ? (
-        <p className="sornelo-admin-empty-inline">Retention trends will appear as tracked cohorts become eligible.</p>
+        <p className="davrilo-admin-empty-inline">Retention trends will appear as tracked cohorts become eligible.</p>
       ) : (
         <>
-          <div className="sornelo-admin-retention-legend" aria-hidden="true">
+          <div className="davrilo-admin-retention-legend" aria-hidden="true">
             {series.map((item) => <span key={item.key}><i style={{ backgroundColor: item.color }} />{item.label}</span>)}
           </div>
-          <svg className="sornelo-admin-retention-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Retention percentage by first-login cohort for the recent 90 days. ${cohorts.map((cohort) => `${cohort.date}: Day 1 ${cohort.day1.percentage ?? 'not eligible'} percent, Day 2 ${cohort.day2.percentage ?? 'not eligible'} percent, Day 7 ${cohort.day7.percentage ?? 'not eligible'} percent, Day 30 ${cohort.day30.percentage ?? 'not eligible'} percent`).join('. ')}`}>
+          <svg className="davrilo-admin-retention-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Retention percentage by first-login cohort for the recent 90 days. ${cohorts.map((cohort) => `${cohort.date}: Day 1 ${cohort.day1.percentage ?? 'not eligible'} percent, Day 2 ${cohort.day2.percentage ?? 'not eligible'} percent, Day 7 ${cohort.day7.percentage ?? 'not eligible'} percent, Day 30 ${cohort.day30.percentage ?? 'not eligible'} percent`).join('. ')}`}>
             {[0, 25, 50, 75, 100].map((value) => {
               const y = top + ((100 - value) / 100) * plotHeight;
               return <g key={value}><line x1={left} y1={y} x2={width - right} y2={y} /><text x={left - 8} y={y + 3} textAnchor="end">{value}%</text></g>;
@@ -142,7 +142,7 @@ function RetentionTrendChart({ cohorts }) {
             {series.map((item) => <g key={item.key}><path d={pathForSeries(item.key)} stroke={item.color} />{pointsForSeries(item.key).map((point) => <circle key={point.date} cx={point.x} cy={point.y} r="2.4" fill={item.color}><title>{`${item.label} ${point.percentage}% for ${point.date}`}</title></circle>)}</g>)}
             {cohorts.length > 0 && <><text x={left} y={height - 5}>{formatDate(cohorts[0].date)}</text><text x={width - right} y={height - 5} textAnchor="end">{formatDate(cohorts.at(-1).date)}</text></>}
           </svg>
-          <p className="sornelo-admin-chart-note">Each point uses users who have reached that exact UTC calendar day after their first successful login.</p>
+          <p className="davrilo-admin-chart-note">Each point uses users who have reached that exact UTC calendar day after their first successful login.</p>
         </>
       )}
     </section>
@@ -165,46 +165,46 @@ function Overview({ data, onOpenUsers, loading }) {
   ];
   return (
     <>
-      <SectionHeading eyebrow="MONITORING / OVERVIEW" title="Your community, at a glance." detail="A live pulse check on the people building better habits with Sornelo." />
-      <div className="sornelo-admin-metrics">
+      <SectionHeading eyebrow="MONITORING / OVERVIEW" title="Your community, at a glance." detail="A live pulse check on the people building better habits with Davrilo." />
+      <div className="davrilo-admin-metrics">
         {stats.map((stat) => (
-          <article key={stat.key} className={`sornelo-admin-metric is-${stat.tone}`}>
-            <div className="sornelo-admin-metric-top"><span>{stat.title}</span><span className="sornelo-admin-metric-icon"><MetricIcon kind={stat.icon} /></span></div>
+          <article key={stat.key} className={`davrilo-admin-metric is-${stat.tone}`}>
+            <div className="davrilo-admin-metric-top"><span>{stat.title}</span><span className="davrilo-admin-metric-icon"><MetricIcon kind={stat.icon} /></span></div>
             <strong>{loading && !data ? '—' : numberFormat.format(metrics[stat.key] || 0)}</strong>
             <small>{stat.key === 'newSignups7d' ? 'in the last 7 days' : stat.hint}</small>
           </article>
         ))}
       </div>
-      <section className="sornelo-admin-product-usage" aria-labelledby="product-usage-title">
-        <div className="sornelo-admin-retention-heading">
-          <div><span className="sornelo-admin-panel-kicker">MEANINGFUL USE</span><h2 id="product-usage-title">What players do in Sornelo</h2></div>
+      <section className="davrilo-admin-product-usage" aria-labelledby="product-usage-title">
+        <div className="davrilo-admin-retention-heading">
+          <div><span className="davrilo-admin-panel-kicker">MEANINGFUL USE</span><h2 id="product-usage-title">What players do in Davrilo</h2></div>
           <span>Test accounts excluded</span>
         </div>
-        <div className="sornelo-admin-usage-grid">
+        <div className="davrilo-admin-usage-grid">
           {[
             ['accountsCreatedHabits', 'Added a habit', 'Verified accounts, all time'],
             ['accountsCompletedHabits', 'Checked in on a habit', 'Verified accounts, all time'],
             ['accountsJoinedGroups', 'Joined a group', 'Verified accounts, all time'],
             ['accountsSentInvites', 'Invited someone', 'Verified accounts, all time'],
           ].map(([key, title, hint]) => (
-            <article className="sornelo-admin-usage-card" key={key}>
+            <article className="davrilo-admin-usage-card" key={key}>
               <strong>{loading && !data ? '—' : numberFormat.format(productUsage[key] || 0)}</strong>
               <span>{title}</span>
               <small>{hint}</small>
             </article>
           ))}
         </div>
-        <p className="sornelo-admin-usage-weekly">
+        <p className="davrilo-admin-usage-weekly">
           Past 7 days: <strong>{numberFormat.format(productUsage.personalCheckins7d || 0)}</strong> personal check-ins and <strong>{numberFormat.format(productUsage.groupCheckins7d || 0)}</strong> group habit check-ins.
         </p>
       </section>
-      <section className="sornelo-admin-retention-section" aria-labelledby="retention-metrics-title">
-        <div className="sornelo-admin-retention-heading"><div><span className="sornelo-admin-panel-kicker">RETURNING USERS</span><h2 id="retention-metrics-title">Retention by cohort day</h2></div><span>{numberFormat.format(retention.returningUsers || 0)} users returned on a later day</span></div>
-        <div className="sornelo-admin-retention-metrics">
+      <section className="davrilo-admin-retention-section" aria-labelledby="retention-metrics-title">
+        <div className="davrilo-admin-retention-heading"><div><span className="davrilo-admin-panel-kicker">RETURNING USERS</span><h2 id="retention-metrics-title">Retention by cohort day</h2></div><span>{numberFormat.format(retention.returningUsers || 0)} users returned on a later day</span></div>
+        <div className="davrilo-admin-retention-metrics">
           {[1, 2, 7, 30].map((day) => {
             const metric = retention.days?.[`day${day}`] || { eligibleUsers: 0, returningUsers: 0, percentage: null };
             return (
-              <article className="sornelo-admin-retention-metric" key={day}>
+              <article className="davrilo-admin-retention-metric" key={day}>
                 <span>Day {day}</span>
                 <strong>{metric.percentage === null ? '—' : `${metric.percentage.toFixed(1)}%`}</strong>
                 <small>{numberFormat.format(metric.returningUsers)} returned of {numberFormat.format(metric.eligibleUsers)} eligible</small>
@@ -213,26 +213,26 @@ function Overview({ data, onOpenUsers, loading }) {
           })}
         </div>
       </section>
-      <div className="sornelo-admin-overview-grid">
-        <section className="sornelo-admin-panel sornelo-admin-chart-panel" aria-labelledby="signup-chart-title">
-          <div className="sornelo-admin-panel-heading"><div><span className="sornelo-admin-panel-kicker">GROWTH</span><h2 id="signup-chart-title">Signup activity</h2></div><span className="sornelo-admin-period-pill">Last 14 days</span></div>
-          <div className="sornelo-admin-chart-summary"><strong>{numberFormat.format(chart.reduce((sum, day) => sum + day.count, 0))}</strong><span>new accounts</span><span className="sornelo-admin-chart-legend"><i /> Signups</span></div>
-          <div className="sornelo-admin-chart" role="img" aria-label={`Daily signups over the past 14 days. ${chart.map((day) => `${formatDate(day.date, { weekday: 'short' })}: ${day.count}`).join(', ')}`}>
-            {chart.map((day, index) => <div key={day.date} className="sornelo-admin-chart-column"><span className="sornelo-admin-chart-value">{day.count || ''}</span><div className="sornelo-admin-chart-track"><span style={{ height: `${Math.max(day.count > 0 ? 7 : 2, (day.count / maxCount) * 100)}%` }} /></div><small>{index % 2 === 0 || index === chart.length - 1 ? formatDate(day.date, { weekday: 'short' }) : ''}</small></div>)}
+      <div className="davrilo-admin-overview-grid">
+        <section className="davrilo-admin-panel davrilo-admin-chart-panel" aria-labelledby="signup-chart-title">
+          <div className="davrilo-admin-panel-heading"><div><span className="davrilo-admin-panel-kicker">GROWTH</span><h2 id="signup-chart-title">Signup activity</h2></div><span className="davrilo-admin-period-pill">Last 14 days</span></div>
+          <div className="davrilo-admin-chart-summary"><strong>{numberFormat.format(chart.reduce((sum, day) => sum + day.count, 0))}</strong><span>new accounts</span><span className="davrilo-admin-chart-legend"><i /> Signups</span></div>
+          <div className="davrilo-admin-chart" role="img" aria-label={`Daily signups over the past 14 days. ${chart.map((day) => `${formatDate(day.date, { weekday: 'short' })}: ${day.count}`).join(', ')}`}>
+            {chart.map((day, index) => <div key={day.date} className="davrilo-admin-chart-column"><span className="davrilo-admin-chart-value">{day.count || ''}</span><div className="davrilo-admin-chart-track"><span style={{ height: `${Math.max(day.count > 0 ? 7 : 2, (day.count / maxCount) * 100)}%` }} /></div><small>{index % 2 === 0 || index === chart.length - 1 ? formatDate(day.date, { weekday: 'short' }) : ''}</small></div>)}
           </div>
         </section>
-        <section className="sornelo-admin-panel sornelo-admin-signups-panel" aria-labelledby="recent-signups-title">
-          <div className="sornelo-admin-panel-heading"><div><span className="sornelo-admin-panel-kicker">JUST JOINED</span><h2 id="recent-signups-title">Recent signups</h2></div><button type="button" className="sornelo-admin-text-button" onClick={onOpenUsers}>View all <span aria-hidden="true">↗</span></button></div>
-          <div className="sornelo-admin-recent-list">
-            {!recent.length && <p className="sornelo-admin-empty-inline">New members will show up here.</p>}
-            {recent.map((user, index) => <div className="sornelo-admin-recent-row" key={user.id}><span className={`sornelo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><span className="sornelo-admin-recent-copy"><strong>{user.username}</strong><small>{user.email}</small></span><span className={`sornelo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}>{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Pending'}</span></div>)}
+        <section className="davrilo-admin-panel davrilo-admin-signups-panel" aria-labelledby="recent-signups-title">
+          <div className="davrilo-admin-panel-heading"><div><span className="davrilo-admin-panel-kicker">JUST JOINED</span><h2 id="recent-signups-title">Recent signups</h2></div><button type="button" className="davrilo-admin-text-button" onClick={onOpenUsers}>View all <span aria-hidden="true">↗</span></button></div>
+          <div className="davrilo-admin-recent-list">
+            {!recent.length && <p className="davrilo-admin-empty-inline">New members will show up here.</p>}
+            {recent.map((user, index) => <div className="davrilo-admin-recent-row" key={user.id}><span className={`davrilo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><span className="davrilo-admin-recent-copy"><strong>{user.username}</strong><small>{user.email}</small></span><span className={`davrilo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}>{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Pending'}</span></div>)}
           </div>
         </section>
       </div>
       <RetentionTrendChart cohorts={retentionCohorts} />
-      <div className="sornelo-admin-overview-foot">
-        <article><span className="sornelo-admin-foot-icon is-yellow">◌</span><span><small>WAITING ON EMAIL</small><strong>{numberFormat.format(metrics.pendingVerifications || 0)} pending verifications</strong></span><button type="button" onClick={onOpenUsers}>Review users <span aria-hidden="true">→</span></button></article>
-        <article><span className="sornelo-admin-foot-icon is-red">!</span><span><small>ACCOUNT SAFETY</small><strong>{numberFormat.format(metrics.suspendedUsers || 0)} suspended accounts</strong></span><button type="button" onClick={onOpenUsers}>Manage accounts <span aria-hidden="true">→</span></button></article>
+      <div className="davrilo-admin-overview-foot">
+        <article><span className="davrilo-admin-foot-icon is-yellow">◌</span><span><small>WAITING ON EMAIL</small><strong>{numberFormat.format(metrics.pendingVerifications || 0)} pending verifications</strong></span><button type="button" onClick={onOpenUsers}>Review users <span aria-hidden="true">→</span></button></article>
+        <article><span className="davrilo-admin-foot-icon is-red">!</span><span><small>ACCOUNT SAFETY</small><strong>{numberFormat.format(metrics.suspendedUsers || 0)} suspended accounts</strong></span><button type="button" onClick={onOpenUsers}>Manage accounts <span aria-hidden="true">→</span></button></article>
       </div>
     </>
   );
@@ -242,24 +242,24 @@ function UsersView({ data, loading, query, setQuery, status, setStatus, page, se
   const filterOptions = [['all', 'All accounts'], ['active', 'Verified'], ['unverified', 'Pending verification'], ['suspended', 'Suspended']];
   return (
     <>
-      <SectionHeading eyebrow="PEOPLE / DIRECTORY" title="All users" detail={`${numberFormat.format(data?.total || 0)} accounts in your Sornelo community.`} />
-      <section className="sornelo-admin-panel sornelo-admin-users-panel">
-        <div className="sornelo-admin-user-toolbar"><label className="sornelo-admin-search"><span aria-hidden="true">⌕</span><input id="sornelo-admin-user-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder="Search name or email" aria-label="Search users by name or email" /><kbd>⌘ K</kbd></label><label className="sornelo-admin-filter"><span className="sornelo-admin-sr-only">Filter accounts</span><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>{filterOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></label></div>
-        <div className="sornelo-admin-table-wrap"><table className="sornelo-admin-table"><thead><tr><th>USER</th><th>ACCOUNT STATUS</th><th>JOINED</th><th>LAST ACTIVE</th><th>FOCUS</th><th><span className="sornelo-admin-sr-only">Actions</span></th></tr></thead><tbody>
-          {!loading && !data?.users?.length && <tr><td className="sornelo-admin-no-results" colSpan="6">No users match this search.</td></tr>}
+      <SectionHeading eyebrow="PEOPLE / DIRECTORY" title="All users" detail={`${numberFormat.format(data?.total || 0)} accounts in your Davrilo community.`} />
+      <section className="davrilo-admin-panel davrilo-admin-users-panel">
+        <div className="davrilo-admin-user-toolbar"><label className="davrilo-admin-search"><span aria-hidden="true">⌕</span><input id="davrilo-admin-user-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder="Search name or email" aria-label="Search users by name or email" /><kbd>⌘ K</kbd></label><label className="davrilo-admin-filter"><span className="davrilo-admin-sr-only">Filter accounts</span><select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>{filterOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></label></div>
+        <div className="davrilo-admin-table-wrap"><table className="davrilo-admin-table"><thead><tr><th>USER</th><th>ACCOUNT STATUS</th><th>JOINED</th><th>LAST ACTIVE</th><th>FOCUS</th><th><span className="davrilo-admin-sr-only">Actions</span></th></tr></thead><tbody>
+          {!loading && !data?.users?.length && <tr><td className="davrilo-admin-no-results" colSpan="6">No users match this search.</td></tr>}
           {data?.users?.map((user, index) => (
             <tr key={user.id}>
-              <td><div className="sornelo-admin-table-user"><span className={`sornelo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><span><strong>{user.username}</strong><small>{user.email}{user.isTest && <em className="sornelo-admin-test-badge">Test account</em>}</small></span></div></td>
-              <td><span className={`sornelo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}><i />{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Pending'}</span></td>
+              <td><div className="davrilo-admin-table-user"><span className={`davrilo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><span><strong>{user.username}</strong><small>{user.email}{user.isTest && <em className="davrilo-admin-test-badge">Test account</em>}</small></span></div></td>
+              <td><span className={`davrilo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}><i />{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Pending'}</span></td>
               <td>{formatDate(user.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}</td>
               <td>{formatRelative(user.lastActiveAt)}</td>
-              <td><span className="sornelo-admin-focus">{user.primaryFocus || '—'}</span></td>
-              <td><div className="sornelo-admin-row-actions"><button type="button" className={`sornelo-admin-row-action ${user.isTest ? 'is-restore' : 'is-test'}`} onClick={() => onTestStatusChange(user)}>{user.isTest ? 'Include in analytics' : 'Mark test'}</button><button type="button" className={`sornelo-admin-row-action ${user.accountStatus === 'suspended' ? 'is-restore' : 'is-suspend'}`} onClick={() => onStatusChange(user)}>{user.accountStatus === 'suspended' ? 'Restore' : 'Suspend'}</button></div></td>
+              <td><span className="davrilo-admin-focus">{user.primaryFocus || '—'}</span></td>
+              <td><div className="davrilo-admin-row-actions"><button type="button" className={`davrilo-admin-row-action ${user.isTest ? 'is-restore' : 'is-test'}`} onClick={() => onTestStatusChange(user)}>{user.isTest ? 'Include in analytics' : 'Mark test'}</button><button type="button" className={`davrilo-admin-row-action ${user.accountStatus === 'suspended' ? 'is-restore' : 'is-suspend'}`} onClick={() => onStatusChange(user)}>{user.accountStatus === 'suspended' ? 'Restore' : 'Suspend'}</button></div></td>
             </tr>
           ))}
-          {loading && <tr><td className="sornelo-admin-no-results" colSpan="6">Loading accounts…</td></tr>}
+          {loading && <tr><td className="davrilo-admin-no-results" colSpan="6">Loading accounts…</td></tr>}
         </tbody></table></div>
-        <div className="sornelo-admin-pagination"><span>Showing {data?.users?.length ? (page - 1) * (data?.pageSize || 12) + 1 : 0}–{Math.min(page * (data?.pageSize || 12), data?.total || 0)} of {numberFormat.format(data?.total || 0)}</span><div><button type="button" disabled={page <= 1 || loading} onClick={() => setPage((value) => value - 1)}>← Previous</button><span>Page {page} of {data?.totalPages || 1}</span><button type="button" disabled={page >= (data?.totalPages || 1) || loading} onClick={() => setPage((value) => value + 1)}>Next →</button></div></div>
+        <div className="davrilo-admin-pagination"><span>Showing {data?.users?.length ? (page - 1) * (data?.pageSize || 12) + 1 : 0}–{Math.min(page * (data?.pageSize || 12), data?.total || 0)} of {numberFormat.format(data?.total || 0)}</span><div><button type="button" disabled={page <= 1 || loading} onClick={() => setPage((value) => value - 1)}>← Previous</button><span>Page {page} of {data?.totalPages || 1}</span><button type="button" disabled={page >= (data?.totalPages || 1) || loading} onClick={() => setPage((value) => value + 1)}>Next →</button></div></div>
       </section>
     </>
   );
@@ -269,13 +269,13 @@ function SpamView({ data, loading, onReview, onStatusChange }) {
   const candidates = data?.candidates || [];
   return (
     <>
-      <SectionHeading eyebrow="TRUST & SAFETY / REVIEW" title="Spam checks" detail="Review accounts that matched one or more signup risk signals." action={<span className="sornelo-admin-review-count"><i /> {numberFormat.format(data?.total || 0)} to review</span>} />
-      <div className="sornelo-admin-review-note"><span aria-hidden="true">✳</span><p><strong>Use these as clues, not a verdict.</strong> A flag is only a signal from signup data. Check the details before suspending an account.</p></div>
-      <section className="sornelo-admin-spam-list" aria-label="Flagged accounts">
-        {loading && <div className="sornelo-admin-empty-state"><span className="sornelo-admin-empty-symbol">⌁</span><strong>Checking accounts…</strong></div>}
-        {!loading && !candidates.length && <div className="sornelo-admin-empty-state"><span className="sornelo-admin-empty-symbol is-good">✓</span><strong>All caught up</strong><p>There are no accounts waiting for spam review right now.</p></div>}
-        {!loading && candidates.map((user, index) => <article className="sornelo-admin-spam-card" key={user.id}><span className={`sornelo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><div className="sornelo-admin-spam-main"><div className="sornelo-admin-spam-user"><div><h2>{user.username}</h2><span>{user.email}</span></div><span className={`sornelo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}><i />{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Unverified'}</span></div><div className="sornelo-admin-reasons">{user.reasons.map((reason) => <span key={reason}><i />{reason}</span>)}</div><div className="sornelo-admin-spam-meta"><span>Joined {formatDate(user.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}</span><span>Last active {formatRelative(user.lastActiveAt)}</span><span>Focus: {user.primaryFocus || '—'}</span></div></div><div className="sornelo-admin-spam-actions"><button type="button" className="sornelo-admin-review-button" onClick={() => onReview(user)}>Mark reviewed</button><button type="button" className={`sornelo-admin-row-action ${user.accountStatus === 'suspended' ? 'is-restore' : 'is-suspend'}`} onClick={() => onStatusChange(user)}>{user.accountStatus === 'suspended' ? 'Restore' : 'Suspend account'}</button></div></article>)}
-        {data?.truncated && <p className="sornelo-admin-truncated">Showing the first 100 matches. Mark reviewed accounts to see additional matches.</p>}
+      <SectionHeading eyebrow="TRUST & SAFETY / REVIEW" title="Spam checks" detail="Review accounts that matched one or more signup risk signals." action={<span className="davrilo-admin-review-count"><i /> {numberFormat.format(data?.total || 0)} to review</span>} />
+      <div className="davrilo-admin-review-note"><span aria-hidden="true">✳</span><p><strong>Use these as clues, not a verdict.</strong> A flag is only a signal from signup data. Check the details before suspending an account.</p></div>
+      <section className="davrilo-admin-spam-list" aria-label="Flagged accounts">
+        {loading && <div className="davrilo-admin-empty-state"><span className="davrilo-admin-empty-symbol">⌁</span><strong>Checking accounts…</strong></div>}
+        {!loading && !candidates.length && <div className="davrilo-admin-empty-state"><span className="davrilo-admin-empty-symbol is-good">✓</span><strong>All caught up</strong><p>There are no accounts waiting for spam review right now.</p></div>}
+        {!loading && candidates.map((user, index) => <article className="davrilo-admin-spam-card" key={user.id}><span className={`davrilo-admin-user-avatar tone-${index % 4}`}>{user.username.slice(0, 1).toUpperCase()}</span><div className="davrilo-admin-spam-main"><div className="davrilo-admin-spam-user"><div><h2>{user.username}</h2><span>{user.email}</span></div><span className={`davrilo-admin-status ${user.accountStatus === 'suspended' ? 'is-suspended' : user.emailVerifiedAt ? 'is-verified' : 'is-pending'}`}><i />{user.accountStatus === 'suspended' ? 'Suspended' : user.emailVerifiedAt ? 'Verified' : 'Unverified'}</span></div><div className="davrilo-admin-reasons">{user.reasons.map((reason) => <span key={reason}><i />{reason}</span>)}</div><div className="davrilo-admin-spam-meta"><span>Joined {formatDate(user.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}</span><span>Last active {formatRelative(user.lastActiveAt)}</span><span>Focus: {user.primaryFocus || '—'}</span></div></div><div className="davrilo-admin-spam-actions"><button type="button" className="davrilo-admin-review-button" onClick={() => onReview(user)}>Mark reviewed</button><button type="button" className={`davrilo-admin-row-action ${user.accountStatus === 'suspended' ? 'is-restore' : 'is-suspend'}`} onClick={() => onStatusChange(user)}>{user.accountStatus === 'suspended' ? 'Restore' : 'Suspend account'}</button></div></article>)}
+        {data?.truncated && <p className="davrilo-admin-truncated">Showing the first 100 matches. Mark reviewed accounts to see additional matches.</p>}
       </section>
     </>
   );
@@ -295,7 +295,7 @@ export default function AdminPage() {
   const [error, setError] = useState('');
   const [theme, setTheme] = useState(() => {
     try {
-      return window.localStorage.getItem('sornelo-admin-theme') === 'light' ? 'light' : 'dark';
+      return window.localStorage.getItem('davrilo-admin-theme') === 'light' ? 'light' : 'dark';
     } catch {
       return 'dark';
     }
@@ -305,7 +305,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('sornelo-admin-theme', theme);
+      window.localStorage.setItem('davrilo-admin-theme', theme);
     } catch {
       // The selected theme still works for this visit when storage is unavailable.
     }
@@ -364,7 +364,7 @@ export default function AdminPage() {
     const handleShortcut = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && view === 'users') {
         event.preventDefault();
-        document.getElementById('sornelo-admin-user-search')?.focus();
+        document.getElementById('davrilo-admin-user-search')?.focus();
       }
     };
     window.addEventListener('keydown', handleShortcut);
@@ -420,15 +420,15 @@ export default function AdminPage() {
   const identity = useMemo(() => player?.email || 'Admin account', [player?.email]);
 
   return (
-    <div className="sornelo-admin-shell" data-theme={theme}>
+    <div className="davrilo-admin-shell" data-theme={theme}>
       <AdminSidebar view={view} onChange={handleViewChange} adminEmail={identity} />
-      <main className="sornelo-admin-main">
-        <header className="sornelo-admin-topbar">
-          <div className="sornelo-admin-breadcrumb"><span>Workspace</span><b>/</b><strong>{view === 'overview' ? 'Overview' : view === 'users' ? 'All users' : 'Spam checks'}</strong></div>
-          <div className="sornelo-admin-top-actions">
+      <main className="davrilo-admin-main">
+        <header className="davrilo-admin-topbar">
+          <div className="davrilo-admin-breadcrumb"><span>Workspace</span><b>/</b><strong>{view === 'overview' ? 'Overview' : view === 'users' ? 'All users' : 'Spam checks'}</strong></div>
+          <div className="davrilo-admin-top-actions">
             <button
               type="button"
-              className="sornelo-admin-theme-toggle"
+              className="davrilo-admin-theme-toggle"
               onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -440,17 +440,17 @@ export default function AdminPage() {
               </svg>
               <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
-            <span className="sornelo-admin-live"><i /> Connected</span>
-            <LogoutButton className="sornelo-admin-logout" />
+            <span className="davrilo-admin-live"><i /> Connected</span>
+            <LogoutButton className="davrilo-admin-logout" />
           </div>
         </header>
-        <div className="sornelo-admin-content">
-          {message && <p className="sornelo-admin-alert is-success" role="status"><span>✓</span>{message}<button type="button" onClick={() => setMessage('')} aria-label="Dismiss message">×</button></p>}
-          {error && <p className="sornelo-admin-alert is-error" role="alert"><span>!</span>{error}<button type="button" onClick={() => setError('')} aria-label="Dismiss error">×</button></p>}
+        <div className="davrilo-admin-content">
+          {message && <p className="davrilo-admin-alert is-success" role="status"><span>✓</span>{message}<button type="button" onClick={() => setMessage('')} aria-label="Dismiss message">×</button></p>}
+          {error && <p className="davrilo-admin-alert is-error" role="alert"><span>!</span>{error}<button type="button" onClick={() => setError('')} aria-label="Dismiss error">×</button></p>}
           {view === 'overview' && <Overview data={overview} loading={loading} onOpenUsers={() => handleViewChange('users')} />}
           {view === 'users' && <UsersView data={usersData} loading={loading} query={query} setQuery={setQuery} status={status} setStatus={setStatus} page={page} setPage={setPage} onStatusChange={handleStatusChange} onTestStatusChange={handleTestStatusChange} />}
           {view === 'spam' && <SpamView data={spamData} loading={loading} onReview={handleReview} onStatusChange={handleStatusChange} />}
-          <footer className="sornelo-admin-footer"><span>◈ SORNELO ADMIN</span><span>Activity metrics count signed-in app use. All timestamps use UTC.</span></footer>
+          <footer className="davrilo-admin-footer"><span>◈ DAVRILO ADMIN</span><span>Activity metrics count signed-in app use. All timestamps use UTC.</span></footer>
         </div>
       </main>
     </div>

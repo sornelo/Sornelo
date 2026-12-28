@@ -20,7 +20,7 @@ const MARKS = {
 export default function GroupAvatar({ variant = 'orbit', className = '' }) {
   const selected = GROUP_AVATAR_OPTIONS.some((option) => option.id === variant) ? variant : 'orbit';
   return (
-    <span className={`sornelo-group-avatar-art is-${selected} ${className}`.trim()} aria-hidden="true">
+    <span className={`davrilo-group-avatar-art is-${selected} ${className}`.trim()} aria-hidden="true">
       <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {MARKS[selected]}
       </svg>

@@ -2,7 +2,7 @@ const crypto = require("node:crypto");
 const db = require("../config/database");
 const { recordAuthenticatedActivity } = require("../modules/auth/activity-tracking");
 
-const COOKIE_NAME = "sornelo_session";
+const COOKIE_NAME = "davrilo_session";
 
 function readCookie(req, cookieName) {
   const cookieHeader = req.headers.cookie;

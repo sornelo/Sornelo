@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./stylesheet/LoginPage.css";
-import SorneLoText from "../../../shared/brand/SorneLoText";
+import DavriloWordmark from "../../../shared/brand/DavriloWordmark";
 import AuthShowcase from "../components/AuthShowcase";
 
 export default function LoginPage() {
@@ -126,10 +126,10 @@ export default function LoginPage() {
     <div className="laag-auth-page">
       <header className="laag-auth-header">
         <div className="laag-auth-container laag-auth-header-inner">
-          <Link to="/" className="laag-auth-brand" aria-label="Sornelo landing page">
-            <img className="laag-auth-brand-mark" src="/logo.png" alt="" />
+          <Link to="/" className="laag-auth-brand" aria-label="Davrilo landing page">
+            <img className="laag-auth-brand-mark" src="/davrilo-mark.png" alt="" />
             <span className="laag-auth-brand-wordmark" aria-hidden="true">
-              <SorneLoText />
+              <DavriloWordmark />
             </span>
           </Link>
           <Link to="/" className="laag-auth-back">Back to landing</Link>

@@ -2,8 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 process.env.NODE_ENV ||= "test";
 process.env.DATABASE_HOST ||= "127.0.0.1";
-process.env.DATABASE_USER ||= "sornelo_test";
-process.env.DATABASE_NAME ||= "sornelo_test";
+process.env.DATABASE_USER ||= "davrilo_test";
+process.env.DATABASE_NAME ||= "davrilo_test";
 const { claimLoginRewards } = require("../src/modules/progress/login-rewards.service");
 
 test("login XP claims are one-time and include streak bonus details", async () => {

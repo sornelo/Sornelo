@@ -4,7 +4,7 @@ const db = require("./config/database");
 const { port } = require("./config/environment");
 
 const server = app.listen(port, () => {
-  console.info(`Sornelo API listening on port ${port}`);
+  console.info(`Davrilo API listening on port ${port}`);
 });
 
 let shuttingDown = false;

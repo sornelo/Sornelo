@@ -55,8 +55,8 @@ export default function ProtectedRoute() {
         };
       });
     };
-    window.addEventListener('sornelo:login-reward-claimed', handleLoginRewardClaimed);
-    return () => window.removeEventListener('sornelo:login-reward-claimed', handleLoginRewardClaimed);
+    window.addEventListener('davrilo:login-reward-claimed', handleLoginRewardClaimed);
+    return () => window.removeEventListener('davrilo:login-reward-claimed', handleLoginRewardClaimed);
   }, []);
 
   const retry = () => {
@@ -83,7 +83,7 @@ export default function ProtectedRoute() {
   }
 
   return (
-    <div className="sornelo-protected-shell">
+    <div className="davrilo-protected-shell">
 
       <GuildInvitationProvider>
         <Outlet context={state.player} />

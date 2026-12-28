@@ -28,7 +28,7 @@ export default function AuthShowcase({ variant }) {
   const content = COPY[variant] ?? COPY.login;
 
   return (
-    <aside className={`auth-showcase auth-showcase--${variant}`} aria-label="About Sornelo">
+    <aside className={`auth-showcase auth-showcase--${variant}`} aria-label="About Davrilo">
       <div className="auth-showcase-orbit auth-showcase-orbit--one" aria-hidden="true" />
       <div className="auth-showcase-orbit auth-showcase-orbit--two" aria-hidden="true" />
 

@@ -22,27 +22,27 @@ export default function ConfirmActionDialog({
 
   return (
     <div
-      className="sornelo-confirm-overlay"
+      className="davrilo-confirm-overlay"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !isPending) onCancel();
       }}
     >
       <section
-        className="sornelo-confirm-dialog"
+        className="davrilo-confirm-dialog"
         role="alertdialog"
         aria-modal="true"
-        aria-labelledby="sornelo-confirm-title"
-        aria-describedby="sornelo-confirm-message"
+        aria-labelledby="davrilo-confirm-title"
+        aria-describedby="davrilo-confirm-message"
       >
-        {eyebrow && <span className="sornelo-confirm-eyebrow">{eyebrow}</span>}
-        <h2 id="sornelo-confirm-title">{title}</h2>
-        <p id="sornelo-confirm-message">{message}</p>
-        {errorMessage && <p className="sornelo-confirm-error" role="alert">{errorMessage}</p>}
-        <div className="sornelo-confirm-actions">
-          <button type="button" className="sornelo-confirm-cancel" onClick={onCancel} disabled={isPending} autoFocus>
+        {eyebrow && <span className="davrilo-confirm-eyebrow">{eyebrow}</span>}
+        <h2 id="davrilo-confirm-title">{title}</h2>
+        <p id="davrilo-confirm-message">{message}</p>
+        {errorMessage && <p className="davrilo-confirm-error" role="alert">{errorMessage}</p>}
+        <div className="davrilo-confirm-actions">
+          <button type="button" className="davrilo-confirm-cancel" onClick={onCancel} disabled={isPending} autoFocus>
             {cancelText}
           </button>
-          <button type="button" className="sornelo-confirm-submit" onClick={onConfirm} disabled={isPending}>
+          <button type="button" className="davrilo-confirm-submit" onClick={onConfirm} disabled={isPending}>
             {isPending ? 'Please wait...' : confirmText}
           </button>
         </div>

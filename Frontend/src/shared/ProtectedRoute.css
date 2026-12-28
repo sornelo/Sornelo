@@ -1,12 +1,12 @@
-.sornelo-protected-shell {
+.davrilo-protected-shell {
   min-height: 100vh;
   color: #f5f3ec;
   background: #090b10;
   font-family: "DM Sans", system-ui, sans-serif;
 }
 
-.sornelo-streak-unclaimed-dot,
-.sornelo-as-unclaimed-dot {
+.davrilo-streak-unclaimed-dot,
+.davrilo-as-unclaimed-dot {
   display: inline-block;
   width: 9px;
   height: 9px;

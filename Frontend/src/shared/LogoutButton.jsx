@@ -30,17 +30,17 @@ export default function LogoutButton({ className = '' }) {
   };
 
   return (
-    <span className="sornelo-logout-control">
+    <span className="davrilo-logout-control">
       <button
         type="button"
-        className={`sornelo-logout-button${className ? ` ${className}` : ''}`}
+        className={`davrilo-logout-button${className ? ` ${className}` : ''}`}
         onClick={handleLogout}
         disabled={isLoggingOut}
         aria-label={isLoggingOut ? 'Logging out' : 'Log out'}
       >
         {isLoggingOut ? 'Logging out' : 'Log out'}
       </button>
-      {errorMessage && <span className="sornelo-logout-error" role="alert">{errorMessage}</span>}
+      {errorMessage && <span className="davrilo-logout-error" role="alert">{errorMessage}</span>}
     </span>
   );
 }

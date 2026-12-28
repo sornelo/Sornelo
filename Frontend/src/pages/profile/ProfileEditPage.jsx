@@ -162,7 +162,7 @@ export default function ProfileEditPage() {
   const deleteAccount = async (event) => {
     event.preventDefault();
     if (isDeletingAccount || deletionConfirmation !== 'DELETE') return;
-    if (!window.confirm('Permanently delete your Sornelo account and associated data? This cannot be undone.')) return;
+    if (!window.confirm('Permanently delete your Davrilo account and associated data? This cannot be undone.')) return;
     setIsDeletingAccount(true);
     setErrorMessage('');
     setStatusMessage('');
@@ -183,7 +183,7 @@ export default function ProfileEditPage() {
   return (
     <main className="laag-profile-edit-page">
       <header className="laag-edit-topbar">
-        <Link to="/dashboard" className="laag-edit-brand">SORNE<span>LO</span></Link>
+        <Link to="/dashboard" className="laag-edit-brand">DAVRI<span>LO</span></Link>
         <Link to="/dashboard" className="laag-edit-close" aria-label="Close profile editor and return to dashboard" title="Back to dashboard">×</Link>
       </header>
 

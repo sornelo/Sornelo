@@ -1,4 +1,4 @@
-const SESSION_COOKIE_NAME = "sornelo_session";
+const SESSION_COOKIE_NAME = "davrilo_session";
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 const { isProduction } = require("../config/environment");
 

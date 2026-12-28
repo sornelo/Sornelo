@@ -53,7 +53,7 @@ async function performApiRequest(path, options) {
       credentials: 'same-origin',
     });
   } catch {
-    throw new ApiError('Cannot reach Sornelo. Check that the API server is running.', 0, 'NETWORK_ERROR');
+    throw new ApiError('Cannot reach Davrilo. Check that the API server is running.', 0, 'NETWORK_ERROR');
   }
 
   if (response.status === 204) return null;

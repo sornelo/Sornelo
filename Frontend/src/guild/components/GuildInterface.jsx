@@ -110,12 +110,12 @@ export default function GuildInterface({
 
       <div className="sg-invite-block">
         <div className="sg-invite-heading">
-          <div><h3>Invite a friend</h3><p>{isLeader ? `${remainingSlots} player slots open. Invite by Sornelo username.` : 'Only the group leader can invite players.'}</p></div>
+          <div><h3>Invite a friend</h3><p>{isLeader ? `${remainingSlots} player slots open. Invite by Davrilo username.` : 'Only the group leader can invite players.'}</p></div>
           {isLeader && <button type="button" className="sg-small-button" disabled={remainingSlots <= 0} onClick={onToggleInvite}>+ Invite</button>}
         </div>
         {showInviteForm && isLeader && (
           <form className="sg-invite-form" onSubmit={onSendInvite}>
-            <label className="sg-field"><span>Friend's Sornelo username</span><input value={inviteName} onChange={(event) => setInviteName(event.target.value)} maxLength={32} placeholder="Enter their username" /></label>
+            <label className="sg-field"><span>Friend's Davrilo username</span><input value={inviteName} onChange={(event) => setInviteName(event.target.value)} maxLength={32} placeholder="Enter their username" /></label>
             {inviteError && <p className="sg-error" role="alert">{inviteError}</p>}
             <button type="submit" className="sg-primary-button" disabled={!inviteName.trim()}>Send invitation</button>
           </form>
@@ -131,7 +131,7 @@ export default function GuildInterface({
             ))}
           </div>
         )}
-        <p className="sg-form-hint">Invitations go to verified Sornelo players and reserve a group spot.</p>
+        <p className="sg-form-hint">Invitations go to verified Davrilo players and reserve a group spot.</p>
       </div>
       {isGroupAvatarPickerOpen && (
         <div className="sg-group-avatar-picker-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) closeGroupAvatarPicker(); }}>

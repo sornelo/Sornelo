@@ -25,8 +25,8 @@ function createTransporter() {
 async function sendAccountCode(email, code, purpose = "verification") {
   const isPasswordReset = purpose === "password-reset";
   const sender = process.env.SMTP_USER;
-  const senderName = process.env.SMTP_FROM_NAME || "Sornelo";
-  const action = isPasswordReset ? "reset your Sornelo password" : "verify your Sornelo account";
+  const senderName = process.env.SMTP_FROM_NAME || "Davrilo";
+  const action = isPasswordReset ? "reset your Davrilo password" : "verify your Davrilo account";
   const expiryNote = isPasswordReset
     ? "This code expires in 15 minutes. If you did not request a password reset, you can ignore this email."
     : "This code expires in 24 hours. If you did not create an account, you can ignore this email.";
@@ -36,13 +36,13 @@ async function sendAccountCode(email, code, purpose = "verification") {
     from: { name: senderName, address: sender },
     replyTo: sender,
     to: email,
-    subject: isPasswordReset ? "Your Sornelo password reset code" : "Your Sornelo verification code",
-    text: ["Hi,", "", `Use ${code} to ${action}.`, "", expiryNote, "", "Sornelo"].join("\n"),
+    subject: isPasswordReset ? "Your Davrilo password reset code" : "Your Davrilo verification code",
+    text: ["Hi,", "", `Use ${code} to ${action}.`, "", expiryNote, "", "Davrilo"].join("\n"),
     html: [
       "<p>Hi,</p>",
       `<p>Use <strong>${code}</strong> to ${action}.</p>`,
       `<p>${expiryNote}</p>`,
-      "<p>Sornelo</p>",
+      "<p>Davrilo</p>",
     ].join(""),
   });
 

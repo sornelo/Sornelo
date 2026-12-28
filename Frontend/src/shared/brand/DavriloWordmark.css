@@ -1,0 +1,14 @@
+.davrilo-wordmark {
+  display: inline-block;
+  color: #f5f3ec;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.davrilo-wordmark span {
+  color: #ff5a00;
+}
